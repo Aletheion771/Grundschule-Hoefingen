@@ -32,9 +32,10 @@ function eventDate(text){const m=text.match(/\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/)
 function safeArticleContent(raw){
  const parsed=new DOMParser().parseFromString(raw||'','text/html');
  const allowed=new Set(['P','H2','H3','H4','H5','UL','OL','LI','STRONG','B','EM','I','U','S','BLOCKQUOTE','BR','HR','A','IMG','FIGURE','FIGCAPTION','PICTURE','SOURCE','DIV','SPAN','TABLE','THEAD','TBODY','TR','TH','TD']);
- const safeUrl=value=>{try{const u=new URL(value,location.href);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(_){return ''}};
+ const safeUrl=value=>{try{const u=new URL(value,'https://grundschule-hoefingen.de/');return ['http:','https:'].includes(u.protocol)?u.href:''}catch(_){return ''}};
  [...parsed.body.querySelectorAll('*')].forEach(el=>{
   if(!el.isConnected)return;
+  if(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','NOSCRIPT'].includes(el.tagName)){el.remove();return}
   if(!allowed.has(el.tagName)){el.replaceWith(...el.childNodes);return}
   [...el.attributes].forEach(attr=>{
    const name=attr.name.toLowerCase();
