@@ -29,6 +29,59 @@ const list=document.querySelector('#newslist'),status=document.querySelector('#s
 function plain(s){const d=document.createElement('div');d.innerHTML=s||'';return(d.textContent||'').replace(/\s+/g,' ').trim()}
 function date(s){return s?new Intl.DateTimeFormat('de-DE',{day:'2-digit',month:'long',year:'numeric'}).format(new Date(s)):''}
 function eventDate(text){const m=text.match(/\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/);if(!m)return null;return new Date(Number(m[3]),Number(m[2])-1,Number(m[1]),23,59,59)}
+function safeArticleContent(raw){
+ const parsed=new DOMParser().parseFromString(raw||'','text/html');
+ const allowed=new Set(['P','H2','H3','H4','H5','UL','OL','LI','STRONG','B','EM','I','U','S','BLOCKQUOTE','BR','HR','A','IMG','FIGURE','FIGCAPTION','PICTURE','SOURCE','DIV','SPAN','TABLE','THEAD','TBODY','TR','TH','TD']);
+ const safeUrl=value=>{try{const u=new URL(value,location.href);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(_){return ''}};
+ [...parsed.body.querySelectorAll('*')].forEach(el=>{
+  if(!el.isConnected)return;
+  if(!allowed.has(el.tagName)){el.replaceWith(...el.childNodes);return}
+  [...el.attributes].forEach(attr=>{
+   const name=attr.name.toLowerCase();
+   if(el.tagName==='A'&&name==='href'){const u=safeUrl(attr.value);if(u)el.setAttribute('href',u);else el.removeAttribute('href');return}
+   if(el.tagName==='IMG'&&['src','srcset','sizes','alt','title','width','height'].includes(name)){if(name==='src'){const u=safeUrl(attr.value);if(u)el.setAttribute('src',u);else el.removeAttribute('src')}else if(name==='srcset'){const entries=attr.value.split(',').map(part=>{const bits=part.trim().split(/\s+/);const u=safeUrl(bits[0]);return u?[u,...bits.slice(1)].join(' '):''}).filter(Boolean);if(entries.length)el.setAttribute('srcset',entries.join(', '));else el.removeAttribute('srcset')}return}
+   if(el.tagName==='SOURCE'&&['src','srcset','type','media'].includes(name)){if(name==='src'||name==='srcset'){const u=safeUrl(attr.value);if(u)el.setAttribute(name,u);else el.removeAttribute(name)}return}
+   if((el.tagName==='TD'||el.tagName==='TH')&&['colspan','rowspan'].includes(name))return;
+   el.removeAttribute(attr.name);
+  });
+  if(el.tagName==='A'){el.setAttribute('rel','noopener noreferrer');el.setAttribute('target','_blank')}
+  if(el.tagName==='IMG'){el.setAttribute('loading','lazy');el.setAttribute('decoding','async')}
+ });
+ return parsed.body;
+}
+async function fetchFullPost(post){
+ if(post.content?.rendered&&plain(post.content.rendered).length>0)return post.content.rendered;
+ if(!post.id)throw Error('Beitragsinhalt fehlt');
+ const api='https://grundschule-hoefingen.de/wp-json/wp/v2/posts/'+encodeURIComponent(post.id)+'?_embed=1';
+ const full=await getSchoolJson(api,'post-'+post.id);
+ if(!full?.content?.rendered)throw Error('Vollständiger Beitrag nicht verfügbar');
+ return full.content.rendered;
+}
+const newsDetailView=document.querySelector('#news-detail-view');
+const newsDetailContent=document.querySelector('#news-detail-content');
+async function openNewsDetail(post){
+ const title=plain(post.title?.rendered)||'Beitrag';
+ showHomeContent(false);closeCalendar();closeMore();closeInfoViews();
+ newsDetailView.hidden=false;
+ document.querySelector('#news-detail-title').textContent=title;
+ document.querySelector('#news-detail-date').textContent=date(post.date);
+ newsDetailContent.innerHTML='<p class="article-loading">Beitrag wird geladen …</p>';
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'));
+ window.scrollTo({top:0,behavior:'smooth'});
+ try{
+  const raw=await fetchFullPost(post);
+  const body=safeArticleContent(raw);
+  if(!body.textContent.trim()&&!body.querySelector('img'))throw Error('Der Beitrag enthält keinen lesbaren Inhalt');
+  newsDetailContent.replaceChildren();
+  const media=post._embedded?.['wp:featuredmedia']?.[0],sizes=media?.media_details?.sizes||{},imageUrl=sizes.large?.source_url||sizes.full?.source_url||media?.source_url;
+  if(imageUrl&&!body.querySelector('img')){const img=document.createElement('img');img.className='article-featured-image';img.src=imageUrl;img.alt=plain(media?.alt_text)||title;img.loading='eager';newsDetailContent.append(img)}
+  newsDetailContent.append(body);
+ }catch(error){
+  newsDetailContent.innerHTML='<p class="article-loading">Der vollständige Beitrag konnte gerade nicht geladen werden. Bitte versuchen Sie es später erneut.</p>';
+ }
+}
+function closeNewsDetail(restoreHome=true){if(newsDetailView)newsDetailView.hidden=true;if(restoreHome)showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelector('#news-back')?.addEventListener('click',()=>closeNewsDetail(true));
 async function loadNews(force=false){
  status.hidden=false;status.textContent='Neuigkeiten werden geladen …';
  try{
@@ -37,7 +90,7 @@ async function loadNews(force=false){
   posts.forEach((p,index)=>{
    const title=plain(p.title?.rendered),excerpt=plain(p.excerpt?.rendered),event=eventDate(title),past=Boolean(event&&event<new Date());
    const published=new Date(p.date),ageDays=(Date.now()-published.getTime())/86400000,isNew=ageDays>=0&&ageDays<=14;
-   const card=document.createElement('article'),meta=document.createElement('div'),content=document.createElement('div'),h=document.createElement('h3'),x=document.createElement('p'),link=document.createElement('a');
+   const card=document.createElement('article'),meta=document.createElement('div'),content=document.createElement('div'),h=document.createElement('h3'),x=document.createElement('p'),link=document.createElement('button');
    const media=p._embedded?.['wp:featuredmedia']?.[0],sizes=media?.media_details?.sizes||{},imageUrl=sizes.medium_large?.source_url||sizes.large?.source_url||media?.source_url;
    if(index===0)card.classList.add('featured');if(past)card.classList.add('past');
    meta.className='meta';meta.textContent=date(p.date);
@@ -45,11 +98,11 @@ async function loadNews(force=false){
    if(past){const tag=document.createElement('span');tag.className='news-state';tag.textContent='VERGANGEN';meta.append(tag)}
    if(imageUrl){const image=document.createElement('img');image.className='news-image';image.src=imageUrl;image.alt=plain(media?.alt_text)||title;image.loading=index<2?'eager':'lazy';image.decoding='async';image.addEventListener('error',()=>image.remove(),{once:true});card.append(image)}
    content.className='news-content';h.textContent=title;x.textContent=excerpt;
-   link.href=p.link;link.target='_blank';link.rel='noopener';link.textContent='Beitrag lesen';
+   link.type='button';link.className='news-open';link.textContent='Beitrag vollständig lesen ↗';link.addEventListener('click',()=>openNewsDetail(p));
    content.append(meta,h,x,link);card.append(content);list.append(card);
   });
   status.hidden=true;
- }catch(e){status.textContent=navigator.onLine?'Nachrichten konnten gerade nicht automatisch geladen werden. Bitte die Schulhomepage öffnen.':'Keine Internetverbindung – die Neuigkeiten können gerade nicht geladen werden.';list.replaceChildren()}
+ }catch(e){status.textContent=navigator.onLine?'Nachrichten konnten gerade nicht automatisch geladen werden.':'Keine Internetverbindung – die Neuigkeiten können gerade nicht geladen werden.';list.replaceChildren()}
 }
 document.querySelector('#refresh').addEventListener('click',()=>{loadNews(true);loadSchoolCalendar(true)});loadNews();
 const months=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -173,21 +226,21 @@ const welcomeSection=document.querySelector('.welcome'),newsSection=document.que
 function showHomeContent(show){if(welcomeSection)welcomeSection.hidden=!show;if(newsSection)newsSection.hidden=!show}
 const infoDashboard=document.querySelector('#info-dashboard'),infoDetailView=document.querySelector('#info-detail-view'),infoDetailContent=document.querySelector('#info-detail-content');
 function closeInfoViews(){const current=infoDetailContent?.querySelector('.info-section-item');if(current){current.open=false;document.querySelector('#info-details-source').append(current)}if(infoDashboard)infoDashboard.hidden=true;if(infoDetailView)infoDetailView.hidden=true}
-function openInfoDashboard(){showHomeContent(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));requestAnimationFrame(()=>infoDashboard.scrollIntoView({behavior:'smooth',block:'start'}))}
+function openInfoDashboard(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));requestAnimationFrame(()=>infoDashboard.scrollIntoView({behavior:'smooth',block:'start'}))}
 function openInfoDetail(id,title){const detail=document.getElementById(id);if(!detail)return;showHomeContent(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=true;infoDetailView.hidden=false;infoDetailContent.replaceChildren();infoDetailContent.append(detail);detail.open=true;document.querySelectorAll('.info-section-item').forEach(other=>{if(other!==detail)other.open=false});document.querySelector('#info-detail-title').textContent=title;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));window.scrollTo({top:0,behavior:'smooth'})}
 function closeInfoDetail(){const detail=infoDetailContent.querySelector('.info-section-item');if(detail){detail.open=false;document.querySelector('#info-details-source').append(detail)}infoDetailView.hidden=true;infoDashboard.hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-info-target]').forEach(tile=>tile.addEventListener('click',()=>openInfoDetail(tile.dataset.infoTarget,tile.dataset.infoTitle)));
 document.querySelector('#info-back')?.addEventListener('click',closeInfoDetail);
 document.querySelector('nav a[href="#infos"]')?.addEventListener('click',e=>{e.preventDefault();openInfoDashboard()});
-function openCalendar(){const section=document.querySelector('#calendar');if(!section)return;showHomeContent(false);closeInfoViews();closeMore();section.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#calendar'));if(!calendarState.loaded)loadSchoolCalendar();requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}))}
+function openCalendar(){const section=document.querySelector('#calendar');if(!section)return;showHomeContent(false);closeNewsDetail(false);closeInfoViews();closeMore();section.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#calendar'));if(!calendarState.loaded)loadSchoolCalendar();requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}))}
 function closeCalendar(){document.querySelector('#calendar').hidden=true}
 document.querySelectorAll('a[href="#calendar"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openCalendar()}));
-document.querySelector('nav a[href="#"]').addEventListener('click',e=>{e.preventDefault();showHomeContent(true);closeCalendar();closeInfoViews();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'));window.scrollTo({top:0,behavior:'smooth'})});
+document.querySelector('nav a[href="#"]').addEventListener('click',e=>{e.preventDefault();closeNewsDetail(false);showHomeContent(true);closeCalendar();closeInfoViews();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'));window.scrollTo({top:0,behavior:'smooth'})});
 
 /* Mehr-Bereich, Farbschema und App-Sprache */
 const moreSection=document.querySelector('#more');
 function closeMore(){if(moreSection)moreSection.hidden=true}
-function openMore(){showHomeContent(false);closeCalendar();closeInfoViews();moreSection.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));applyTranslations();requestAnimationFrame(()=>moreSection.scrollIntoView({behavior:'smooth',block:'start'}))}
+function openMore(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();moreSection.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));applyTranslations();requestAnimationFrame(()=>moreSection.scrollIntoView({behavior:'smooth',block:'start'}))}
 document.querySelector('nav a[href="#more"]')?.addEventListener('click',e=>{e.preventDefault();openMore()});
 document.querySelector('nav a[href="#"]')?.addEventListener('click',()=>closeMore());
 document.querySelector('nav a[href="#news"]')?.addEventListener('click',()=>closeMore());
