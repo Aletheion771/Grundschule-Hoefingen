@@ -99,7 +99,7 @@ async function loadNews(force=false){
    if(past){const tag=document.createElement('span');tag.className='news-state';tag.textContent='VERGANGEN';meta.append(tag)}
    if(imageUrl){const image=document.createElement('img');image.className='news-image';image.src=imageUrl;image.alt=plain(media?.alt_text)||title;image.loading=index<2?'eager':'lazy';image.decoding='async';image.addEventListener('error',()=>image.remove(),{once:true});card.append(image)}
    content.className='news-content';h.textContent=title;x.textContent=excerpt;
-   link.type='button';link.className='news-open';link.textContent='Beitrag vollständig lesen ↗';link.addEventListener('click',()=>openNewsDetail(p));
+   link.type='button';link.className='news-open';link.setAttribute('aria-label','Beitrag vollständig lesen');link.innerHTML='<span>Beitrag vollständig lesen</span><svg class="news-open-arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 24 Q10 18 17 12 L23 7 M13 7 L24 6 L24 17" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10l-2-3 M8 6L7 2" fill="none" stroke="#F1705A" stroke-width="2.2" stroke-linecap="round"/></svg>';link.addEventListener('click',()=>openNewsDetail(p));
    content.append(meta,h,x,link);card.append(content);list.append(card);
   });
   status.hidden=true;
