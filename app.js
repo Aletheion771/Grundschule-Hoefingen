@@ -33,6 +33,14 @@ function safeArticleContent(raw){
  const parsed=new DOMParser().parseFromString(raw||'','text/html');
  const allowed=new Set(['P','H2','H3','H4','H5','UL','OL','LI','STRONG','B','EM','I','U','S','BLOCKQUOTE','BR','HR','A','IMG','FIGURE','FIGCAPTION','PICTURE','SOURCE','DIV','SPAN','TABLE','THEAD','TBODY','TR','TH','TD']);
  const safeUrl=value=>{try{const u=new URL(value,'https://grundschule-hoefingen.de/');return ['http:','https:'].includes(u.protocol)?u.href:''}catch(_){return ''}};
+ // WordPress and optimization plugins often store the real image URL in lazy-load attributes.
+ parsed.body.querySelectorAll('img,source').forEach(el=>{
+  const realSrc=el.getAttribute('data-src')||el.getAttribute('data-lazy-src')||el.getAttribute('data-original')||el.getAttribute('data-orig-file');
+  const current=el.getAttribute('src')||'';
+  if(realSrc&&(!current||current.startsWith('data:')||current.includes('placeholder')))el.setAttribute('src',realSrc);
+  const realSrcset=el.getAttribute('data-srcset')||el.getAttribute('data-lazy-srcset')||el.getAttribute('data-orig-srcset');
+  if(realSrcset&&!el.getAttribute('srcset'))el.setAttribute('srcset',realSrcset);
+ });
  [...parsed.body.querySelectorAll('*')].forEach(el=>{
   if(!el.isConnected)return;
   if(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','NOSCRIPT'].includes(el.tagName)){el.remove();return}
@@ -49,6 +57,13 @@ function safeArticleContent(raw){
   if(el.tagName==='IMG'){el.setAttribute('loading','lazy');el.setAttribute('decoding','async')}
  });
  return parsed.body;
+}
+async function resolveFeaturedMedia(post){
+ const embedded=post._embedded?.['wp:featuredmedia']?.[0];
+ if(embedded?.source_url)return embedded;
+ const id=Number(post.featured_media);
+ if(!Number.isFinite(id)||id<=0)return null;
+ try{return await getSchoolJson('https://grundschule-hoefingen.de/wp-json/wp/v2/media/'+encodeURIComponent(id)+'?_fields=source_url,alt_text,media_details','media-'+id)}catch(_){return null}
 }
 async function fetchFullPost(post){
  if(post.content?.rendered&&plain(post.content.rendered).length>0)return post.content.rendered;
@@ -74,7 +89,7 @@ async function openNewsDetail(post){
   const body=safeArticleContent(raw);
   if(!body.textContent.trim()&&!body.querySelector('img'))throw Error('Der Beitrag enthält keinen lesbaren Inhalt');
   newsDetailContent.replaceChildren();
-  const media=post._embedded?.['wp:featuredmedia']?.[0],sizes=media?.media_details?.sizes||{},imageUrl=sizes.large?.source_url||sizes.full?.source_url||media?.source_url;
+  const media=post._appMedia||await resolveFeaturedMedia(post),sizes=media?.media_details?.sizes||{},imageUrl=sizes.large?.source_url||sizes.full?.source_url||media?.source_url;
   if(imageUrl&&!body.querySelector('img')){const img=document.createElement('img');img.className='article-featured-image';img.src=imageUrl;img.alt=plain(media?.alt_text)||title;img.loading='eager';newsDetailContent.append(img)}
   newsDetailContent.append(body);
  }catch(error){
@@ -88,11 +103,11 @@ async function loadNews(force=false){
  try{
   const feed=await getSchoolJson(appFeedUrl,'app-feed',force);const posts=feed?.posts;if(!Array.isArray(posts)||!posts.length)throw Error('Keine Beiträge im App-Feed');
   list.replaceChildren();posts.sort((a,b)=>new Date(b.date)-new Date(a.date));
-  posts.forEach((p,index)=>{
+  const mediaResults=await Promise.all(posts.map(p=>resolveFeaturedMedia(p)));posts.forEach((p,index)=>{
    const title=plain(p.title?.rendered),excerpt=plain(p.excerpt?.rendered),event=eventDate(title),past=Boolean(event&&event<new Date());
    const published=new Date(p.date),ageDays=(Date.now()-published.getTime())/86400000,isNew=ageDays>=0&&ageDays<=14;
    const card=document.createElement('article'),meta=document.createElement('div'),content=document.createElement('div'),h=document.createElement('h3'),x=document.createElement('p'),link=document.createElement('button');
-   const media=p._embedded?.['wp:featuredmedia']?.[0],sizes=media?.media_details?.sizes||{},imageUrl=sizes.medium_large?.source_url||sizes.large?.source_url||media?.source_url;
+   const media=mediaResults[index],sizes=media?.media_details?.sizes||{},imageUrl=sizes.medium_large?.source_url||sizes.large?.source_url||sizes.full?.source_url||media?.source_url;p._appMedia=media;
    if(index===0)card.classList.add('featured');if(past)card.classList.add('past');
    meta.className='meta';meta.textContent=date(p.date);
    if(isNew){const tag=document.createElement('span');tag.className='news-state news-new';tag.textContent='NEU';meta.append(tag)}
