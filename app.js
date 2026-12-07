@@ -65,13 +65,20 @@ async function resolveFeaturedMedia(post){
  if(!Number.isFinite(id)||id<=0)return null;
  try{return await getSchoolJson('https://grundschule-hoefingen.de/wp-json/wp/v2/media/'+encodeURIComponent(id)+'?_fields=source_url,alt_text,media_details','media-'+id)}catch(_){return null}
 }
-async function fetchFullPost(post){
- if(post.content?.rendered&&plain(post.content.rendered).length>0)return post.content.rendered;
- if(!post.id)throw Error('Beitragsinhalt fehlt');
+async function fetchFullPost(post,force=false){
+ if(!post?.id) {
+  if(post?.content?.rendered)return post;
+  throw Error('Beitragsinhalt fehlt');
+ }
+ // Always request the canonical WordPress post: the custom app feed may omit
+ // featured_media and _embedded even when it includes the rendered text.
  const api='https://grundschule-hoefingen.de/wp-json/wp/v2/posts/'+encodeURIComponent(post.id)+'?_embed=1';
- const full=await getSchoolJson(api,'post-'+post.id);
- if(!full?.content?.rendered)throw Error('Vollständiger Beitrag nicht verfügbar');
- return full.content.rendered;
+ try{
+  const full=await getSchoolJson(api,'post-'+post.id,force);
+  if(full?.content?.rendered)return full;
+ }catch(error){}
+ if(post.content?.rendered&&plain(post.content.rendered).length>0)return post;
+ throw Error('Vollständiger Beitrag nicht verfügbar');
 }
 const newsDetailView=document.querySelector('#news-detail-view');
 const newsDetailContent=document.querySelector('#news-detail-content');
@@ -85,12 +92,14 @@ async function openNewsDetail(post){
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'));
  window.scrollTo({top:0,behavior:'smooth'});
  try{
-  const raw=await fetchFullPost(post);
+  const fullPost=post._appFullPost||await fetchFullPost(post);
+  const raw=fullPost.content?.rendered||post.content?.rendered||'';
   const body=safeArticleContent(raw);
   if(!body.textContent.trim()&&!body.querySelector('img'))throw Error('Der Beitrag enthält keinen lesbaren Inhalt');
   newsDetailContent.replaceChildren();
-  const media=post._appMedia||await resolveFeaturedMedia(post),sizes=media?.media_details?.sizes||{},imageUrl=sizes.large?.source_url||sizes.full?.source_url||media?.source_url;
-  if(imageUrl&&!body.querySelector('img')){const img=document.createElement('img');img.className='article-featured-image';img.src=imageUrl;img.alt=plain(media?.alt_text)||title;img.loading='eager';newsDetailContent.append(img)}
+  const media=await resolveFeaturedMedia(fullPost)||post._appMedia||await resolveFeaturedMedia(post),sizes=media?.media_details?.sizes||{},imageUrl=sizes.large?.source_url||sizes.full?.source_url||media?.source_url;
+  const alreadyInBody=imageUrl&&[...body.querySelectorAll('img')].some(img=>img.src===imageUrl||img.getAttribute('src')===imageUrl);
+  if(imageUrl&&!alreadyInBody){const img=document.createElement('img');img.className='article-featured-image';img.src=imageUrl;img.alt=plain(media?.alt_text)||title;img.loading='eager';img.decoding='async';newsDetailContent.append(img)}
   newsDetailContent.append(body);
  }catch(error){
   newsDetailContent.innerHTML='<p class="article-loading">Der vollständige Beitrag konnte gerade nicht geladen werden. Bitte versuchen Sie es später erneut.</p>';
@@ -103,7 +112,9 @@ async function loadNews(force=false){
  try{
   const feed=await getSchoolJson(appFeedUrl,'app-feed',force);const posts=feed?.posts;if(!Array.isArray(posts)||!posts.length)throw Error('Keine Beiträge im App-Feed');
   list.replaceChildren();posts.sort((a,b)=>new Date(b.date)-new Date(a.date));
-  const mediaResults=await Promise.all(posts.map(p=>resolveFeaturedMedia(p)));posts.forEach((p,index)=>{
+  const fullPostResults=await Promise.all(posts.map(p=>fetchFullPost(p,force).catch(()=>p)));
+  const mediaResults=await Promise.all(fullPostResults.map(p=>resolveFeaturedMedia(p)));
+  posts.forEach((p,index)=>{p._appFullPost=fullPostResults[index];
    const title=plain(p.title?.rendered),excerpt=plain(p.excerpt?.rendered),event=eventDate(title),past=Boolean(event&&event<new Date());
    const published=new Date(p.date),ageDays=(Date.now()-published.getTime())/86400000,isNew=ageDays>=0&&ageDays<=14;
    const card=document.createElement('article'),meta=document.createElement('div'),content=document.createElement('div'),h=document.createElement('h3'),x=document.createElement('p'),link=document.createElement('button');
