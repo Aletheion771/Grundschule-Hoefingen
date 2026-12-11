@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffe35c">
+<title>Schulassistent – Test</title>
+<style>
+:root{--yellow:#ffe35c;--coral:#f1705a;--lila:#b89cf1;--ink:#171512;--paper:#f7f0e2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(20px,calc((100vw - 900px)/2));border-bottom:2px solid var(--ink)}
+header img{width:205px;max-width:55%;height:auto}header a{color:var(--ink);font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px}
+main{width:min(760px,calc(100% - 32px));margin:36px auto 70px}
+.kicker{font-size:12px;letter-spacing:1.6px;font-weight:800}.hero{background:var(--yellow);padding:24px;margin:12px 0 18px;position:relative;overflow:hidden}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.02;margin:0 0 10px;font-weight:900;letter-spacing:-1.5px}.hero p{margin:0;max-width:520px}
+.status{display:inline-block;background:var(--ink);color:white;padding:5px 9px;font-size:12px;font-weight:700;margin-bottom:14px}
+.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+.suggestions button{border:0;border-bottom:3px solid var(--ink);padding:13px;text-align:left;background:var(--lila);font-weight:700;font-size:15px;cursor:pointer}
+.suggestions button:nth-child(2){background:var(--coral)}.suggestions button:nth-child(3){background:var(--yellow)}.suggestions button:nth-child(4){background:#fff}
+.chat{background:rgba(255,255,255,.55);border:1.5px solid var(--ink);min-height:210px;max-height:46vh;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;padding:12px 14px;white-space:pre-line}.bot{align-self:flex-start;background:white;border-left:5px solid var(--lila)}.user{align-self:flex-end;background:var(--yellow);border-right:5px solid var(--coral)}
+form{display:flex;gap:8px;margin:10px 0}input{flex:1;min-width:0;padding:13px;border:1.5px solid var(--ink);font-size:16px;background:white}form button,.tool{border:0;background:var(--coral);padding:11px 15px;font-weight:800;cursor:pointer}.mic{background:var(--lila);font-size:18px}.tools{display:flex;gap:8px;flex-wrap:wrap}.tool{background:var(--yellow);font-size:13px}
+.note{font-size:12px;opacity:.8;margin-top:18px}.note a{color:var(--ink)}
+@media(max-width:520px){header{padding:14px 16px}.suggestions{grid-template-columns:1fr 1fr}form{gap:5px}form button{padding:10px}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<header><img src="./foerderverein-logo.svg" alt="Förderverein Grundschule Höfingen"><a href="./">← Zur App</a></header>
+<main>
+<div class="kicker">FRAGEN ZUM SCHULALLTAG</div>
+<section class="hero"><span class="status">SEPARATER TEST · NICHT IN DER APP</span><h1>Schul-<br>assistent.</h1><p>Ein erster Prototyp für häufige Fragen rund um den Schulalltag in Höfingen.</p></section>
+<h2>Wie kann ich helfen?</h2>
+<p>Wähle eine Frage oder schreibe bzw. sprich dein Anliegen ein.</p>
+<div class="suggestions">
+<button type="button" data-q="Mein Kind ist krank. Wie melde ich es krank?">🤒 Kind krank</button>
+<button type="button" data-q="Wie bestelle ich das Mittagessen ab?">🍽️ Mittagessen</button>
+<button type="button" data-q="Wie erreiche ich die Betreuung?">☎️ Betreuung</button>
+<button type="button" data-q="Wo finde ich Formulare für eine Beurlaubung?">📄 Beurlaubung & Formulare</button>
+</div>
+<div class="chat" id="chat" aria-live="polite"><div class="msg bot">Hallo! Ich bin der Schulassistent im Testbetrieb. Ich kann zunächst einige häufige Themen erkennen. Bei verbindlichen Abläufen verweise ich auf die offiziellen Informationen der Schule.</div></div>
+<form id="form"><input id="question" autocomplete="off" placeholder="Deine Frage …" aria-label="Deine Frage" required><button type="button" class="mic" id="mic" aria-label="Spracheingabe">🎙️</button><button type="submit">Senden</button></form>
+<div class="tools"><button class="tool" id="speak" type="button">🔊 Antwort vorlesen</button><button class="tool" id="clear" type="button">Chat leeren</button></div>
+<p class="note"><strong>Wichtiger Hinweis:</strong> Dies ist ein kostenloser, regelbasierter Prototyp – noch keine generative KI. Er trifft keine verbindlichen Entscheidungen und enthält noch keine vollständig geprüfte Wissensdatenbank. Bitte prüfe wichtige Angaben auf der <a href="https://grundschule-hoefingen.de/" target="_blank" rel="noopener">offiziellen Schulhomepage</a> oder frage im Sekretariat nach. Spracheingabe und Vorlesen hängen vom Browser und Gerät ab. Es werden keine Chat-Eingaben an einen KI-Dienst übertragen.</p>
+</main>
+<script>
+const chat=document.querySelector('#chat'),input=document.querySelector('#question');let last='';
+function reply(q){const s=q.toLocaleLowerCase('de-DE');
+if(/krank|fieber|fehlt|abwesend/.test(s))return 'Bei einer Krankmeldung sind der von der Schule vorgegebene Meldeweg und die Frist maßgeblich. Bitte nutze die offiziellen Hinweise der Schule bzw. wende dich direkt an das Sekretariat. Ich ergänze hier erst dann konkrete Zeiten und Kontaktdaten, wenn sie anhand der aktuellen Schulunterlagen geprüft sind.\n\nSchulhomepage: https://grundschule-hoefingen.de/';
+if(/mittagessen|essen|catering/.test(s))return 'Die Regelung zur Abbestellung des Mittagessens muss anhand der aktuellen Informationen des Caterers geprüft werden. Bitte prüfe die Unterlagen bzw. App des Caterers. Ich möchte hier keine möglicherweise falsche Frist nennen.';
+if(/betreuung|abhol/.test(s))return 'Für Fragen zur Schulkindbetreuung nutze bitte die aktuellen Kontaktdaten und Hinweise auf der Schulhomepage. Ich ergänze konkrete Telefonnummern und Abholregeln erst nach Prüfung der aktuellen Angaben.';
+if(/beurlaub|formular|antrag/.test(s))return 'Die offiziellen Formulare und Hinweise findest du auf der Schulhomepage. Bitte beachte die dort genannten Fristen und Voraussetzungen: https://grundschule-hoefingen.de/';
+if(/ferien|kalender|schliess/.test(s))return 'Die Ferientermine und Betreuungstage findest du im Kalender der Förderverein-App. Bitte prüfe dort die aktuell veröffentlichten Einträge.';
+if(/kontakt|sekretariat|telefon/.test(s))return 'Die aktuellen Kontaktdaten des Sekretariats findest du auf der offiziellen Schulhomepage: https://grundschule-hoefingen.de/';
+return 'Dazu habe ich in diesem ersten Prototyp noch keine verlässlich geprüfte Antwort. Bitte prüfe die offizielle Schulhomepage: https://grundschule-hoefingen.de/ oder frage direkt in der Schule nach. Wir können das Thema später in die geprüfte Wissensdatenbank aufnehmen.'}
+function add(t,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=t;chat.append(el);chat.scrollTop=chat.scrollHeight;if(who==='bot')last=t}
+function ask(q){q=(q||'').trim();if(!q)return;add(q,'user');input.value='';add(reply(q),'bot')}
+document.querySelector('#form').addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
+document.querySelector('#clear').addEventListener('click',()=>{chat.replaceChildren();add('Der Chat ist leer. Was möchtest du wissen?','bot')});
+document.querySelector('#speak').addEventListener('click',()=>{if(!last||!window.speechSynthesis)return;speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(last))});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.querySelector('#mic');
+if(!SR){mic.disabled=true;mic.title='Spracheingabe wird von diesem Browser nicht unterstützt'}else mic.addEventListener('click',()=>{const r=new SR();r.lang='de-DE';r.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};r.start()});
+</script>
+</body></html>
