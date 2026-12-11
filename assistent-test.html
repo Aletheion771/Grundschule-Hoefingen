@@ -44,6 +44,7 @@ form{display:flex;gap:8px;margin:10px 0}input{flex:1;min-width:0;padding:13px;bo
 <script>
 const chat=document.querySelector('#chat'),input=document.querySelector('#question');let last='';
 const SCHOOL_API='https://grundschule-hoefingen.de/wp-json/wp/v2/pages';
+const APP_FEED='https://grundschule-hoefingen.de/wp-json/gs-hoefingen/v1/app-feed';
 const TOPICS=[
  {test:/krank|fieber|fehlt|abwesend|krankmeld|mittagessen|essen|catering|sander/,slugs:['krankmeldung-beurlaubung','mensa'],label:'Krankmeldung und Mittagessen'},
  {test:/betreuung|abhol|abholen|frueh|spaet|uhrzeit.*betreu/,slugs:['schulkindbetreuung'],label:'Schulkindbetreuung'},
@@ -52,6 +53,7 @@ const TOPICS=[
  {test:/sekretariat|kontakt|telefon|oeffnungszeit|öffnungszeit/,slugs:['kontaktformular','sekretariat-und-hausmeister'],label:'Kontakt und Sekretariat'},
  {test:/unterricht|stundenplan|schulbeginn|schulschluss|unterrichtszeit/,slugs:['unterrichtszeiten'],label:'Unterrichtszeiten'},
  {test:/ganztag|ags|nachmittag|lernzeit/,slugs:['ags','schulkindbetreuung'],label:'Ganztag und AGs'},
+ {test:/sitzung|foerderverein|förderverein|elternbeirat|termin|veranstaltung/,slugs:['termine'],label:'Termine und Sitzungen'},
  {test:/ferien|kalender|schliess|schließ|ferienbetreuung/,slugs:['termine'],label:'Ferien und Termine'},
  {test:/einschul|schulanfang|schulstart|erste klasse|stufe 1/,slugs:['einschulung','termine'],label:'Einschulung'},
  {test:/schul.cloud|stashcat|nachricht.*lehrer|kommunikation/,slugs:['schul-cloud'],label:'schul.cloud'},
@@ -114,7 +116,55 @@ function selectRelevantSections(sections,q,slug){
  const best=ranked.slice(0,5).sort((a,b)=>a.index-b.index);
  return best.map(x=>x.section);
 }
+async function getCalendarFeed(){
+ const response=await fetch(APP_FEED,{headers:{Accept:'application/json'},cache:'no-store'});
+ if(!response.ok)throw Error('Terminfeed nicht erreichbar: HTTP '+response.status);
+ const feed=await response.json();
+ if(!feed?.calendar?.content?.rendered)throw Error('Terminseite fehlt im App-Feed');
+ return feed.calendar;
+}
+function parseLiveCalendar(html){
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ const root=doc.querySelector('.entry-content,.page-content,main,article')||doc.body;
+ const norm=s=>(s||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+ const monthNames=['januar','februar','märz','april','mai','juni','juli','august','september','oktober','november','dezember'];
+ let activeMonth=null,activeYear=new Date().getFullYear(),previousMonth=new Date().getMonth(),events=[];
+ const yearFor=month=>{if(activeMonth!==null)return month<activeMonth-6?activeYear+1:month>activeMonth+6?activeYear-1:activeYear;const now=new Date(),cm=now.getMonth();return month<cm-6?now.getFullYear()+1:month>cm+6?now.getFullYear()-1:now.getFullYear()};
+ const add=(day,month,year,title)=>{const d=new Date(year,month,day);if(d.getFullYear()===year&&d.getMonth()===month&&d.getDate()===day&&title)events.push({date:d,title:norm(title)})};
+ const allText=norm(root.textContent);
+ const marker=/(?:^|\s)(Mo|Di|Mi|Do|Fr|Sa|So|Die)\.?\s+(\d{1,2})\.(\d{1,2})\.(?:(20\d{2})\b)?/gi;
+ const marks=[...allText.matchAll(marker)];
+ if(marks.length){
+  for(let i=0;i<marks.length;i++){
+   const x=marks[i],day=Number(x[2]),month=Number(x[3])-1;if(month<0||month>11)continue;
+   const year=x[4]?Number(x[4]):yearFor(month);
+   const from=x.index+x[0].lastIndexOf(x[1]);
+   const to=i+1<marks.length?marks[i+1].index+marks[i+1][0].lastIndexOf(marks[i+1][1]):allText.length;
+   const datePart=x[0].slice(x[0].lastIndexOf(x[1])).match(/^(?:Mo|Di|Mi|Do|Fr|Sa|So|Die)\.?\s+\d{1,2}\.\d{1,2}\.(?:20\d{2})?/)[0];
+   add(day,month,year,allText.slice(from+datePart.length,to));
+  }
+ }else{
+  const monthRx=/^(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)(?:\s+(20\d{2}))?$/i;
+  const dateRx=/^(?:(?:Mo|Di|Mi|Do|Fr|Sa|So)\.?\s*)?(\d{1,2})\.(\d{1,2})\.(?:(20\d{2})\.?)?\s*(.*)$/i;
+  for(const raw of root.innerText.split(/\n+/)){
+   const line=norm(raw),mh=line.match(monthRx);if(mh){activeMonth=monthNames.indexOf(mh[1].toLowerCase());if(mh[2])activeYear=Number(mh[2]);else if(activeMonth<previousMonth-6)activeYear++;previousMonth=activeMonth;continue}
+   const m=line.match(dateRx);if(m){const month=Number(m[2])-1;if(month>=0&&month<12)add(Number(m[1]),month,m[3]?Number(m[3]):yearFor(month),m[4])}
+  }
+ }
+ return events.sort((a,b)=>a.date-b.date);
+}
+async function answerNextMeeting(){
+ const calendar=await getCalendarFeed();
+ const events=parseLiveCalendar(calendar.content.rendered);
+ const now=new Date();now.setHours(0,0,0,0);
+ const matches=events.filter(e=>e.date>=now&&/förderverein|foerderverein/i.test(e.title)&&/sitzung|versammlung/i.test(e.title));
+ if(!matches.length)return 'Ich habe die aktuelle Terminübersicht der Schule abgerufen, dort aber keinen zukünftigen Termin mit „Sitzung Förderverein“ gefunden. Es wäre nicht zuverlässig, einen Termin zu erraten. Bitte prüfe die Terminübersicht: '+(calendar.link||'https://grundschule-hoefingen.de/termine/');
+ const e=matches[0];
+ return 'Die nächste Sitzung des Fördervereins ist laut aktueller Terminübersicht am '+e.date.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})+'.\n\n'+e.title+'\n\nQuelle: '+(calendar.link||'https://grundschule-hoefingen.de/termine/');
+}
 async function reply(q){
+ const normalized=q.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ if(/sitzung|foerderverein|elternbeirat/.test(normalized)&&/wann|naechst|termin|findet|ist/.test(normalized)){try{return await answerNextMeeting()}catch(e){return 'Ich konnte die aktuelle Terminübersicht gerade nicht abrufen. Bitte prüfe https://grundschule-hoefingen.de/termine/ und versuche es später erneut.'}}
  const topic=TOPICS.find(t=>t.test.test(q.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'')));
  if(!topic)return 'Ich kann deine Frage noch keinem passenden Bereich der Schulhomepage zuordnen. Bitte formuliere sie etwas anders oder wähle ein Thema. Du kannst auch direkt auf der Schulhomepage suchen: https://grundschule-hoefingen.de/';
  const errors=[];
