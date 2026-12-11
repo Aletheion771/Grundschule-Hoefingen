@@ -76,11 +76,11 @@ function pageText(page){
  const doc=new DOMParser().parseFromString(page.content?.rendered||'','text/html');
  doc.querySelectorAll('script,style,svg,button,form,nav,footer').forEach(el=>el.remove());
  return (doc.querySelector('.entry-content,.page-content,main,article')||doc.body).innerText
-  .replace(/[\\t ]+\\n/g,'\\n').replace(/\\n{3,}/g,'\\n\\n').trim();
+  .replace(/[	 ]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
 }
 function selectAnswerText(text,q){
- const lines=text.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
- const terms=q.toLocaleLowerCase('de-DE').replace(/[?!.,]/g,'').split(/\\s+/).filter(w=>w.length>3);
+ const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const terms=q.toLocaleLowerCase('de-DE').replace(/[?!.,]/g,'').split(/\s+/).filter(w=>w.length>3);
  const scored=lines.map((line,i)=>({line,i,score:terms.reduce((n,t)=>n+(line.toLocaleLowerCase('de-DE').includes(t)?1:0),0)}));
  const relevant=scored.filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,12).sort((a,b)=>a.i-b.i);
  if(relevant.length<2)return text.slice(0,2600);
