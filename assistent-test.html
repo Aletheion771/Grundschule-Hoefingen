@@ -86,10 +86,10 @@ function selectAnswerText(text,q){
  if(relevant.length<2)return text.slice(0,2600);
  const chosen=new Set();
  relevant.forEach(x=>{for(let i=Math.max(0,x.i-1);i<=Math.min(lines.length-1,x.i+2);i++)chosen.add(i)});
- return [...chosen].sort((a,b)=>a-b).map(i=>lines[i]).join('\\n').slice(0,3000);
+ return [...chosen].sort((a,b)=>a-b).map(i=>lines[i]).join('\n').slice(0,3000);
 }
 async function reply(q){
- const topic=TOPICS.find(t=>t.test.test(q.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')));
+ const topic=TOPICS.find(t=>t.test.test(q.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'')));
  if(!topic)return 'Ich kann deine Frage noch keinem passenden Bereich der Schulhomepage zuordnen. Bitte formuliere sie etwas anders oder wähle ein Thema. Du kannst auch direkt auf der Schulhomepage suchen: https://grundschule-hoefingen.de/';
  const errors=[];
  for(const slug of topic.slugs){
@@ -99,7 +99,7 @@ async function reply(q){
    if(!content)continue;
    const answer=selectAnswerText(content,q);
    const modified=page.modified?new Date(page.modified).toLocaleDateString('de-DE'):'';
-   return topic.label+' – direkt aus der aktuellen Schulhomepage:\\n\\n'+answer+'\\n\\nQuelle: '+page.link+(modified?'\\nStand der Seite: '+modified:'');
+   return topic.label+' – direkt aus der aktuellen Schulhomepage:\n\n'+answer+'\n\nQuelle: '+page.link+(modified?'\nStand der Seite: '+modified:'');
   }catch(e){errors.push(slug+': '+e.message)}
  }
  return 'Ich konnte die passende Seite gerade nicht direkt von der Schulhomepage abrufen. Es werden deshalb keine möglicherweise veralteten Telefonnummern oder Fristen angezeigt. Bitte öffne den Bereich „'+topic.label+'“ auf https://grundschule-hoefingen.de/ oder versuche es später erneut.';
