@@ -229,7 +229,7 @@ async function loadLinkedPdfs(q){
   const doc=new DOMParser().parseFromString(page.content?.rendered||'','text/html');
   doc.querySelectorAll('a[href]').forEach(a=>{
    const href=a.href;
-   if(/\\.pdf(?:[?#]|$)/i.test(href)&&!links.some(x=>x.url===href))links.push({url:href,title:(a.innerText||a.textContent||'PDF-Dokument').trim(),page});
+   if(/\.pdf(?:[?#]|$)/i.test(href)&&!links.some(x=>x.url===href))links.push({url:href,title:(a.innerText||a.textContent||'PDF-Dokument').trim(),page});
   });
  });
  const results=[];
