@@ -197,7 +197,53 @@ async function loadKnowledge(){
  if(!docs.length)throw Error('Keine WordPress-Inhalte abrufbar');
  knowledgeCache=docs;knowledgeAt=Date.now();return docs;
 }
-function findKnowledge(q,docs){
+async function loadPdfJs(){
+ if(window.pdfjsLib)return window.pdfjsLib;
+ if(window._pdfJsLoading)return window._pdfJsLoading;
+ window._pdfJsLoading=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  script.onload=()=>{if(!window.pdfjsLib){reject(Error('PDF-Bibliothek nicht verfügbar'));return}window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';resolve(window.pdfjsLib)};
+  script.onerror=()=>reject(Error('PDF-Bibliothek konnte nicht geladen werden'));
+  document.head.append(script);
+ });
+ return window._pdfJsLoading;
+}
+async function extractPdfText(url){
+ const pdfjs=await loadPdfJs();
+ const pdf=await pdfjs.getDocument({url,withCredentials:false}).promise;
+ const pages=[];
+ for(let n=1;n<=pdf.numPages;n++){
+  const page=await pdf.getPage(n),content=await page.getTextContent();
+  pages.push(content.items.map(item=>item.str).join(' '));
+ }
+ return pages.join('\\n\\n').replace(/[ \\t]+/g,' ').trim();
+}
+async function loadLinkedPdfs(q){
+ const norm=normalizeText(q);
+ if(!/mensa|mittag|essen|catering|sander|preis|kost|gebuehr|formular|antrag|ferien|betreuung/.test(norm))return [];
+ const slugs=/mensa|mittag|essen|catering|sander|preis|kost/.test(norm)?['mensa','krankmeldung-beurlaubung']:['formulare','schulkindbetreuung','termine'];
+ const pages=(await Promise.all(slugs.map(slug=>getSchoolPage(slug).catch(()=>null)))).filter(Boolean);
+ const links=[];
+ pages.forEach(page=>{
+  const doc=new DOMParser().parseFromString(page.content?.rendered||'','text/html');
+  doc.querySelectorAll('a[href]').forEach(a=>{
+   const href=a.href;
+   if(/\\.pdf(?:[?#]|$)/i.test(href)&&!links.some(x=>x.url===href))links.push({url:href,title:(a.innerText||a.textContent||'PDF-Dokument').trim(),page});
+  });
+ });
+ const results=[];
+ for(const item of links.slice(0,8)){
+  try{
+   const body=await extractPdfText(item.url);
+   if(body)results.push({title:item.title||item.url.split('/').pop(),heading:'PDF-Dokument',body:body.slice(0,30000),url:item.url,modified:item.page.modified,kind:'Verlinktes PDF',pageUrl:item.page.link});
+  }catch(error){
+   results.push({title:item.title||'Verlinktes PDF',heading:'PDF nicht lesbar',body:'Das Dokument ist verlinkt, konnte im Browser aber nicht ausgelesen werden. Möglicherweise verhindert der Schulserver den externen PDF-Abruf (CORS).',url:item.url,modified:item.page.modified,kind:'PDF-Link',pageUrl:item.page.link,unreadable:true});
+  }
+ }
+ return results;
+}
+\nfunction findKnowledge(q,docs){
  const terms=questionTerms(q),normalized=normalizeText(q);
  return docs.map(doc=>{
   const heading=normalizeText(doc.title+' '+doc.heading),body=normalizeText(doc.body),all=heading+' '+body;
@@ -213,7 +259,7 @@ async function reply(q){
  }
  let docs;
  try{docs=await loadKnowledge()}catch(e){return 'Ich kann die WordPress-Inhalte gerade nicht abrufen. Bitte versuche es später erneut oder öffne die Schulhomepage: https://grundschule-hoefingen.de/'}
- const matches=findKnowledge(q,docs);
+ let pdfDocs=[]; if(/mensa|mittag|essen|catering|sander|preis|kost|gebuehr|formular|antrag/.test(normalized)){try{pdfDocs=await loadLinkedPdfs(q);docs.push(...pdfDocs)}catch(e){}} const matches=findKnowledge(q,docs);
  if(!matches.length)return 'Dazu habe ich in den aktuell abrufbaren WordPress-Inhalten keine ausreichend passende Information gefunden. Ich möchte dir nichts Falsches sagen. Bitte präzisiere deine Frage oder schau auf der Schulhomepage nach: https://grundschule-hoefingen.de/';
  // Für häufige konkrete Anliegen nur den passenden Abschnitt ausgeben, nicht die ganze Seite.
  if(/frueher|früh|vorzeitig|abhol/.test(normalized)){
