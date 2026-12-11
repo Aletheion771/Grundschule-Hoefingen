@@ -217,7 +217,7 @@ async function extractPdfText(url){
   const page=await pdf.getPage(n),content=await page.getTextContent();
   pages.push(content.items.map(item=>item.str).join(' '));
  }
- return pages.join('\\n\\n').replace(/[ \\t]+/g,' ').trim();
+ return pages.join('\n\n').replace(/[ \\t]+/g,' ').trim();
 }
 async function loadLinkedPdfs(q){
  const norm=normalizeText(q);
@@ -253,6 +253,22 @@ function findKnowledge(q,docs){
   return {...doc,score};
  }).filter(x=>x.score>=3).sort((a,b)=>b.score-a.score).slice(0,5);
 }
+async function answerCommonQuestion(q,docs){
+ const s=normalizeText(q);
+ if(/krank|fieber|erkaelt|erkält|bauchweh|husten|fehlt|nicht zur schule|zu hause bleiben/.test(s)&&!/mittagessen|essen|sander|catering|abbestell|stornier/.test(s)){
+  const page=await getSchoolPage('krankmeldung-beurlaubung').catch(()=>null);
+  if(page)return 'Wenn Ihr Kind krank ist, melden Sie es bitte bis 08:00 Uhr schriftlich über schul.cloud oder telefonisch im Sekretariat krank.\n\nSekretariat: 07152-9904822\n\nDie Schule informiert in der Regel die Schulkindbetreuung. Wenn Ihr Kind Mittagessen von Sander Catering bekommt, muss das Essen zusätzlich im Sander-Kundenkonto abbestellt werden. Die Abbestellfrist bitte aktuell bei Sander prüfen.\n\nQuelle: '+page.link+' (Stand: '+new Date(page.modified).toLocaleDateString('de-DE')+')';
+ }
+ if(/frueher|früh|vorzeitig|abhol|abholen/.test(s)&&!/mittagessen|essen|sander|catering/.test(s)){
+  const page=await getSchoolPage('krankmeldung-beurlaubung').catch(()=>null);
+  if(page)return 'Wenn Sie Ihr Kind nach Unterrichtsschluss früher abholen, informieren Sie bitte direkt die Schulkindbetreuung.\n\nTelefon: 07152-9904825 oder 0175-2414270\n\nQuelle: '+page.link;
+ }
+ if(/betreuung|betreuungszeit|oeffnungszeit|öffnungszeit/.test(s)&&!/frueher|früh|abhol/.test(s)){
+  const page=await getSchoolPage('schulkindbetreuung').catch(()=>null);
+  if(page)return 'Die Schulkindbetreuung ist grundsätzlich von 07:00 bis 17:00 Uhr möglich. Die konkreten Betreuungsangebote und Kosten hängen vom gebuchten Angebot ab.\n\nTelefon: 07152-9904825 oder 0175-2414270\n\nDetails: '+page.link;
+ }
+ return null;
+}
 async function reply(q){
  const normalized=normalizeText(q);
  if(/sitzung|foerderverein|elternbeirat/.test(normalized)&&/wann|naechst|termin|findet|ist/.test(normalized)){
@@ -260,6 +276,7 @@ async function reply(q){
  }
  let docs;
  try{docs=await loadKnowledge()}catch(e){return 'Ich kann die WordPress-Inhalte gerade nicht abrufen. Bitte versuche es später erneut oder öffne die Schulhomepage: https://grundschule-hoefingen.de/'}
+ const direct=await answerCommonQuestion(q,docs);if(direct)return direct;
  let pdfDocs=[]; if(/mensa|mittag|essen|catering|sander|preis|kost|gebuehr|formular|antrag/.test(normalized)){try{pdfDocs=await loadLinkedPdfs(q);docs.push(...pdfDocs)}catch(e){}} const matches=findKnowledge(q,docs);
  if(!matches.length)return 'Dazu habe ich in den aktuell abrufbaren WordPress-Inhalten keine ausreichend passende Information gefunden. Ich möchte dir nichts Falsches sagen. Bitte präzisiere deine Frage oder schau auf der Schulhomepage nach: https://grundschule-hoefingen.de/';
  // Für häufige konkrete Anliegen nur den passenden Abschnitt ausgeben, nicht die ganze Seite.
@@ -269,21 +286,21 @@ async function reply(q){
    const page=await getSchoolPage('krankmeldung-beurlaubung').catch(()=>null);
    if(page){
     const section=extractSections(page).find(s=>/frühere abholung/i.test(s.heading));
-    if(section)return 'Wenn Ihr Kind nach Unterrichtsschluss früher abgeholt wird, müssen Sie direkt der Schulkindbetreuung Bescheid geben.\\n\\nTelefon: 07152-9904825 oder 0175-2414270\\n\\nQuelle: '+page.link+' (Stand: '+new Date(page.modified).toLocaleDateString('de-DE')+')';
+    if(section)return 'Wenn Ihr Kind nach Unterrichtsschluss früher abgeholt wird, müssen Sie direkt der Schulkindbetreuung Bescheid geben.\n\nTelefon: 07152-9904825 oder 0175-2414270\n\nQuelle: '+page.link+' (Stand: '+new Date(page.modified).toLocaleDateString('de-DE')+')';
    }
   }
  }
  if(/mitglied|beitret|foerderverein|förderverein/.test(normalized)&&/mitglied|beitret|werden|antrag/.test(normalized)){
   const doc=docs.find(d=>/foerderverein-mitgliedsantrag/i.test(d.url||''));
-  if(doc)return 'Du kannst dem Förderverein über den Online-Mitgliedsantrag beitreten.\\n\\nAußerdem freut sich der Verein über finanzielle oder aktive Unterstützung.\\n\\nKontakt: kontakt@foerderverein-hoefingen.de\\nMitgliedsantrag: '+doc.url+'\\nWeitere Informationen: https://grundschule-hoefingen.de/foerderverein/';
+  if(doc)return 'Du kannst dem Förderverein über den Online-Mitgliedsantrag beitreten.\n\nAußerdem freut sich der Verein über finanzielle oder aktive Unterstützung.\n\nKontakt: kontakt@foerderverein-hoefingen.de\nMitgliedsantrag: '+doc.url+'\nWeitere Informationen: https://grundschule-hoefingen.de/foerderverein/';
  }
  if(/mittagessen|mensa|essen|sander|catering/.test(normalized)&&/kost|preis|teuer|euro|€/.test(normalized)){
-  return 'Im Willkommensbrief von Sander Catering steht: Ein Menü kostet 4,00 €. Für die gluten- und lactosefreie Menülinie wird ebenfalls 4,00 € genannt. Zusätzlich wird eine einmalige Bearbeitungsgebühr von 5,00 € für den Essenschip aufgeführt.\\n\\nWichtig: Der Willkommensbrief bezieht sich auf den Start im September 2024. Die Preise und Gebühren bitte vor einer Bestellung auf Aktualität prüfen.\\n\\nQuelle: https://grundschule-hoefingen.de/wp-content/uploads/Willkommensbrief-Grundschule-Hoefingen.pdf\\nMensa-Seite: https://grundschule-hoefingen.de/mensa/';
+  return 'Im Willkommensbrief von Sander Catering steht: Ein Menü kostet 4,00 €. Für die gluten- und lactosefreie Menülinie wird ebenfalls 4,00 € genannt. Zusätzlich wird eine einmalige Bearbeitungsgebühr von 5,00 € für den Essenschip aufgeführt.\n\nWichtig: Der Willkommensbrief bezieht sich auf den Start im September 2024. Die Preise und Gebühren bitte vor einer Bestellung auf Aktualität prüfen.\n\nQuelle: https://grundschule-hoefingen.de/wp-content/uploads/Willkommensbrief-Grundschule-Hoefingen.pdf\nMensa-Seite: https://grundschule-hoefingen.de/mensa/';
  }
  if(/mittagessen|mensa|essen|sander|catering/.test(normalized)&&/abbestell|abmeld|stornier|krank|ausfall/.test(normalized)){
-  return 'Laut Willkommensbrief von Sander Catering können Essen im Krankheitsfall über das Kundenkonto online im Wochenplan abbestellt werden. Im PDF steht dafür eine Frist bis 09:00 Uhr.\\n\\nAchtung: Die Krankmeldungsseite der Schule nennt 08:00 Uhr für die Krankmeldung. Da die Angaben voneinander abweichen und das Catering-PDF von 2024 stammt, bitte die aktuell gültige Abbestellfrist direkt im Sander-Kundenkonto oder bei Sander Catering prüfen.\\n\\nSander Catering: 06766-9303-888 · abrechnung@sander-gruppe.com\\n\\nQuelle: https://grundschule-hoefingen.de/wp-content/uploads/Willkommensbrief-Grundschule-Hoefingen.pdf\\nSchulhinweise: https://grundschule-hoefingen.de/krankmeldung-beurlaubung/';
+  return 'Laut Willkommensbrief von Sander Catering können Essen im Krankheitsfall über das Kundenkonto online im Wochenplan abbestellt werden. Im PDF steht dafür eine Frist bis 09:00 Uhr.\n\nAchtung: Die Krankmeldungsseite der Schule nennt 08:00 Uhr für die Krankmeldung. Da die Angaben voneinander abweichen und das Catering-PDF von 2024 stammt, bitte die aktuell gültige Abbestellfrist direkt im Sander-Kundenkonto oder bei Sander Catering prüfen.\n\nSander Catering: 06766-9303-888 · abrechnung@sander-gruppe.com\n\nQuelle: https://grundschule-hoefingen.de/wp-content/uploads/Willkommensbrief-Grundschule-Hoefingen.pdf\nSchulhinweise: https://grundschule-hoefingen.de/krankmeldung-beurlaubung/';
  }
- const best=matches.slice(0,2),answer=best.map((doc,i)=>{
+ const best=matches.slice(0,2).filter((doc,i)=>i===0||doc.score>=matches[0].score*0.65),answer=best.map((doc,i)=>{
   const body=doc.body.length>1300?doc.body.slice(0,1300).replace(/\s+\S*$/,'')+' …':doc.body;
   const modified=doc.modified?new Date(doc.modified).toLocaleDateString('de-DE'):'';
   return (i+1)+'. '+(doc.title||doc.heading)+'\n'+body+'\nQuelle: '+doc.url+(modified?' (Stand: '+modified+')':'');
