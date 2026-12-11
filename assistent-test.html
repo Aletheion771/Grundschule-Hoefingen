@@ -243,7 +243,8 @@ async function loadLinkedPdfs(q){
  }
  return results;
 }
-\nfunction findKnowledge(q,docs){
+
+function findKnowledge(q,docs){
  const terms=questionTerms(q),normalized=normalizeText(q);
  return docs.map(doc=>{
   const heading=normalizeText(doc.title+' '+doc.heading),body=normalizeText(doc.body),all=heading+' '+body;
