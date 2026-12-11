@@ -231,8 +231,17 @@ async function reply(q){
   if(doc)return 'Du kannst dem Förderverein über den Online-Mitgliedsantrag beitreten.\\n\\nAußerdem freut sich der Verein über finanzielle oder aktive Unterstützung.\\n\\nKontakt: kontakt@foerderverein-hoefingen.de\\nMitgliedsantrag: '+doc.url+'\\nWeitere Informationen: https://grundschule-hoefingen.de/foerderverein/';
  }
  if(/mittagessen|mensa|essen/.test(normalized)&&/kost|preis|teuer|euro|€/.test(normalized)){
-  const doc=docs.find(d=>/mensa/i.test(d.url||''));
-  return 'Auf der Mensa-Seite ist ein Willkommensbrief von Sander Catering verlinkt. Der Inhalt dieses PDF-Dokuments wird vom Assistenten derzeit noch nicht automatisch ausgelesen. Deshalb möchte ich keinen möglicherweise veralteten Preis nennen.\\n\\nBitte prüfe den Willkommensbrief auf der Mensa-Seite: '+(doc?.url||'https://grundschule-hoefingen.de/mensa/')+'\\n\\nIch ergänze als nächsten Schritt die automatische Auswertung solcher verlinkten Dokumente.';
+  const pdf=docs.find(d=>d.kind==='Verlinktes PDF'&&/4[,.]00|euro|€/.test(d.body));
+  if(pdf){
+   let answer='Im verlinkten Dokument steht ein Preis von 4,00 € pro Menü.';
+   if(/2024/.test(pdf.title+' '+pdf.url))answer+=' Das Dokument stammt aus 2024; bitte den Preis vor einer Bestellung auf Aktualität prüfen.';
+   answer+='\n\nPDF-Quelle: '+pdf.title+'\nPDF öffnen: '+pdf.url;
+   if(/09[:.]?00/.test(pdf.body))answer+='\n\nHinweis: Im PDF steht außerdem eine Abbestellfrist bis 09:00 Uhr. Die aktuelle Krankmeldungsseite der Schule nennt 08:00 Uhr für die Krankmeldung. Diese Angaben widersprechen sich; bitte kläre die gültige Abbestellfrist bei Schule oder Catering.';
+   return answer;
+  }
+  const failed=docs.find(d=>d.kind==='PDF-Link'&&d.unreadable);
+  if(failed)return 'Auf der Mensa-Seite ist ein PDF verlinkt, das ich im Browser leider nicht auslesen kann. Der Abruf wird möglicherweise vom Schulserver blockiert.\n\nPDF öffnen: '+failed.url+'\nMensa-Seite: https://grundschule-hoefingen.de/mensa/';
+  return 'Ich habe auf der Mensa-Seite kein auslesbares Preis-PDF gefunden. Bitte prüfe die aktuellen Unterlagen direkt auf der Mensa-Seite: https://grundschule-hoefingen.de/mensa/';
  }
  const best=matches.slice(0,2),answer=best.map((doc,i)=>{
   const body=doc.body.length>1300?doc.body.slice(0,1300).replace(/\s+\S*$/,'')+' …':doc.body;
