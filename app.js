@@ -264,7 +264,35 @@ function closeCalendar(){document.querySelector('#calendar').hidden=true}
 document.querySelectorAll('a[href="#calendar"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openCalendar()}));
 document.querySelector('nav a[href="#"]').addEventListener('click',e=>{e.preventDefault();closeNewsDetail(false);showHomeContent(true);closeCalendar();closeInfoViews();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'));window.scrollTo({top:0,behavior:'smooth'})});
 
-/* Mehr-Bereich, Farbschema und App-Sprache */
+
+/* Kostenloser, regelbasierter Schulassistent – Antworten aus den vorhandenen App-Informationen */
+const assistantSection=document.querySelector('#assistant');
+function openAssistant(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();closeMore();assistantSection.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#assistant'));requestAnimationFrame(()=>assistantSection.scrollIntoView({behavior:'smooth',block:'start'}))}
+function closeAssistant(){if(assistantSection)assistantSection.hidden=true}
+document.querySelector('nav a[href="#assistant"]')?.addEventListener('click',e=>{e.preventDefault();openAssistant()});
+['#','#news','#infos','#calendar','#more'].forEach(sel=>document.querySelectorAll('nav a[href="'+sel+'"]').forEach(el=>el.addEventListener('click',closeAssistant)));
+const assistantChat=document.querySelector('#assistant-chat'),assistantInput=document.querySelector('#assistant-input');
+let assistantLastAnswer='';
+function assistantReply(question){const q=question.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+ if(/krank|krankmeld|fieber|erkaelt|fehlt|abwesend/.test(q))return 'Wenn dein Kind krank ist, melde es bitte bis spätestens 08:00 Uhr schriftlich über schul.cloud oder telefonisch im Sekretariat krank.\\n\\nSekretariat: 07152 9904822. In der Regel informiert die Schule die Schulkindbetreuung. Das Mittagessen von Sander Catering musst du zusätzlich bis 08:00 Uhr über die Catering-App abbestellen.';
+ if(/mittagessen|essen|catering|sander/.test(q))return 'Das Mittagessen von Sander Catering musst du im Krankheitsfall bitte selbst morgens bis 08:00 Uhr über die Catering-App abbestellen.';
+ if(/betreuung|abhol|abholen|frueh|spaet|telefon/.test(q))return 'Die Schulkindbetreuung erreichst du unter 07152 9904825 oder mobil unter 0175 2414270. Wenn dein Kind nach Unterrichtsschluss früher abgeholt wird, informiere bitte direkt die Betreuung.';
+ if(/beurlaub|urlaub|antrag|facharzt|termin/.test(q))return 'Eine Beurlaubung ist nur in besonders begründeten Ausnahmefällen mit rechtzeitigem schriftlichem Antrag möglich. Direkt vor oder nach den Schulferien ist eine Beurlaubung zur Urlaubsverlängerung nicht vorgesehen. Bei einem vorzeitigen Verlassen des Unterrichts, z. B. wegen eines Facharzttermins, informiere bitte den Klassenlehrer mindestens 3 Tage vorher schriftlich. Den Antrag findest du auf der Schulhomepage unter Formulare: https://grundschule-hoefingen.de/formulare/';
+ if(/formular|dokument|download/.test(q))return 'Die Formulare der Schule findest du hier: https://grundschule-hoefingen.de/formulare/ In der App gibt es unter „Informationen“ ebenfalls den Bereich „Formulare“.';
+ if(/unterricht|uhrzeit|stundenplan|schulbeginn|schulschluss/.test(q))return 'Die App enthält die zuletzt veröffentlichten Unterrichtszeiten. Bitte beachte den Hinweis, dass die angezeigten Stundenpläne noch dem Stand 2025/2026 entsprechen können. Öffne in der App „Informationen“ → „Unterrichtszeiten“.';
+ if(/ferien|schliess|geschlossen|betreuungstag|ferienbetreuung/.test(q))return 'Die Ferientermine und Betreuungstage findest du im Schulkalender der App. Dort kannst du zwischen Listen- und Monatsansicht wechseln.';
+ if(/kontakt|sekretariat|telefonnummer|telefon/.test(q))return 'Das Sekretariat erreichst du unter 07152 9904822. Die Schulkindbetreuung erreichst du unter 07152 9904825 oder mobil unter 0175 2414270.';
+ if(/foerderverein|förderverein|mitglied|helfen|spende/.test(q))return 'Informationen und Termine des Fördervereins findest du im Bereich „Förderverein“ unter „Informationen“ sowie im Schulkalender.';
+ return 'Dazu habe ich in den aktuell hinterlegten App-Informationen leider keine sichere Antwort. Bitte schau auf der offiziellen Schulhomepage nach: https://grundschule-hoefingen.de/ oder wende dich direkt an das Sekretariat (07152 9904822).';}
+function assistantAdd(text,isUser=false){const el=document.createElement('div');el.className='assistant-message '+(isUser?'assistant-user':'assistant-bot');el.textContent=text;assistantChat.append(el);assistantChat.scrollTop=assistantChat.scrollHeight;if(!isUser)assistantLastAnswer=text}
+function assistantAsk(question){const q=(question||'').trim();if(!q)return;assistantAdd(q,true);assistantInput.value='';assistantAdd(assistantReply(q));}
+document.querySelector('#assistant-form')?.addEventListener('submit',e=>{e.preventDefault();assistantAsk(assistantInput.value)});
+document.querySelectorAll('[data-assistant-question]').forEach(b=>b.addEventListener('click',()=>assistantAsk(b.dataset.assistantQuestion)));
+document.querySelector('#assistant-clear')?.addEventListener('click',()=>{assistantChat.replaceChildren();assistantAdd('Der Chat ist leer. Was möchtest du wissen?')});
+document.querySelector('#assistant-speak')?.addEventListener('click',()=>{if(!assistantLastAnswer||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(assistantLastAnswer))});
+const assistantMic=document.querySelector('#assistant-mic');
+if(assistantMic){const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SpeechRecognition){assistantMic.disabled=true;assistantMic.title='Spracheingabe wird von diesem Browser nicht unterstützt'}else{assistantMic.addEventListener('click',()=>{const recognition=new SpeechRecognition();recognition.lang='de-DE';recognition.interimResults=false;recognition.maxAlternatives=1;assistantMic.textContent='⏺️';recognition.onresult=e=>{assistantInput.value=e.results[0][0].transcript;assistantInput.focus()};recognition.onerror=()=>{assistantMic.textContent='🎙️'};recognition.onend=()=>{assistantMic.textContent='🎙️'};recognition.start()})}}
+\n/* Mehr-Bereich, Farbschema und App-Sprache */
 const moreSection=document.querySelector('#more');
 function closeMore(){if(moreSection)moreSection.hidden=true}
 function openMore(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();moreSection.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));applyTranslations();requestAnimationFrame(()=>moreSection.scrollIntoView({behavior:'smooth',block:'start'}))}
