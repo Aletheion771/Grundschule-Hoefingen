@@ -162,24 +162,65 @@ async function answerNextMeeting(){
  const e=matches[0];
  return 'Die nächste Sitzung des Fördervereins ist laut aktueller Terminübersicht am '+e.date.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})+'.\n\n'+e.title+'\n\nQuelle: '+(calendar.link||'https://grundschule-hoefingen.de/termine/');
 }
-async function reply(q){
- const normalized=q.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- if(/sitzung|foerderverein|elternbeirat/.test(normalized)&&/wann|naechst|termin|findet|ist/.test(normalized)){try{return await answerNextMeeting()}catch(e){return 'Ich konnte die aktuelle Terminübersicht gerade nicht abrufen. Bitte prüfe https://grundschule-hoefingen.de/termine/ und versuche es später erneut.'}}
- const topic=TOPICS.find(t=>t.test.test(q.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'')));
- if(!topic)return 'Ich kann deine Frage noch keinem passenden Bereich der Schulhomepage zuordnen. Bitte formuliere sie etwas anders oder wähle ein Thema. Du kannst auch direkt auf der Schulhomepage suchen: https://grundschule-hoefingen.de/';
- const errors=[];
- for(const slug of topic.slugs){
-  try{
-   const page=await getSchoolPage(slug);
-   const sections=extractSections(page);
-   if(!sections.length)continue;
-   const relevant=selectRelevantSections(sections,q,slug);
-   const answer=relevant.map(section=>(section.heading?section.heading+'\n':'')+section.body).join('\n\n');
-   const modified=page.modified?new Date(page.modified).toLocaleDateString('de-DE'):'';
-   return topic.label+' – aus den aktuell abgerufenen Angaben der Schulhomepage:\n\n'+answer+'\n\nQuelle: '+page.link+(modified?'\nStand der Seite: '+modified:'');
-  }catch(e){errors.push(slug+': '+e.message)}
+const STOPWORDS=new Set(['mein','meine','meinen','meinem','meiner','kind','bitte','kann','können','koennen','muss','müssen','muessen','ich','wir','uns','unser','eine','einen','einem','einer','der','die','das','den','dem','des','und','oder','für','fuer','von','mit','auf','wie','was','wo','wann','wer','ist','sind','gibt','es','heute','morgen','noch','auch','zum','zur','im','in','am','an','ab','bei','nach','vor','über','ueber']);
+const SYNONYMS=[[/krank|fieber|fehlt|abwesend|krankmeld/,'krank krankmeldung entschuldigung fehlen sekretariat'],[/abhol|abholen|frueher|früh|vorzeitig/,'abholung früher betreuung'],[/mittagessen|mensa|essen|catering/,'mittagessen mensa sander verpflegung'],[/gebuehr|gebühr|kosten|preis|kostet/,'kosten gebühren beitrag preis'],[/anmeld|registrier/,'anmeldung anmelden formular'],[/urlaub|beurlaub|freistell/,'beurlaubung freistellung antrag'],[/foerderverein|förderverein|mitglied/,'förderverein mitgliedschaft beitrag spende'],[/sitzung|versammlung/,'sitzung versammlung'],[/telefon|anruf|erreich/,'telefon kontakt sekretariat']];
+let knowledgeCache=null,knowledgeAt=0;
+function normalizeText(s){return (s||'').toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9äöüß]+/g,' ').trim()}
+function questionTerms(q){
+ const normalized=normalizeText(q),terms=normalized.split(/\s+/).filter(w=>w.length>2&&!STOPWORDS.has(w));
+ let expanded=[...terms];
+ SYNONYMS.forEach(([re,words])=>{if(re.test(normalized))expanded.push(...words.split(' '))});
+ return [...new Set(expanded)];
+}
+async function loadKnowledge(){
+ if(knowledgeCache&&Date.now()-knowledgeAt<5*60*1000)return knowledgeCache;
+ const [pagesResult,feedResult]=await Promise.allSettled([
+  fetch(SCHOOL_API+'?per_page=100&page=1&_fields=title,link,content,modified,slug',{headers:{Accept:'application/json'},cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Seiten HTTP '+r.status);return r.json()}),
+  fetch(APP_FEED,{headers:{Accept:'application/json'},cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Feed HTTP '+r.status);return r.json()})
+ ]);
+ const docs=[];
+ if(pagesResult.status==='fulfilled'&&Array.isArray(pagesResult.value)){
+  pagesResult.value.forEach(page=>extractSections(page).forEach(section=>docs.push({title:page.title?.rendered||page.slug,heading:section.heading,body:section.body,url:page.link,modified:page.modified,kind:'Schulseite'})));
  }
- return 'Ich konnte die passende Seite gerade nicht direkt von der Schulhomepage abrufen. Es werden deshalb keine möglicherweise veralteten Telefonnummern oder Fristen angezeigt. Bitte öffne den Bereich „'+topic.label+'“ auf https://grundschule-hoefingen.de/ oder versuche es später erneut.';
+ if(feedResult.status==='fulfilled'){
+  const feed=feedResult.value;
+  (Array.isArray(feed.posts)?feed.posts:[]).forEach(post=>{
+   const title=post.title?.rendered||'Aktuelle Meldung',body=post.content?.rendered||post.excerpt?.rendered||'';
+   const doc=document.createElement('div');doc.innerHTML=body;
+   const text=doc.innerText.trim();
+   if(text)docs.push({title,heading:title,body:text.slice(0,12000),url:post.link||'https://grundschule-hoefingen.de/',modified:post.modified||post.date,kind:'Aktuelle Meldung'});
+  });
+  if(feed.calendar?.content?.rendered){
+   extractSections({content:feed.calendar.content}).forEach(section=>docs.push({title:'Termine',heading:section.heading,body:section.body,url:feed.calendar.link||'https://grundschule-hoefingen.de/termine/',modified:feed.calendar.modified,kind:'Termine'}));
+  }
+ }
+ if(!docs.length)throw Error('Keine WordPress-Inhalte abrufbar');
+ knowledgeCache=docs;knowledgeAt=Date.now();return docs;
+}
+function findKnowledge(q,docs){
+ const terms=questionTerms(q),normalized=normalizeText(q);
+ return docs.map(doc=>{
+  const heading=normalizeText(doc.title+' '+doc.heading),body=normalizeText(doc.body),all=heading+' '+body;
+  let score=0;terms.forEach(term=>{if(heading.includes(normalizeText(term)))score+=4;else if(body.includes(normalizeText(term)))score+=1});
+  if(normalized.length>7&&all.includes(normalized))score+=10;
+  return {...doc,score};
+ }).filter(x=>x.score>=3).sort((a,b)=>b.score-a.score).slice(0,5);
+}
+async function reply(q){
+ const normalized=normalizeText(q);
+ if(/sitzung|foerderverein|elternbeirat/.test(normalized)&&/wann|naechst|termin|findet|ist/.test(normalized)){
+  try{const meeting=await answerNextMeeting();if(!meeting.includes('keinen zukünftigen Termin'))return meeting}catch(e){}
+ }
+ let docs;
+ try{docs=await loadKnowledge()}catch(e){return 'Ich kann die WordPress-Inhalte gerade nicht abrufen. Bitte versuche es später erneut oder öffne die Schulhomepage: https://grundschule-hoefingen.de/'}
+ const matches=findKnowledge(q,docs);
+ if(!matches.length)return 'Dazu habe ich in den aktuell abrufbaren WordPress-Inhalten keine ausreichend passende Information gefunden. Ich möchte dir nichts Falsches sagen. Bitte präzisiere deine Frage oder schau auf der Schulhomepage nach: https://grundschule-hoefingen.de/';
+ const best=matches.slice(0,3),answer=best.map((doc,i)=>{
+  const body=doc.body.length>1300?doc.body.slice(0,1300).replace(/\s+\S*$/,'')+' …':doc.body;
+  const modified=doc.modified?new Date(doc.modified).toLocaleDateString('de-DE'):'';
+  return (i+1)+'. '+(doc.title||doc.heading)+'\n'+body+'\nQuelle: '+doc.url+(modified?' (Stand: '+modified+')':'');
+ }).join('\n\n');
+ return 'Ich habe passende Informationen in den aktuellen WordPress-Inhalten gefunden:\n\n'+answer;
 }
 function add(t,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=t;chat.append(el);chat.scrollTop=chat.scrollHeight;if(who==='bot')last=t}
 async function ask(q){q=(q||'').trim();if(!q)return;add(q,'user');input.value='';const loading=document.createElement('div');loading.className='msg bot';loading.textContent='Ich suche die aktuellen Informationen auf der Schulhomepage …';chat.append(loading);chat.scrollTop=chat.scrollHeight;try{loading.textContent=await reply(q)}catch(e){loading.textContent='Die Schulhomepage ist gerade nicht erreichbar. Bitte versuche es später erneut.'}last=loading.textContent;chat.scrollTop=chat.scrollHeight}
