@@ -58,35 +58,61 @@ const TOPICS=[
  {test:/hausordnung|roller|fahrrad|pause|schulgel[aä]nde/,slugs:['schulordnung'],label:'Schulordnung'},
  {test:/mensa|verpflegung/,slugs:['mensa','krankmeldung-beurlaubung'],label:'Mensa und Mittagessen'}
 ];
-const pageCache=new Map();
 async function getSchoolPage(slug){
- if(pageCache.has(slug))return pageCache.get(slug);
- const promise=(async()=>{
-  const url=SCHOOL_API+'?slug='+encodeURIComponent(slug)+'&_fields=title,link,content,modified';
-  const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
-  if(!response.ok)throw Error('HTTP '+response.status);
-  const pages=await response.json();
-  if(!Array.isArray(pages)||!pages.length)throw Error('Seite nicht gefunden: '+slug);
-  return pages[0];
- })();
- pageCache.set(slug,promise);
- try{return await promise}catch(e){pageCache.delete(slug);throw e}
+ const url=SCHOOL_API+'?slug='+encodeURIComponent(slug)+'&_fields=title,link,content,modified';
+ const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
+ if(!response.ok)throw Error('HTTP '+response.status);
+ const pages=await response.json();
+ if(!Array.isArray(pages)||!pages.length)throw Error('Seite nicht gefunden: '+slug);
+ return pages[0];
 }
-function pageText(page){
+function extractSections(page){
  const doc=new DOMParser().parseFromString(page.content?.rendered||'','text/html');
  doc.querySelectorAll('script,style,svg,button,form,nav,footer').forEach(el=>el.remove());
- return (doc.querySelector('.entry-content,.page-content,main,article')||doc.body).innerText
-  .replace(/[	 ]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+ const root=doc.querySelector('.entry-content,.page-content,main,article')||doc.body;
+ const sections=[];let current={heading:'',parts:[]};
+ const flush=()=>{const body=current.parts.join('\n').replace(/\n{3,}/g,'\n\n').trim();if(body)sections.push({heading:current.heading,body,text:(current.heading+'\n'+body).trim()});current={heading:'',parts:[]}};
+ const walk=node=>{
+  [...node.children].forEach(el=>{
+   if(/^H[1-4]$/.test(el.tagName)){flush();current.heading=el.innerText.trim();return}
+   if(['P','UL','OL','TABLE','BLOCKQUOTE'].includes(el.tagName)){const value=el.innerText.trim();if(value)current.parts.push(value);return}
+   if(['DIV','SECTION','ARTICLE'].includes(el.tagName)){walk(el);return}
+   const value=el.innerText?.trim();if(value)current.parts.push(value);
+  });
+ };
+ walk(root);flush();
+ if(!sections.length){const value=root.innerText.trim();if(value)sections.push({heading:'',body:value,text:value})}
+ return sections;
 }
-function selectAnswerText(text,q){
- const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
- const terms=q.toLocaleLowerCase('de-DE').replace(/[?!.,]/g,'').split(/\s+/).filter(w=>w.length>3);
- const scored=lines.map((line,i)=>({line,i,score:terms.reduce((n,t)=>n+(line.toLocaleLowerCase('de-DE').includes(t)?1:0),0)}));
- const relevant=scored.filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,12).sort((a,b)=>a.i-b.i);
- if(relevant.length<2)return text.slice(0,2600);
- const chosen=new Set();
- relevant.forEach(x=>{for(let i=Math.max(0,x.i-1);i<=Math.min(lines.length-1,x.i+2);i++)chosen.add(i)});
- return [...chosen].sort((a,b)=>a-b).map(i=>lines[i]).join('\n').slice(0,3000);
+function termsForQuestion(q){
+ const s=q.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const groups=[
+  {re:/krank|fieber|fehlt|abwesend|krankmeld/,terms:['krank','krankmeldung','sekretariat','schulkindbetreuung','mittagessen','abbestellen','abholung']},
+  {re:/mittagessen|essen|catering|sander/,terms:['mittagessen','sander','catering','abbestellen','krankheit']},
+  {re:/frueh.*abhol|frueher.*abhol|abholung/,terms:['frühere abholung','abholung','betreuung','telefon']},
+  {re:/beurlaub|urlaub|facharzt/,terms:['beurlaubung','antrag','ferien','facharzt','bescheinigung']},
+  {re:/telefon|kontakt|sekretariat|oeffnungszeit/,terms:['telefon','sekretariat','kontakt','öffnungszeiten','telefonnummer']},
+  {re:/betreuung|abhol/,terms:['betreuung','telefon','zeiten','abholung']},
+  {re:/ganztag|ags|lernzeit/,terms:['ganztag','lernzeit','ags','anmeldung','mittagessen']},
+  {re:/ferien/,terms:['ferien','betreuung','schließtage','termine']},
+  {re:/einschul/,terms:['einschulung','schulanfang','termine','anmeldung']}
+ ];
+ const match=groups.find(g=>g.re.test(s));
+ return match?.terms||s.split(/[^a-zäöüß0-9]+/).filter(w=>w.length>3);
+}
+function selectRelevantSections(sections,q,slug){
+ const s=q.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ if(slug==='krankmeldung-beurlaubung'&&/krank|fieber|fehlt|abwesend|krankmeld/.test(s))return sections;
+ if(slug==='schulkindbetreuung'&&/betreuung|abhol/.test(s)&&!/ganztag|ags/.test(s))return sections;
+ const terms=termsForQuestion(q);
+ const ranked=sections.map((section,index)=>{
+  const hay=(section.heading+' '+section.body).toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const score=terms.reduce((n,t)=>n+(hay.includes(t.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,''))?2:0),0);
+  return {section,index,score};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+ if(!ranked.length)return sections.slice(0,5);
+ const best=ranked.slice(0,5).sort((a,b)=>a.index-b.index);
+ return best.map(x=>x.section);
 }
 async function reply(q){
  const topic=TOPICS.find(t=>t.test.test(q.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'')));
@@ -95,11 +121,12 @@ async function reply(q){
  for(const slug of topic.slugs){
   try{
    const page=await getSchoolPage(slug);
-   const content=pageText(page);
-   if(!content)continue;
-   const answer=selectAnswerText(content,q);
+   const sections=extractSections(page);
+   if(!sections.length)continue;
+   const relevant=selectRelevantSections(sections,q,slug);
+   const answer=relevant.map(section=>(section.heading?section.heading+'\\n':'')+section.body).join('\\n\\n');
    const modified=page.modified?new Date(page.modified).toLocaleDateString('de-DE'):'';
-   return topic.label+' – direkt aus der aktuellen Schulhomepage:\n\n'+answer+'\n\nQuelle: '+page.link+(modified?'\nStand der Seite: '+modified:'');
+   return topic.label+' – aus den aktuell abgerufenen Angaben der Schulhomepage:\\n\\n'+answer+'\\n\\nQuelle: '+page.link+(modified?'\\nStand der Seite: '+modified:'');
   }catch(e){errors.push(slug+': '+e.message)}
  }
  return 'Ich konnte die passende Seite gerade nicht direkt von der Schulhomepage abrufen. Es werden deshalb keine möglicherweise veralteten Telefonnummern oder Fristen angezeigt. Bitte öffne den Bereich „'+topic.label+'“ auf https://grundschule-hoefingen.de/ oder versuche es später erneut.';
