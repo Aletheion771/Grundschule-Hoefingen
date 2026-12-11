@@ -124,9 +124,9 @@ async function reply(q){
    const sections=extractSections(page);
    if(!sections.length)continue;
    const relevant=selectRelevantSections(sections,q,slug);
-   const answer=relevant.map(section=>(section.heading?section.heading+'\\n':'')+section.body).join('\\n\\n');
+   const answer=relevant.map(section=>(section.heading?section.heading+'\n':'')+section.body).join('\n\n');
    const modified=page.modified?new Date(page.modified).toLocaleDateString('de-DE'):'';
-   return topic.label+' – aus den aktuell abgerufenen Angaben der Schulhomepage:\\n\\n'+answer+'\\n\\nQuelle: '+page.link+(modified?'\\nStand der Seite: '+modified:'');
+   return topic.label+' – aus den aktuell abgerufenen Angaben der Schulhomepage:\n\n'+answer+'\n\nQuelle: '+page.link+(modified?'\nStand der Seite: '+modified:'');
   }catch(e){errors.push(slug+': '+e.message)}
  }
  return 'Ich konnte die passende Seite gerade nicht direkt von der Schulhomepage abrufen. Es werden deshalb keine möglicherweise veralteten Telefonnummern oder Fristen angezeigt. Bitte öffne den Bereich „'+topic.label+'“ auf https://grundschule-hoefingen.de/ oder versuche es später erneut.';
