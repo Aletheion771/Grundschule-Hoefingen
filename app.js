@@ -292,7 +292,8 @@ document.querySelector('#assistant-clear')?.addEventListener('click',()=>{assist
 document.querySelector('#assistant-speak')?.addEventListener('click',()=>{if(!assistantLastAnswer||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(assistantLastAnswer))});
 const assistantMic=document.querySelector('#assistant-mic');
 if(assistantMic){const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SpeechRecognition){assistantMic.disabled=true;assistantMic.title='Spracheingabe wird von diesem Browser nicht unterstützt'}else{assistantMic.addEventListener('click',()=>{const recognition=new SpeechRecognition();recognition.lang='de-DE';recognition.interimResults=false;recognition.maxAlternatives=1;assistantMic.textContent='⏺️';recognition.onresult=e=>{assistantInput.value=e.results[0][0].transcript;assistantInput.focus()};recognition.onerror=()=>{assistantMic.textContent='🎙️'};recognition.onend=()=>{assistantMic.textContent='🎙️'};recognition.start()})}}
-\n/* Mehr-Bereich, Farbschema und App-Sprache */
+
+/* Mehr-Bereich, Farbschema und App-Sprache */
 const moreSection=document.querySelector('#more');
 function closeMore(){if(moreSection)moreSection.hidden=true}
 function openMore(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();moreSection.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));applyTranslations();requestAnimationFrame(()=>moreSection.scrollIntoView({behavior:'smooth',block:'start'}))}
