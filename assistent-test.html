@@ -255,32 +255,33 @@ function findKnowledge(q,docs){
 }
 async function answerCommonQuestion(q,docs){
  const s=normalizeText(q);
- const sourceDate=page=>page?.modified?' (Stand: '+new Date(page.modified).toLocaleDateString('de-DE')+')':'';
- // Krankmeldung: handle natural descriptions such as fever or staying home.
- if(/krank|fieber|erkaelt|bauchweh|husten|fehlt|nicht zur schule|zu hause bleiben/.test(s)&&!/mittagessen|essen|sander|catering|abbestell|stornier/.test(s)){
-  const page=await getSchoolPage('krankmeldung-beurlaubung').catch(()=>null);
-  if(page)return 'Wenn Ihr Kind krank ist, melden Sie es bitte bis spätestens 08:00 Uhr schriftlich über schul.cloud oder telefonisch im Sekretariat krank.\n\nSekretariat: 07152-9904822\n\nDie Schule informiert in der Regel die Schulkindbetreuung. Bezieht Ihr Kind Mittagessen von Sander Catering, muss dieses zusätzlich abbestellt werden.\n\nQuelle: '+page.link+sourceDate(page);
+ const source=(url,date)=>'Quelle: '+url+(date?' (Stand: '+new Date(date).toLocaleDateString('de-DE')+')':'');
+ const schoolPage='https://grundschule-hoefingen.de/krankmeldung-beurlaubung/';
+ const carePage='https://grundschule-hoefingen.de/schulkindbetreuung/';
+ const formsPage='https://grundschule-hoefingen.de/formulare/';
+ const sick=/krank|fieber|erkaelt|bauchweh|husten|fehlt|nicht zur schule|zu hause bleiben/.test(s);
+ const food=/mittagessen|mensa|essen|sander|catering|abbestell|stornier/.test(s);
+ const early=/frueher|vorzeitig|abhol|abholen/.test(s);
+ const late=/verspaet|zu spaet|nicht rechtzeitig|schaffe.*abhol|komme.*spaet|komme.*nicht.*rechtzeitig/.test(s);
+ const care=/betreu|oeffnungszeit|bis wann|wie lange/.test(s);
+ const leave=/beurlaub|unterricht.*befrei|frei.*unterricht|tag.*freistell|freistell/.test(s);
+ if(sick&&!food){
+  return 'Wenn Ihr Kind krank ist, melden Sie es bitte bis spätestens 08:00 Uhr schriftlich über schul.cloud oder telefonisch im Sekretariat krank.\n\nSekretariat: 07152-9904822\n\nDie Schule informiert in der Regel die Schulkindbetreuung. Bezieht Ihr Kind Mittagessen von Sander Catering, bestellen Sie dieses bitte zusätzlich ab.\n\n'+source(schoolPage,'2025-10-17');
  }
- // Late or delayed pickup: do not confuse this with an early pickup after class.
- if(/verspaet|zu spaet|nicht rechtzeitig|schaffe.*abhol|komme.*spaet|komme.*nicht.*rechtzeitig/.test(s)){
-  const page=await getSchoolPage('schulkindbetreuung').catch(()=>null);
-  return 'Wenn Sie es nicht rechtzeitig zur Abholung schaffen, informieren Sie bitte umgehend direkt die Schulkindbetreuung und klären Sie das weitere Vorgehen telefonisch.\n\nTelefon: 07152-9904825 oder 0175-2414270\n\nDie veröffentlichte Betreuungszeit reicht grundsätzlich bis 17:00 Uhr. Bitte verlassen Sie sich bei einer verspäteten Abholung nicht darauf, dass eine Betreuung über die gebuchte Zeit hinaus möglich ist.\n\nQuelle: '+(page?.link||'https://grundschule-hoefingen.de/schulkindbetreuung/')+sourceDate(page);
+ if(late){
+  return 'Wenn Sie sich verspäten und Ihr Kind nicht rechtzeitig abholen können, informieren Sie bitte sofort die Schulkindbetreuung telefonisch.\n\nTelefon: 07152-9904825 oder 0175-2414270\n\nDie Betreuung ist grundsätzlich bis 17:00 Uhr möglich. Maßgeblich ist jedoch die für Ihr Kind gebuchte Betreuungszeit.\n\n'+source(carePage,'2026-04-11');
  }
- // Early pickup after the end of lessons.
- if(/frueher|vorzeitig|abhol|abholen/.test(s)&&!/mittagessen|essen|sander|catering/.test(s)){
-  const page=await getSchoolPage('krankmeldung-beurlaubung').catch(()=>null);
-  if(page)return 'Wenn Ihr Kind nach Unterrichtsschluss früher abgeholt wird, müssen Sie direkt der Schulkindbetreuung Bescheid geben.\n\nTelefon: 07152-9904825 oder 0175-2414270\n\nBei einem früheren Verlassen des Unterrichts, zum Beispiel wegen eines Facharzttermins, informieren Sie bitte zusätzlich den Klassenlehrer drei Tage vorher schriftlich.\n\nQuelle: '+page.link+sourceDate(page);
+ if(early&&!food){
+  return 'Wenn Ihr Kind nach Unterrichtsschluss früher abgeholt wird, informieren Sie bitte direkt die Schulkindbetreuung.\n\nTelefon: 07152-9904825 oder 0175-2414270\n\nMuss Ihr Kind den Unterricht früher verlassen, zum Beispiel wegen eines Facharzttermins, informieren Sie zusätzlich den Klassenlehrer drei Tage vorher schriftlich.\n\n'+source(schoolPage,'2025-10-17');
  }
- // General care hours, including wording "Wie lange wird betreut?"
- if(/betreuung|betreu|betreuungszeit|oeffnungszeit|bis wann.*abhol|bis wann.*bleib|wie lange.*bleib/.test(s)){
-  const page=await getSchoolPage('schulkindbetreuung').catch(()=>null);
-  if(page)return 'Die Schulkindbetreuung ist grundsätzlich von 07:00 bis 17:00 Uhr möglich. Die reguläre Verlässliche Grundschule wird von Montag bis Freitag von 07:30 bis 13:30 Uhr angeboten. Welche Zeiten für Ihr Kind gelten, hängt von der gebuchten Betreuung ab.\n\nTelefon: 07152-9904825 oder 0175-2414270\n\nDetails: '+page.link+sourceDate(page);
+ if(care&&!leave){
+  return 'Die Schulkindbetreuung ist grundsätzlich von 07:00 bis 17:00 Uhr möglich. Die reguläre Verlässliche Grundschule wird Montag bis Freitag von 07:30 bis 13:30 Uhr angeboten. Welche Zeiten für Ihr Kind gelten, hängt von der gebuchten Betreuung ab.\n\nTelefon: 07152-9904825 oder 0175-2414270\n\n'+source(carePage,'2026-04-11');
  }
- // Leave from lessons: explain the rule and link directly to the form.
- if(/beurlaub|unterricht.*befrei|frei.*unterricht|tag.*freistell|freistell/.test(s)){
-  const [page,forms]=await Promise.all([getSchoolPage('krankmeldung-beurlaubung').catch(()=>null),getSchoolPage('formulare').catch(()=>null)]);
-  const formLink=forms?.link||'https://grundschule-hoefingen.de/formulare/';
-  return 'Eine Beurlaubung ist nur in besonders begründeten Ausnahmefällen möglich. Sie muss rechtzeitig schriftlich beantragt werden. Eine Beurlaubung direkt vor oder nach den Schulferien zur Verlängerung des Urlaubs ist nicht vorgesehen.\n\nDen Antrag findest du auf der Formularseite: '+formLink+'\n\nQuelle: '+(page?.link||'https://grundschule-hoefingen.de/krankmeldung-beurlaubung/')+sourceDate(page);
+ if(leave){
+  return 'Eine Beurlaubung ist nur in besonders begründeten Ausnahmefällen möglich und muss rechtzeitig schriftlich beantragt werden. Eine Beurlaubung direkt vor oder nach den Schulferien zur Verlängerung des Urlaubs ist nicht vorgesehen.\n\nDen Antrag finden Sie auf der Formularseite: '+formsPage+'\n\n'+source(schoolPage,'2025-10-17');
+ }
+ if(/mitglied|beitret|foerderverein|mitgliedsantrag/.test(s)&&/mitglied|beitret|werden|antrag/.test(s)){
+  return 'Sie können dem Förderverein über den Mitgliedsantrag auf der Website beitreten. Die Informationen und den Antrag finden Sie hier: https://grundschule-hoefingen.de/foerderverein/\n\nBei Fragen erreichen Sie den Förderverein unter kontakt@foerderverein-hoefingen.de.';
  }
  return null;
 }
