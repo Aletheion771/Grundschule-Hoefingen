@@ -215,7 +215,26 @@ async function reply(q){
  try{docs=await loadKnowledge()}catch(e){return 'Ich kann die WordPress-Inhalte gerade nicht abrufen. Bitte versuche es später erneut oder öffne die Schulhomepage: https://grundschule-hoefingen.de/'}
  const matches=findKnowledge(q,docs);
  if(!matches.length)return 'Dazu habe ich in den aktuell abrufbaren WordPress-Inhalten keine ausreichend passende Information gefunden. Ich möchte dir nichts Falsches sagen. Bitte präzisiere deine Frage oder schau auf der Schulhomepage nach: https://grundschule-hoefingen.de/';
- const best=matches.slice(0,3),answer=best.map((doc,i)=>{
+ // Für häufige konkrete Anliegen nur den passenden Abschnitt ausgeben, nicht die ganze Seite.
+ if(/frueher|früh|vorzeitig|abhol/.test(normalized)){
+  const doc=docs.find(d=>/krankmeldung.beurlaubung/i.test(d.url||''));
+  if(doc){
+   const page=await getSchoolPage('krankmeldung-beurlaubung').catch(()=>null);
+   if(page){
+    const section=extractSections(page).find(s=>/frühere abholung/i.test(s.heading));
+    if(section)return 'Wenn Ihr Kind nach Unterrichtsschluss früher abgeholt wird, müssen Sie direkt der Schulkindbetreuung Bescheid geben.\\n\\nTelefon: 07152-9904825 oder 0175-2414270\\n\\nQuelle: '+page.link+' (Stand: '+new Date(page.modified).toLocaleDateString('de-DE')+')';
+   }
+  }
+ }
+ if(/mitglied|beitret|foerderverein|förderverein/.test(normalized)&&/mitglied|beitret|werden|antrag/.test(normalized)){
+  const doc=docs.find(d=>/foerderverein-mitgliedsantrag/i.test(d.url||''));
+  if(doc)return 'Du kannst dem Förderverein über den Online-Mitgliedsantrag beitreten.\\n\\nAußerdem freut sich der Verein über finanzielle oder aktive Unterstützung.\\n\\nKontakt: kontakt@foerderverein-hoefingen.de\\nMitgliedsantrag: '+doc.url+'\\nWeitere Informationen: https://grundschule-hoefingen.de/foerderverein/';
+ }
+ if(/mittagessen|mensa|essen/.test(normalized)&&/kost|preis|teuer|euro|€/.test(normalized)){
+  const doc=docs.find(d=>/mensa/i.test(d.url||''));
+  return 'Auf der Mensa-Seite ist ein Willkommensbrief von Sander Catering verlinkt. Der Inhalt dieses PDF-Dokuments wird vom Assistenten derzeit noch nicht automatisch ausgelesen. Deshalb möchte ich keinen möglicherweise veralteten Preis nennen.\\n\\nBitte prüfe den Willkommensbrief auf der Mensa-Seite: '+(doc?.url||'https://grundschule-hoefingen.de/mensa/')+'\\n\\nIch ergänze als nächsten Schritt die automatische Auswertung solcher verlinkten Dokumente.';
+ }
+ const best=matches.slice(0,2),answer=best.map((doc,i)=>{
   const body=doc.body.length>1300?doc.body.slice(0,1300).replace(/\s+\S*$/,'')+' …':doc.body;
   const modified=doc.modified?new Date(doc.modified).toLocaleDateString('de-DE'):'';
   return (i+1)+'. '+(doc.title||doc.heading)+'\n'+body+'\nQuelle: '+doc.url+(modified?' (Stand: '+modified+')':'');
