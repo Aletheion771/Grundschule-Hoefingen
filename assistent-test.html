@@ -43,29 +43,73 @@ form{display:flex;gap:8px;margin:10px 0}input{flex:1;min-width:0;padding:13px;bo
 </main>
 <script>
 const chat=document.querySelector('#chat'),input=document.querySelector('#question');let last='';
-function reply(q){const s=q.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
-const links={krank:'https://grundschule-hoefingen.de/krankmeldung-beurlaubung/',betreuung:'https://grundschule-hoefingen.de/schulkindbetreuung/',kontakt:'https://grundschule-hoefingen.de/kontaktformular/',formulare:'https://grundschule-hoefingen.de/formulare/',unterricht:'https://grundschule-hoefingen.de/unterrichtszeiten/',ags:'https://grundschule-hoefingen.de/ags/',mensa:'https://grundschule-hoefingen.de/mensa/',cloud:'https://grundschule-hoefingen.de/schul-cloud/',termine:'https://grundschule-hoefingen.de/termine/'};
-if(/krank|fieber|fehlt|abwesend|krankmeld/.test(s))return 'Wenn Ihr Kind krank ist, gehen Sie bitte so vor:\n\n1. Kind krankmelden\nBitte melden Sie Ihr Kind bis spätestens 08:00 Uhr schriftlich über schul.cloud oder telefonisch im Sekretariat krank.\nSekretariat: 07152 9904822\nIn der Regel benachrichtigt die Schule die Schulkindbetreuung über die Krankheit.\n\n2. Mittagessen abbestellen\nWenn Ihr Kind Mittagessen von Sander Catering bezieht, bestellen Sie dieses im Krankheitsfall bitte ebenfalls morgens bis 08:00 Uhr über die Catering-App ab.\n\n3. Frühere Abholung\nWenn Ihr Kind nach Unterrichtsschluss früher abgeholt wird, informieren Sie bitte direkt die Schulkindbetreuung.\nBetreuung: 07152 9904825\nMobil: 0175 2414270\n\nWeitere Informationen: '+links.krank;
-if(/mittagessen|essen|catering|sander/.test(s))return 'Wenn Ihr Kind bei Sander Catering angemeldet ist, bestellen Sie das Essen im Krankheitsfall bitte morgens bis 08:00 Uhr über die Catering-App ab. Hinweis: Ein älterer Willkommensbrief von Sander nennt 09:00 Uhr; bei der Frist gibt es also unterschiedliche Angaben. Bitte prüfen Sie die aktuell gültige Frist in Ihrem Kundenkonto. Bei Fragen zu Bestellung und Abrechnung: Sander Catering, Telefon 06766 9303 888, E-Mail abrechnung@sander-gruppe.com. Schulinfo: '+links.krank+' Mensa: '+links.mensa+' Sander: https://www.sander-kanteenie.com/';
-if(/betreuung|abhol|abholen|frueh|spaet|uhrzeit.*betreu/.test(s))return 'Die Schulkindbetreuung ist laut Schulhomepage grundsätzlich von 07:00 bis 17:00 Uhr möglich. Die verlässliche Grundschule wird Montag bis Freitag von 07:30 bis 13:30 Uhr angeboten. Für frühere Abholung nach Unterrichtsschluss bitte die Betreuung direkt informieren. Telefon: 07152-9904825, mobil: 0175-2414270. Die Betreuung nennt folgende Telefonzeiten: Mo–Do 07:00–08:00, 11:00–11:30 und 13:45–17:00 Uhr; Fr 07:00–08:00 und 11:00–17:00 Uhr. Quelle: '+links.betreuung;
-if(/beurlaub|urlaub|antrag|facharzt|termin/.test(s))return 'Eine Beurlaubung ist nur in besonders begründeten Ausnahmefällen und auf rechtzeitigen schriftlichen Antrag möglich. Eine Beurlaubung direkt vor oder nach Ferien zur Urlaubsverlängerung ist nicht vorgesehen. Bei einem vorzeitigen Verlassen des Unterrichts, z. B. für einen Facharzttermin, soll der Klassenlehrer 3 Tage vorher schriftlich informiert werden. Eine ärztliche Bescheinigung soll am nächsten Schultag bzw. bei Rückkehr vorgelegt werden. Versäumter Unterricht ist selbstständig nachzuarbeiten. Für Rückfragen: Sekretariat 07152 9904822. Formular: '+links.formulare+' Hinweise: '+links.krank;
-if(/formular|dokument|download/.test(s))return 'Die Schule stellt unter „Formulare“ unter anderem eine Veränderungsanzeige, eine Anfrage zur freiwilligen Wiederholung und den Antrag auf Beurlaubung bereit. Bei Fragen hilft das Sekretariat unter 07152 9904822 oder per E-Mail an poststelle@gs-hoefingen.schule.bwl.de. Hier öffnen: '+links.formulare;
-if(/sekretariat|kontakt|telefon|oeffnungszeit|öffnungszeit/.test(s))return 'Das Sekretariat erreichst du unter 07152-9904822. E-Mail: poststelle@gs-hoefingen.schule.bwl.de. Die Kontaktseite nennt Öffnungszeiten Montag und Freitag 07:30–12:30 Uhr sowie Dienstag bis Donnerstag 07:30–12:00 Uhr und 12:30–15:00 Uhr. Hinweis: Eine weitere Schul-Unterseite weicht bei den Zeiten ab; bitte im Zweifel kurz anrufen. Adresse: Ulmenstr. 8–12, 71229 Leonberg-Höfingen. Quelle: '+links.kontakt;
-if(/unterricht|stundenplan|schulbeginn|schulschluss|unterrichtszeit/.test(s))return 'Die veröffentlichte Seite trägt den Stand „Unterrichtszeiten 2025/2026“. Die Zeiten können für das laufende Schuljahr inzwischen veraltet sein. Bitte prüfe den aktuellen Stundenplan oder frage im Sekretariat nach: 07152 9904822, poststelle@gs-hoefingen.schule.bwl.de. Seite: '+links.unterricht;
-if(/ganztag|ags|nachmittag|lernzeit/.test(s))return 'Die veröffentlichte Ganztags-Information beschreibt für 2025/2026: Nach Unterrichtsschluss gehen die Kinder in die Schulkindbetreuung und essen dort. Um 13:30 Uhr beginnt die Lernzeit bis 14:15 Uhr, anschließend gibt es AG-Angebote bis 15:00 Uhr. Eine Anmeldung ist für 3 oder 4 Tage pro Woche möglich, gilt für ein Schuljahr und ist verbindlich. Kinder im Ganztag müssen mittags in der Schule essen. Bitte beachte: Die Seite ist für 2025/2026 beschriftet; aktuelle Angebote und Anmeldezeiträume bitte im Sekretariat prüfen: 07152 9904822. Quelle: '+links.ags;
-if(/ferien|kalender|schliess|schließ|ferienbetreuung/.test(s))return 'Ferien- und Betreuungstage sind unterschiedlich: Im Ferienplan 2026 sind Betreuungstage und Schließtage getrennt aufgeführt. Die aktuelle Datei und die Schultermine findest du hier: '+links.termine+' Bitte prüfe die jeweilige Ferienübersicht, bevor du Betreuung planst. Bei Fragen zur Ferienbetreuung: Schulkindbetreuung 07152 9904825 oder mobil 0175 2414270.';
-if(/einschul|schulanfang|schulstart|erste klasse|stufe 1/.test(s))return 'Informationen zur Einschulung werden von der Schule auf der Homepage und über die Termine veröffentlicht. Die konkreten Abläufe, Uhrzeiten und benötigten Unterlagen können sich je Jahrgang ändern. Für aktuelle Auskünfte erreichen Sie das Sekretariat unter 07152 9904822 oder per E-Mail an poststelle@gs-hoefingen.schule.bwl.de. Hinweise: '+links.termine+' oder kontaktiere das Sekretariat unter 07152-9904822.';
-if(/schul.cloud|stashcat|nachricht.*lehrer|kommunikation/.test(s))return 'Die Schule nennt schul.cloud als kostenfreie WhatsApp-Alternative. Bei mehreren Kindern kann für jedes Kind eine eigene E-Mail-Adresse verwendet werden. Alternativ wird die Stashcat-App genannt. Bei Problemen mit dem Zugang können Sie im Sekretariat nachfragen: 07152 9904822. Informationen: '+links.cloud;
-if(/hausordnung|roller|fahrrad|pause|schulgel[aä]nde/.test(s))return 'Laut Hausordnung bleiben Kinder während der Schulzeit auf dem Schulgelände. Von 07:00 bis 17:00 Uhr wird auf dem Schulgelände nur gelaufen; Fahrräder und Roller werden geschoben. In der Regenpause (rote Fahne) bleiben die Kinder auf den asphaltierten Flächen. Hausordnung: https://grundschule-hoefingen.de/schulordnung/';
-if(/mensa|verpflegung/.test(s))return 'Informationen zum Mittagessen, zur Mensa und zur Anmeldung bei Sander Catering findest du hier: '+links.mensa+' Für Fragen zu Bestellung und Abrechnung ist Sander Catering zuständig: Telefon 06766 9303 888, E-Mail abrechnung@sander-gruppe.com, Website https://www.sander-kanteenie.com/';
-return 'Dazu habe ich in der geprüften Wissenssammlung noch keine sichere Antwort. Ich möchte dir keine falschen Informationen geben. Bitte prüfe die offizielle Schulhomepage: https://grundschule-hoefingen.de/ oder kontaktiere das Sekretariat unter 07152-9904822.'}
+const SCHOOL_API='https://grundschule-hoefingen.de/wp-json/wp/v2/pages';
+const TOPICS=[
+ {test:/krank|fieber|fehlt|abwesend|krankmeld|mittagessen|essen|catering|sander/,slugs:['krankmeldung-beurlaubung','mensa'],label:'Krankmeldung und Mittagessen'},
+ {test:/betreuung|abhol|abholen|frueh|spaet|uhrzeit.*betreu/,slugs:['schulkindbetreuung'],label:'Schulkindbetreuung'},
+ {test:/beurlaub|urlaub|antrag|facharzt/,slugs:['krankmeldung-beurlaubung','formulare'],label:'Beurlaubung'},
+ {test:/formular|dokument|download/,slugs:['formulare'],label:'Formulare'},
+ {test:/sekretariat|kontakt|telefon|oeffnungszeit|öffnungszeit/,slugs:['kontaktformular','sekretariat-und-hausmeister'],label:'Kontakt und Sekretariat'},
+ {test:/unterricht|stundenplan|schulbeginn|schulschluss|unterrichtszeit/,slugs:['unterrichtszeiten'],label:'Unterrichtszeiten'},
+ {test:/ganztag|ags|nachmittag|lernzeit/,slugs:['ags','schulkindbetreuung'],label:'Ganztag und AGs'},
+ {test:/ferien|kalender|schliess|schließ|ferienbetreuung/,slugs:['termine'],label:'Ferien und Termine'},
+ {test:/einschul|schulanfang|schulstart|erste klasse|stufe 1/,slugs:['einschulung','termine'],label:'Einschulung'},
+ {test:/schul.cloud|stashcat|nachricht.*lehrer|kommunikation/,slugs:['schul-cloud'],label:'schul.cloud'},
+ {test:/hausordnung|roller|fahrrad|pause|schulgel[aä]nde/,slugs:['schulordnung'],label:'Schulordnung'},
+ {test:/mensa|verpflegung/,slugs:['mensa','krankmeldung-beurlaubung'],label:'Mensa und Mittagessen'}
+];
+const pageCache=new Map();
+async function getSchoolPage(slug){
+ if(pageCache.has(slug))return pageCache.get(slug);
+ const promise=(async()=>{
+  const url=SCHOOL_API+'?slug='+encodeURIComponent(slug)+'&_fields=title,link,content,modified';
+  const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const pages=await response.json();
+  if(!Array.isArray(pages)||!pages.length)throw Error('Seite nicht gefunden: '+slug);
+  return pages[0];
+ })();
+ pageCache.set(slug,promise);
+ try{return await promise}catch(e){pageCache.delete(slug);throw e}
+}
+function pageText(page){
+ const doc=new DOMParser().parseFromString(page.content?.rendered||'','text/html');
+ doc.querySelectorAll('script,style,svg,button,form,nav,footer').forEach(el=>el.remove());
+ return (doc.querySelector('.entry-content,.page-content,main,article')||doc.body).innerText
+  .replace(/[\\t ]+\\n/g,'\\n').replace(/\\n{3,}/g,'\\n\\n').trim();
+}
+function selectAnswerText(text,q){
+ const lines=text.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
+ const terms=q.toLocaleLowerCase('de-DE').replace(/[?!.,]/g,'').split(/\\s+/).filter(w=>w.length>3);
+ const scored=lines.map((line,i)=>({line,i,score:terms.reduce((n,t)=>n+(line.toLocaleLowerCase('de-DE').includes(t)?1:0),0)}));
+ const relevant=scored.filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,12).sort((a,b)=>a.i-b.i);
+ if(relevant.length<2)return text.slice(0,2600);
+ const chosen=new Set();
+ relevant.forEach(x=>{for(let i=Math.max(0,x.i-1);i<=Math.min(lines.length-1,x.i+2);i++)chosen.add(i)});
+ return [...chosen].sort((a,b)=>a-b).map(i=>lines[i]).join('\\n').slice(0,3000);
+}
+async function reply(q){
+ const topic=TOPICS.find(t=>t.test.test(q.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')));
+ if(!topic)return 'Ich kann deine Frage noch keinem passenden Bereich der Schulhomepage zuordnen. Bitte formuliere sie etwas anders oder wähle ein Thema. Du kannst auch direkt auf der Schulhomepage suchen: https://grundschule-hoefingen.de/';
+ const errors=[];
+ for(const slug of topic.slugs){
+  try{
+   const page=await getSchoolPage(slug);
+   const content=pageText(page);
+   if(!content)continue;
+   const answer=selectAnswerText(content,q);
+   const modified=page.modified?new Date(page.modified).toLocaleDateString('de-DE'):'';
+   return topic.label+' – direkt aus der aktuellen Schulhomepage:\\n\\n'+answer+'\\n\\nQuelle: '+page.link+(modified?'\\nStand der Seite: '+modified:'');
+  }catch(e){errors.push(slug+': '+e.message)}
+ }
+ return 'Ich konnte die passende Seite gerade nicht direkt von der Schulhomepage abrufen. Es werden deshalb keine möglicherweise veralteten Telefonnummern oder Fristen angezeigt. Bitte öffne den Bereich „'+topic.label+'“ auf https://grundschule-hoefingen.de/ oder versuche es später erneut.';
+}
 function add(t,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=t;chat.append(el);chat.scrollTop=chat.scrollHeight;if(who==='bot')last=t}
-function ask(q){q=(q||'').trim();if(!q)return;add(q,'user');input.value='';add(reply(q),'bot')}
+async function ask(q){q=(q||'').trim();if(!q)return;add(q,'user');input.value='';const loading=document.createElement('div');loading.className='msg bot';loading.textContent='Ich suche die aktuellen Informationen auf der Schulhomepage …';chat.append(loading);chat.scrollTop=chat.scrollHeight;try{loading.textContent=await reply(q)}catch(e){loading.textContent='Die Schulhomepage ist gerade nicht erreichbar. Bitte versuche es später erneut.'}last=loading.textContent;chat.scrollTop=chat.scrollHeight}
 document.querySelector('#form').addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
 document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
 document.querySelector('#clear').addEventListener('click',()=>{chat.replaceChildren();add('Der Chat ist leer. Was möchtest du wissen?','bot')});
 document.querySelector('#speak').addEventListener('click',()=>{if(!last||!window.speechSynthesis)return;speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(last))});
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.querySelector('#mic');
-if(!SR){mic.disabled=true;mic.title='Spracheingabe wird von diesem Browser nicht unterstützt'}else mic.addEventListener('click',()=>{const r=new SR();r.lang='de-DE';r.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};r.start()});
-</script>
+if(!SR){mic.disabled=true;mic.title='Spracheingabe wird von diesem Browser nicht unterstützt'}else mic.addEventListener('click',()=>{const r=new SR();r.lang='de-DE';r.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};r.start()});</script>
 </body></html>
