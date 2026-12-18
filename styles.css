@@ -485,3 +485,13 @@ footer{padding:0 18px 22px;text-align:center;color:#8093a2;font-size:12px;line-h
 .calendar-day.selected.has-holiday.has-school-event{background:var(--blue);color:#fff}
 .calendar-day.selected.has-holiday.has-school-event:after{background:#fff}
 .calendar-legend .association-legend i{background:#2878c7}
+
+
+/* Förderverein: aktuelle Teamübersicht */
+.fv-board-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.fv-board-heading{grid-column:1/-1;margin:12px 0 2px;font:800 15px Manrope,sans-serif;color:var(--ink)}
+.fv-board-person{display:grid;gap:3px;padding:10px 11px;background:var(--paper);border-left:3px solid var(--purple)}
+.fv-board-person strong{font:800 13px Manrope,sans-serif;color:var(--ink)}
+.fv-board-person span{font-size:12px;line-height:1.4;color:var(--ink)}
+.fv-dynamic-intro{font-size:15px!important;font-weight:600;color:var(--ink)!important}
+@media(max-width:420px){.fv-board-list{grid-template-columns:1fr}}
