@@ -438,13 +438,13 @@ document.querySelectorAll('.quick-link[href^="#"]').forEach(link=>{
 
  /* Unterrichtszeiten, Betreuung und Formulare live aus WordPress laden */
 const schoolPageSources=[
- 
+ {slug:'unterrichtszeiten',id:'unterrichtszeiten-info',key:'schedule'},
  {slug:'formulare',id:'formulare-info',key:'forms'}
 ];
 function safeSchoolFragment(markup){
  const parsed=new DOMParser().parseFromString(markup,'text/html');
  const source=parsed.querySelector('.entry-content,.page-content,main,article')||parsed.body;
- const allowed=new Set(['H2','H3','H4','P','UL','OL','LI','A','STRONG','B','EM','BR','HR']);
+ const allowed=new Set(['H2','H3','H4','H5','P','UL','OL','LI','A','STRONG','B','EM','BR','HR','TABLE','THEAD','TBODY','TR','TH','TD','CAPTION','IMG']);
  function cloneSafe(n){
   if(n.nodeType===Node.TEXT_NODE)return document.createTextNode(n.textContent);
   if(n.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
@@ -455,6 +455,11 @@ function safeSchoolFragment(markup){
    let valid=false;try{const u=new URL(href,'https://grundschule-hoefingen.de/');valid=u.hostname==='grundschule-hoefingen.de'&&u.protocol==='https:'}catch(_){}
    if(valid||/^(mailto:|tel:)/i.test(href)){e.href=href;if(valid){e.target='_blank';e.rel='noopener'}}
   }
+  if(n.tagName==='IMG'){
+   const src=n.getAttribute('src')||'';
+   try{const u=new URL(src,'https://grundschule-hoefingen.de/');if(u.protocol==='https:'&&u.hostname==='grundschule-hoefingen.de'){e.src=u.href;e.alt=n.getAttribute('alt')||'Stundenplan';e.loading='lazy';e.style.maxWidth='100%';e.style.height='auto'}}catch(_){}
+  }
+  if(n.tagName==='TH'||n.tagName==='TD'){e.colSpan=Math.min(12,Math.max(1,Number(n.getAttribute('colspan'))||1));e.rowSpan=Math.min(12,Math.max(1,Number(n.getAttribute('rowspan'))||1))}
   n.childNodes.forEach(c=>e.append(cloneSafe(c)));return e;
  }
  const f=document.createDocumentFragment();source.childNodes.forEach(n=>f.append(cloneSafe(n)));return f;
@@ -468,12 +473,18 @@ async function loadSchoolInfoPages(){
    if(!r.ok)throw Error('HTTP '+r.status);
    const pages=await r.json();if(!Array.isArray(pages)||!pages[0]?.content?.rendered)throw Error('Seite nicht gefunden');
    const markup=pages[0].content.rendered,doc=new DOMParser().parseFromString(markup,'text/html'),content=doc.querySelector('.entry-content,.page-content,main,article')||doc.body;
-   if(!content.textContent.trim())throw Error('Kein Inhalt');
+   if(!content.textContent.trim()&&!content.querySelector('img,a'))throw Error('Kein Inhalt');
    localStorage.setItem(cacheKey,JSON.stringify({html:content.innerHTML,updated:new Date().toISOString()}));
    card.replaceChildren(safeSchoolFragment(content.innerHTML));
+   if(src.key==='schedule'){
+    const note=document.createElement('p');note.className='info-note';note.textContent='Unterrichtszeiten und Stundenplan · live von der Schulhomepage für das aktuelle Schuljahr geladen.';
+    card.append(note);
+    const st=document.createElement('p');st.id='schedule-sync-status';st.className='info-note';st.textContent='Zuletzt aktualisiert: '+new Date().toLocaleString('de-DE');card.append(st);
+   }
    setStatus('Aktuelle Inhalte von der Schulhomepage · zuletzt geladen: '+new Date().toLocaleString('de-DE'));
   }catch(e){
-   try{const old=JSON.parse(localStorage.getItem(cacheKey)||'null');if(old?.html){card.replaceChildren(safeSchoolFragment(old.html));setStatus('Gespeicherter Stand · Aktualisierung derzeit nicht möglich');return}}catch(_){}
+   try{const old=JSON.parse(localStorage.getItem(cacheKey)||'null');if(old?.html){card.replaceChildren(safeSchoolFragment(old.html));if(src.key==='schedule'){const st=document.createElement('p');st.className='info-note';st.textContent='Gespeicherter Stundenplan · Aktualisierung derzeit nicht möglich.';card.append(st)}setStatus('Gespeicherter Stand · Aktualisierung derzeit nicht möglich');return}}catch(_){}
+   if(src.key==='schedule'){const fallback=document.createElement('p');fallback.className='info-note';fallback.textContent='Die aktuellen Unterrichtszeiten konnten gerade nicht geladen werden. Bitte direkt auf der Schulhomepage nachsehen.';card.replaceChildren(fallback)}
    setStatus('Homepage-Inhalte konnten nicht aktualisiert werden. Bitte die Schulhomepage öffnen.');
   }
  }));
