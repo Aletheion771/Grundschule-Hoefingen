@@ -227,7 +227,7 @@ function parseFoerdervereinEvents(html){
  while(scope&&scope!==doc.body&&!/was steht an/i.test(norm(scope.textContent)))scope=scope.parentElement;
  scope=scope||doc.body;
  const dateRx=/(\\d{1,2})\\.\\s*(\\d{1,2})\\.\\s*(20\\d{2})/;
- const candidates=[...scope.querySelectorAll('*')].filter(el=>el.children.length===0&&norm(el.textContent).length<=24&&dateRx.test(norm(el.textContent)));
+ const candidates=[...scope.querySelectorAll('*')].filter(el=>norm(el.textContent).length<=48&&dateRx.test(norm(el.textContent))&&![...el.children].some(child=>dateRx.test(norm(child.textContent))));
  const events=[];
  for(const dateEl of candidates){
   const dm=norm(dateEl.textContent).match(dateRx);if(!dm)continue;
@@ -241,7 +241,7 @@ function parseFoerdervereinEvents(html){
    card=card.parentElement;
   }
   if(!title)continue;
-  const details=[...card.querySelectorAll('p,small,span')].map(el=>norm(el.textContent)).filter(t=>t&&t!==title&&!dateRx.test(t)&&!t.includes(title)&&!/kalender vormerken|was steht an/i.test(t));
+  const details=[...card.querySelectorAll('p,small,span')].map(el=>norm(el.textContent)).filter(t=>t&&t!==title&&!t.includes(title)&&!/^\\d{1,2}\\.\\s*\\d{1,2}\\.\\s*20\\d{2}$/.test(t)&&!/kalender vormerken|was steht an/i.test(t));
   const description=[...new Set(details)].join(' · ');
   events.push({start,end:new Date(year,month,day,23,59,59),title,description,category:'Förderverein',source:'Fördervereinsseite'});
  }
