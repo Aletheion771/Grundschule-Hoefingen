@@ -350,69 +350,93 @@ document.querySelectorAll('.quick-link[href^="#"]').forEach(link=>{
 });
 
 
-/* Förderverein: Inhalte bei jedem App-Start aus WordPress laden */
-async function loadFoerderverein(){
- const root=document.querySelector('#foerderverein .foerderverein-card');
- const status=document.querySelector('#fv-sync-status');
- if(!root)return;
- const cacheKey='gs-hoefingen-foerderverein-v1';
- const setStatus=t=>{if(status)status.textContent=t};
- try{
-  const endpoint='https://grundschule-hoefingen.de/wp-json/wp/v2/pages?slug=foerderverein&_fields=content,title,link';
-  const response=await fetch(endpoint,{cache:'no-store'});
-  if(!response.ok)throw Error('HTTP '+response.status);
-  const pages=await response.json();
-  if(!Array.isArray(pages)||!pages[0]?.content?.rendered)throw Error('Fördervereinsseite nicht gefunden');
-  const doc=new DOMParser().parseFromString(pages[0].content.rendered,'text/html');
-  const content=doc.querySelector('.entry-content,.page-content,main,article')||doc.body;
-  const paragraphs=[...content.querySelectorAll('p')].map(p=>p.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);
-  const headings=[...content.querySelectorAll('h2,h3,h4')];
-  const activities=[];
-  headings.forEach((h,i)=>{
-   const title=h.textContent.replace(/\s+/g,' ').trim();
-   if(!title||/förderverein|aktivitäten|schon mitglied|kontakt/i.test(title))return;
-   let sibling=h.nextElementSibling;
-   while(sibling&& !/^H[234]$/.test(sibling.tagName)){
-    if(sibling.tagName==='P'&&sibling.textContent.trim()){
-     activities.push({title,description:sibling.textContent.replace(/\s+/g,' ').trim()});break;
-    }
-    sibling=sibling.nextElementSibling;
-   }
-  });
-  const logo=content.querySelector('img');
-  const email=(content.innerText.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)||[])[0]||'kontakt@foerderverein-hoefingen.de';
-  const membershipUrl='https://grundschule-hoefingen.de/foerderverein-mitgliedsantrag/';
-  let fee='12 €';
+/* Förderverein: aktuelle Inhalte der Fördervereinsseite aus WordPress laden */
+ async function loadFoerderverein(){
+  const root=document.querySelector('#foerderverein .foerderverein-card');
+  if(!root)return;
+  const cacheKey='gs-hoefingen-foerderverein-v2';
+  const setStatus=t=>{const n=document.querySelector('#fv-sync-status');if(n)n.textContent=t};
   try{
-   const mr=await fetch('https://grundschule-hoefingen.de/wp-json/wp/v2/pages?slug=foerderverein-mitgliedsantrag&_fields=content',{cache:'no-store'});
-   if(mr.ok){const mp=await mr.json();const txt=mp?.[0]?.content?.rendered||'';const match=txt.match(/(\d+[,.]?\d*)\s*€\s*(?:jährlich|pro\s*Jahr)|(?:jährlich|pro\s*Jahr)[^\d]{0,20}(\d+[,.]?\d*)\s*€/i);if(match)fee=(match[1]||match[2]).replace('.',',')+' €';}
-  }catch(_){}
-  const data={paragraphs:paragraphs.slice(0,3),activities,logo:logo?.getAttribute('src')||'',email,fee,updated:new Date().toISOString()};
-  if(!data.paragraphs.length)throw Error('Seiteninhalt konnte nicht gelesen werden');
-  localStorage.setItem(cacheKey,JSON.stringify(data));
-  renderFoerderverein(data);
-  setStatus('Aktuelle Inhalte von der Schulhomepage · zuletzt geladen: '+new Date(data.updated).toLocaleString('de-DE'));
- }catch(e){
-  try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(cached){renderFoerderverein(cached);setStatus('Gespeicherter Stand wird angezeigt · Aktualisierung derzeit nicht möglich');return;}}catch(_){}
-  setStatus('Homepage-Inhalte konnten nicht aktualisiert werden. Bitte die Schulhomepage öffnen.');
+   const response=await fetch('https://grundschule-hoefingen.de/wp-json/wp/v2/pages?slug=foerderverein&_fields=content,title,link',{cache:'no-store'});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const pages=await response.json();
+   if(!Array.isArray(pages)||!pages[0]?.content?.rendered)throw Error('Fördervereinsseite nicht gefunden');
+   const doc=new DOMParser().parseFromString(pages[0].content.rendered,'text/html');
+   const norm=e=>(e?.textContent||'').replace(/\s+/g,' ').trim();
+   const all=[...doc.querySelectorAll('h1,h2,h3,h4,p,a')];
+   const lead=all.find(e=>e.tagName==='P'&&/Wir sind die Eltern hinter/i.test(norm(e)))?.textContent.trim()||'Wir sind die Eltern hinter Schuldisco, Tischkickerturnier und Weihnachtsmarkt. Gemeinsam machen wir das Schulleben unserer Kinder bunter. Mitmachen geht auch ohne Amt.';
+   const join=all.find(e=>e.tagName==='P'&&/Du musst kein Amt übernehmen/i.test(norm(e)))?.textContent.trim()||'Ob bei einer Veranstaltung, beim Kuchenverkauf oder mit einer eigenen Idee – jede helfende Hand ist willkommen.';
+   const foundation=all.find(e=>e.tagName==='P'&&/wurde 1989 gegründet/i.test(norm(e)))?.textContent.trim()||'Der Förderverein wurde 1989 gegründet und ist als gemeinnütziger Verein im Vereinsregister Leonberg eingetragen (VR 605).';
+   const people=[];let group='';
+   for(const el of all){
+    if(!/^H[234]$/.test(el.tagName))continue;
+    const t=norm(el);
+    if(/^Der Vorstand$/i.test(t)){group='Vorstand';continue}
+    if(/^Unsere Beisitzer$/i.test(t)){group='Beisitzer';continue}
+    if(/^(Mach mit!?|Was steht an\??|Mehr über uns\.?|Unser Imagefilm|Lern uns kennen!?|Unsere Aktivitäten)$/i.test(t)){group='';continue}
+    if(!group||t.length>80||/Förderverein/i.test(t))continue;
+    let role=el.nextElementSibling;
+    while(role&&/^H[234]$/.test(role.tagName))role=role.nextElementSibling;
+    const roleText=role&&role.tagName==='P'?norm(role):'';
+    if(roleText)people.push({name:t,role:roleText,group});
+   }
+   const feeText=doc.body.textContent.match(/(\d+[,.]?\d*)\s*€\s*(?:Mitgliedsbeitrag pro Jahr|jährlich|pro Jahr)/i);
+   const fee=(feeText?.[1]||'12').replace('.',',')+' €';
+   const email=(doc.body.innerText.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)||[])[0]||'kontakt@foerderverein-hoefingen.de';
+   const links=[...doc.querySelectorAll('a[href]')].map(a=>({label:norm(a),href:a.href}));
+   const membership=links.find(a=>/mitglied werden|mitgliedsantrag/i.test(a.label))?.href||'https://grundschule-hoefingen.de/foerderverein-mitgliedsantrag/';
+   const statute=links.find(a=>/satzung/i.test(a.label)&&/\.pdf/i.test(a.href));
+   const film=links.find(a=>/imagefilm/i.test(a.label));
+   const data={lead,join,foundation,people,fee,email,membership,statute:statute?.href||'',film:film?.href||'',updated:new Date().toISOString()};
+   localStorage.setItem(cacheKey,JSON.stringify(data));
+   renderFoerderverein(data);
+   setStatus('Aktuelle Inhalte von der Fördervereinsseite · zuletzt geladen: '+new Date(data.updated).toLocaleString('de-DE'));
+  }catch(e){
+   try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(cached){renderFoerderverein(cached);setStatus('Gespeicherter Stand wird angezeigt · Aktualisierung derzeit nicht möglich');return;}}catch(_){}
+   setStatus('Fördervereinsinformationen konnten nicht aktualisiert werden. Bitte die Homepage öffnen.');
+  }
  }
-}
-function renderFoerderverein(data){
- const root=document.querySelector('#foerderverein .foerderverein-card');if(!root)return;
- const brand=root.querySelector('.fv-brand');
- if(brand&&data.logo){const img=brand.querySelector('img');if(img)img.src=data.logo;}
- const oldIntro=root.querySelector('.fv-dynamic-intro');if(oldIntro)oldIntro.remove();
- const intro=document.createElement('div');intro.className='fv-dynamic-intro';
- (data.paragraphs||[]).forEach(t=>{const p=document.createElement('p');p.textContent=t;intro.append(p)});
- brand?.after(intro);
- const fee=root.querySelector('.fv-fee-panel span b');if(fee&&data.fee)fee.textContent=data.fee;
- const emailLink=root.querySelector('.fv-contact a');if(emailLink&&data.email){emailLink.href='mailto:'+data.email;emailLink.textContent=data.email;}
- const list=root.querySelector('.fv-activities-list');
- if(list&&data.activities?.length){list.replaceChildren();data.activities.forEach(a=>{const item=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');b.textContent=a.title;p.textContent=a.description;item.append(b,p);list.append(item)});}
-}
-loadFoerderverein();
+ function renderFoerderverein(data){
+  const root=document.querySelector('#foerderverein .foerderverein-card');if(!root)return;
+  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+  const link=(href,label,cls='')=>{const a=el('a',cls,label);a.href=href;a.target='_blank';a.rel='noopener';return a};
+  const status=el('p','fv-sync-status');status.id='fv-sync-status';
+  const home=link('https://grundschule-hoefingen.de/foerderverein/','Weitere Informationen auf der Schulhomepage','fv-homepage-link');
+  const brand=root.querySelector('.fv-brand')||el('div','fv-brand');
+  const logo=brand.querySelector('img');if(logo){logo.src='./foerderverein-logo.svg';logo.alt='Förderverein Grundschule Höfingen'}
+  const title=brand.querySelector('strong');if(title)title.textContent='Förderverein der Grundschule Höfingen e.V.';
+  const subtitle=brand.querySelector('small');if(subtitle)subtitle.textContent='Gemeinsam machen wir das Schulleben unserer Kinder bunter.';
+  root.replaceChildren(brand);
+  root.append(el('p','fv-dynamic-intro',data.lead||''),el('p','',data.foundation||''));
+  const fee=el('div','fv-fee-panel');fee.append(el('strong','','Mitglied werden'));
+  const feeText=el('span');feeText.append(el('b','',data.fee||'12 €'),document.createTextNode(' Mitgliedsbeitrag pro Jahr'));
+  fee.append(feeText,link(data.membership||'https://grundschule-hoefingen.de/foerderverein-mitgliedsantrag/','Zum Mitgliedsantrag'));
+  root.append(fee,el('h3','','Was wir gemeinsam möglich machen'));
+  const activities=el('div','fv-activities-list');
+  ['Schuldisco','Tischkickerturnier','Weihnachtsmarkt'].forEach(name=>{const item=el('div'),b=el('b','',name),p=el('p','','Wir unterstützen Aktionen, die das Schulleben unserer Kinder bunter machen.');item.append(b,p);activities.append(item)});
+  root.append(activities);
+  if(data.people?.length){
+   root.append(el('h3','','Lern uns kennen!'));
+   const board=el('div','fv-board-list');
+   ['Vorstand','Beisitzer'].forEach(group=>{
+    const members=data.people.filter(p=>p.group===group);if(!members.length)return;
+    board.append(el('h4','fv-board-heading',group==='Vorstand'?'Der Vorstand':'Unsere Beisitzer'));
+    members.forEach(p=>{const item=el('div','fv-board-person');item.append(el('strong','',p.name),el('span','',p.role));board.append(item)});
+   });
+   root.append(board);
+  }
+  const join=el('div','fv-join');join.append(el('strong','','Mitmachen geht auch ohne Amt'),el('p','',data.join||''));root.append(join);
+  if(data.film)root.append(link(data.film,'▶ Unser Imagefilm','fv-film'));
+  const links=el('div','fv-links');links.append(el('h3','','Mehr über uns'));
+  if(data.statute)links.append(link(data.statute,'Satzung ansehen'));
+  links.append(link(data.membership||'https://grundschule-hoefingen.de/foerderverein-mitgliedsantrag/','Online Mitgliedsantrag'));
+  root.append(links);
+  const contact=el('div','fv-contact');contact.append(el('strong','','Kontakt zum Förderverein'),link('mailto:'+(data.email||'kontakt@foerderverein-hoefingen.de'),data.email||'kontakt@foerderverein-hoefingen.de'));
+  root.append(contact,status,home);
+ }
+ loadFoerderverein();
 
-/* Unterrichtszeiten, Betreuung und Formulare live aus WordPress laden */
+ /* Unterrichtszeiten, Betreuung und Formulare live aus WordPress laden */
 const schoolPageSources=[
  
  {slug:'formulare',id:'formulare-info',key:'forms'}
