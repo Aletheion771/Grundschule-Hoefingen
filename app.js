@@ -382,7 +382,7 @@ document.querySelectorAll('.quick-link[href^="#"]').forEach(link=>{
    }
    const feeText=doc.body.textContent.match(/(\d+[,.]?\d*)\s*€\s*(?:Mitgliedsbeitrag pro Jahr|jährlich|pro Jahr)/i);
    const fee=(feeText?.[1]||'12').replace('.',',')+' €';
-   const email=(doc.body.innerText.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)||[])[0]||'kontakt@foerderverein-hoefingen.de';
+   const email=(doc.body.textContent.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)||[])[0]||'kontakt@foerderverein-hoefingen.de';
    const links=[...doc.querySelectorAll('a[href]')].map(a=>({label:norm(a),href:a.href}));
    const membership=links.find(a=>/mitglied werden|mitgliedsantrag/i.test(a.label))?.href||'https://grundschule-hoefingen.de/foerderverein-mitgliedsantrag/';
    const statute=links.find(a=>/satzung/i.test(a.label)&&/\.pdf/i.test(a.href));
