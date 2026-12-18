@@ -307,7 +307,7 @@ window.googleTranslateElementInit=function(){
 };
 function applyLogo(){
  const logo=document.querySelector('.brand .school-logo');
- if(logo){if(!logo.src.startsWith('data:image/webp;base64,'))logo.src='./foerderverein-logo.svg';logo.alt='Förderverein Grundschule Höfingen';}
+ if(logo){logo.src='./foerderverein-logo.svg?v=2';logo.alt='Förderverein Grundschule Höfingen';}
  document.querySelectorAll('[data-logo-choice]').forEach(b=>b.classList.toggle('active',b.dataset.logoChoice==='community'));
 }
 document.querySelectorAll('[data-logo-choice]').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem('gs-logo',b.dataset.logoChoice);applyLogo()}));
