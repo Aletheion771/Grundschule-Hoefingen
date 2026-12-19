@@ -473,13 +473,19 @@ async function loadSchoolInfoPages(){
   const card=document.querySelector('#'+src.id+' .info-card'),status=document.querySelector('#'+src.key+'-sync-status');if(!card)return;
   const cacheKey='gs-hoefingen-page-'+src.slug+'-v1',setStatus=t=>{if(status)status.textContent=t};
   try{
-   const r=await fetch('https://grundschule-hoefingen.de/wp-json/wp/v2/pages?slug='+src.slug+'&_fields=content,title,link',{cache:'no-store'});
+   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10000);let r;try{r=await fetch('https://grundschule-hoefingen.de/wp-json/wp/v2/pages?slug='+src.slug+'&_fields=content,title,link',{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timeout)}
    if(!r.ok)throw Error('HTTP '+r.status);
    const pages=await r.json();if(!Array.isArray(pages)||!pages[0]?.content?.rendered)throw Error('Seite nicht gefunden');
    const markup=pages[0].content.rendered,doc=new DOMParser().parseFromString(markup,'text/html'),content=doc.querySelector('.entry-content,.page-content,main,article')||doc.body;
    if(!content.textContent.trim()&&!content.querySelector('img,a'))throw Error('Kein Inhalt');
    localStorage.setItem(cacheKey,JSON.stringify({html:content.innerHTML,updated:new Date().toISOString()}));
    card.replaceChildren(safeSchoolFragment(content.innerHTML));
+   if(src.key==='schedule'){
+    card.classList.add('schedule-source-content');
+    card.querySelectorAll('img,figure,svg,iframe').forEach(el=>el.remove());
+    card.querySelectorAll('h2,h3,h4,h5').forEach((heading,index,all)=>{const prev=heading.previousElementSibling;if(prev&&/^H[2-5]$/.test(prev.tagName)&&prev.textContent.trim().replace(/\\s+/g,' ').toLowerCase()===heading.textContent.trim().replace(/\\s+/g,' ').toLowerCase())heading.remove()});
+    card.querySelectorAll('p').forEach(p=>{if(!p.textContent.trim()&&!p.querySelector('a'))p.remove()});
+   }
    if(src.key==='schedule'){
     const note=document.createElement('p');note.className='info-note';note.textContent='Unterrichtszeiten und Stundenplan · live von der Schulhomepage für das aktuelle Schuljahr geladen.';
     card.append(note);
