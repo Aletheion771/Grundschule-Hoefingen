@@ -1,24 +1,3 @@
-/* Build 31 emergency-safe delegated navigation.
-   This handler is registered before app initialization so a later widget/data
-   error cannot leave the primary navigation inert. */
-document.addEventListener('click',function(event){
- const link=event.target.closest('nav[aria-label="Hauptnavigation"] a');
- if(!link)return;
- const href=link.getAttribute('href');
- if(!['#','#infos','#calendar','#more'].includes(href))return;
- event.preventDefault();
- event.stopImmediatePropagation();
- const ids=['#welcome','#news','#news-detail-view','#calendar','#info-dashboard','#info-detail-view','#more'];
- ids.forEach(selector=>{const el=document.querySelector(selector);if(el)el.hidden=true});
- const show=(...selectors)=>selectors.forEach(selector=>{const el=document.querySelector(selector);if(el)el.hidden=false});
- if(href==='#'){show('.welcome','#news');}
- else if(href==='#infos'){show('#info-dashboard');}
- else if(href==='#calendar'){show('#calendar');try{if(typeof loadSchoolCalendar==='function')loadSchoolCalendar()}catch(_){}}
- else if(href==='#more'){show('#more');try{if(typeof applyTranslations==='function')applyTranslations()}catch(_){}}
- document.querySelectorAll('nav[aria-label="Hauptnavigation"] a').forEach(a=>a.classList.toggle('active',a===link));
- window.scrollTo({top:0,behavior:'auto'});
-},true);
-
 const appFeedUrl='https://grundschule-hoefingen.de/wp-json/gs-hoefingen/v1/app-feed';
 
 /* Gemeinsamer WordPress-Cache: automatische Aktualisierung höchstens alle 30 Minuten */
