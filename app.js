@@ -11,7 +11,11 @@ async function getSchoolJson(url,key,force=false){
  if(schoolRequests.has(key))return schoolRequests.get(key);
  const request=(async()=>{
   try{
-   const response=await fetch(url,{cache:'no-store'});
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),10000);
+   let response;
+   try{response=await fetch(url,{cache:'no-store',signal:controller.signal})}
+   finally{clearTimeout(timeout)}
    if(!response.ok)throw Error('HTTP '+response.status);
    const data=await response.json();
    try{localStorage.setItem(cacheKey,JSON.stringify({data,savedAt:Date.now()}))}catch(_){}
