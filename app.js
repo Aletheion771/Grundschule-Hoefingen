@@ -137,9 +137,10 @@ async function loadNews(force=false){
  try{
   const feed=await getSchoolJson(appFeedUrl,'app-feed',force);const posts=feed?.posts;if(!Array.isArray(posts)||!posts.length)throw Error('Keine Beiträge im App-Feed');
   list.replaceChildren();posts.sort((a,b)=>new Date(b.date)-new Date(a.date));
-  const fullPostResults=await Promise.all(posts.map(p=>fetchFullPost(p,force).catch(()=>p)));
-  const mediaResults=await Promise.all(fullPostResults.map(p=>resolveFeaturedMedia(p)));
-  posts.forEach((p,index)=>{p._appFullPost=fullPostResults[index];
+  // Keep startup lightweight: the app feed already contains titles and excerpts.
+  // Fetch full post bodies and missing media only when a reader opens an article.
+  const mediaResults=posts.map(p=>p._embedded?.['wp:featuredmedia']?.[0]||null);
+  posts.forEach((p,index)=>{
    const title=plain(p.title?.rendered),excerpt=plain(p.excerpt?.rendered),event=eventDate(title),past=Boolean(event&&event<new Date());
    const published=new Date(p.date),ageDays=(Date.now()-published.getTime())/86400000,isNew=ageDays>=0&&ageDays<=14;
    const card=document.createElement('article'),meta=document.createElement('div'),content=document.createElement('div'),h=document.createElement('h3'),x=document.createElement('p'),link=document.createElement('button');
