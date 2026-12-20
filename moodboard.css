@@ -553,3 +553,38 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 .top-actions>.secure-menu{width:42px;height:42px;flex:0 0 42px}
 .top-actions>.secure-menu>summary{box-sizing:border-box;width:42px;height:42px}
 @media(max-width:520px){.top-actions{gap:6px}.top-actions>button,.top-actions>.secure-menu>summary,.top-actions>.search-open,.top-actions>.secure-menu{width:40px;height:40px;min-width:40px;max-width:40px;flex-basis:40px}.top-actions>.secure-menu>summary{width:40px;height:40px}}
+
+
+/* Build 43: compact, non-overlapping mobile header and reliable text entry */
+.top{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+ column-gap:8px!important;
+}
+.top .brand{grid-column:1!important;grid-row:1!important;justify-self:start!important;min-width:0!important}
+.top .beta-label{grid-column:2!important;grid-row:1!important;position:static!important;transform:none!important;justify-self:center!important;max-width:100%!important}
+.top .top-actions{grid-column:3!important;grid-row:1!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important}
+.top .top-actions>button,.top .top-actions>.secure-menu>summary{
+ width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;flex:0 0 38px!important;
+ padding:6px!important;margin:0!important;border:0!important;
+}
+.top .top-actions>.secure-menu{width:38px!important;height:38px!important;min-width:38px!important;flex:0 0 38px!important}
+.top .top-actions svg,.top .secure-menu summary svg{width:24px!important;height:24px!important}
+@media(max-width:600px){
+ .top{grid-template-columns:minmax(0,1fr) auto!important;column-gap:8px!important;padding-left:10px!important;padding-right:10px!important}
+ .top .brand{grid-column:1!important;grid-row:1!important}
+ .top .brand .school-logo{width:min(170px,100%)!important;height:52px!important}
+ .top .beta-label{display:none!important}
+ .top .top-actions{grid-column:2!important;grid-row:1!important;gap:5px!important}
+ .top .top-actions>button,.top .top-actions>.secure-menu>summary,.top .top-actions>.secure-menu{width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;flex:0 0 36px!important}
+}
+.app-search{position:relative!important;z-index:31!important;pointer-events:auto!important}
+.search-panel,.search-input-wrap{position:relative!important;z-index:32!important;pointer-events:auto!important}
+.search-input-wrap{display:flex!important;touch-action:manipulation!important}
+.search-input-wrap input{
+ display:block!important;position:relative!important;z-index:33!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+ -webkit-user-select:text!important;user-select:text!important;
+ -webkit-appearance:none!important;appearance:none!important;
+ opacity:1!important;visibility:visible!important;
+}
