@@ -577,6 +577,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
 /* Globale Suche: Neuigkeiten, Info-Bereiche und Kalendertermine */
 (function(){
  const overlay=document.querySelector('#app-search'),input=document.querySelector('#app-search-input'),results=document.querySelector('#search-results'),hint=document.querySelector('#search-hint');
+ if(input){input.readOnly=false;input.disabled=false;input.removeAttribute('readonly');input.removeAttribute('disabled');}
  const normalize=s=>(s||'').toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
  function addResult(kind,title,detail,searchText,action){
   const b=document.createElement('button');b.type='button';b.className='search-result';
@@ -619,7 +620,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  document.querySelector('#search-open')?.addEventListener('click',()=>{
   overlay.hidden=false;showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();
   input.value='';results.replaceChildren();hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';
-  input.focus({preventScroll:true});
+  input.focus();
   prepareSearch().then(()=>{if(!overlay.hidden)runSearch()}).catch(()=>{});
  });
  document.querySelector('#search-close')?.addEventListener('click',()=>{overlay.hidden=true;showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})});
