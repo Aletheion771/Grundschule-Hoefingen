@@ -472,7 +472,7 @@ function renderScheduleGraphic(card,source){
  const root=document.createElement('div');root.className='schedule-graphic';
  const heading=document.createElement('p');heading.className='schedule-lead';heading.textContent='Unterrichtszeiten 2026/2027';root.append(heading);
  let grade=null,gradeWrap=null,groupWrap=null;
- const clean=t=>(t||'').replace(/\\s+/g,' ').trim();
+ const clean=t=>(t||'').replace(/\s+/g,' ').trim();
  const makeGrade=n=>{
   grade=n;gradeWrap=document.createElement('section');gradeWrap.className='schedule-grade';
   const h=document.createElement('h3');h.className='schedule-grade-title';h.textContent='Klassenstufe '+n;gradeWrap.append(h);root.append(gradeWrap);groupWrap=null;
@@ -484,23 +484,24 @@ function renderScheduleGraphic(card,source){
  };
  const addLine=raw=>{
   const line=clean(raw);if(!line||!gradeWrap)return;
-  if(/^(Stufe\\s*2|2b)\\s*:?$/i.test(line)){makeGroup(line.replace(/:$/,''));return;}
-  const split=line.match(/^([^:]{2,45}):\\s*(.+)$/);if(!split)return;
+  if(/^(Stufe\s*2|2b)\s*:?$/i.test(line)){makeGroup(line.replace(/:$/,''));return;}
+  const split=line.match(/^([^:]{2,45}):\s*(.+)$/);if(!split)return;
   const row=document.createElement('div');row.className='schedule-time-row';
   const day=document.createElement('span');day.className='schedule-day';day.textContent=split[1].trim();
-  const times=document.createElement('span');times.className='schedule-times';times.textContent=split[2].trim().replace(/\\s*Uhr\\b/gi,'').replace(/\\s*und\\s*/gi,' · ');
+  const times=document.createElement('span');times.className='schedule-times';times.textContent=split[2].trim().replace(/\s*Uhr\b/gi,'').replace(/\s*und\s*/gi,' · ');
   row.append(day,times);(groupWrap||gradeWrap).append(row);
  };
  for(const el of source.querySelectorAll('h2,h3,h4,h5,p,li')){
   if(/^H[2-5]$/.test(el.tagName)){
-   const label=clean(el.textContent),match=label.match(/Klassenstufe\\s*(\\d)/i);
+   const label=clean(el.textContent),match=label.match(/Klassenstufe\s*(\d)/i);
    if(match){const n=match[1];if(n!==grade)makeGrade(n);}
-   else if(/^(Stufe\\s*2|2b)\\s*:?$/i.test(label))makeGroup(label.replace(/:$/,''));
+   else if(/^(Stufe\s*2|2b)\s*:?$/i.test(label))makeGroup(label.replace(/:$/,''));
    continue;
   }
   if(el.tagName==='LI'&&el.querySelector('p'))continue;
-  const clone=el.cloneNode(true);clone.querySelectorAll('br').forEach(br=>br.replaceWith('\\n'));
-  (clone.textContent||'').split(/\\n+/).map(clean).filter(Boolean).forEach(addLine);
+  const clone=el.cloneNode(true);
+  clone.querySelectorAll('br').forEach(br=>br.replaceWith('\n'));
+  (clone.textContent||'').split(/\n+/).map(clean).filter(Boolean).forEach(addLine);
  }
  if(!gradeWrap||!root.querySelector('.schedule-time-row'))return false;
  card.replaceChildren(root);card.classList.add('schedule-source-content','schedule-graphic-card');return true;
@@ -531,7 +532,15 @@ async function loadSchoolInfoPages(){
    }
    setStatus('Aktuelle Inhalte von der Schulhomepage · zuletzt geladen: '+new Date().toLocaleString('de-DE'));
   }catch(e){
-   try{const old=JSON.parse(localStorage.getItem(cacheKey)||'null');if(old?.html){card.replaceChildren(safeSchoolFragment(old.html));if(src.key==='schedule'){const st=document.createElement('p');st.className='info-note';st.textContent='Gespeicherter Stundenplan · Aktualisierung derzeit nicht möglich.';card.append(st)}setStatus('Gespeicherter Stand · Aktualisierung derzeit nicht möglich');return}}catch(_){}
+   try{const old=JSON.parse(localStorage.getItem(cacheKey)||'null');if(old?.html){
+    if(src.key==='schedule'){
+     const oldDoc=new DOMParser().parseFromString(old.html,'text/html');
+     if(renderScheduleGraphic(card,oldDoc.body)){
+      const st=document.createElement('p');st.className='info-note';st.textContent='Gespeicherter Stundenplan · Aktualisierung derzeit nicht möglich.';card.append(st);
+     }else card.textContent='Der gespeicherte Stundenplan konnte nicht aufbereitet werden.';
+    }else card.replaceChildren(safeSchoolFragment(old.html));
+    setStatus('Gespeicherter Stand · Aktualisierung derzeit nicht möglich');return
+   }}catch(_){}
    if(src.key==='schedule'){const fallback=document.createElement('p');fallback.className='info-note';fallback.textContent='Die aktuellen Unterrichtszeiten konnten gerade nicht geladen werden. Bitte direkt auf der Schulhomepage nachsehen.';card.replaceChildren(fallback)}
    setStatus('Homepage-Inhalte konnten nicht aktualisiert werden. Bitte die Schulhomepage öffnen.');
   }
