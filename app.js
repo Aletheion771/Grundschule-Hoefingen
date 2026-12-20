@@ -10,12 +10,12 @@ async function getSchoolJson(url,key,force=false){
  if(!force&&cached?.data&&Date.now()-cached.savedAt<SCHOOL_CACHE_TTL)return cached.data;
  if(schoolRequests.has(key))return schoolRequests.get(key);
  const request=(async()=>{
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),10000);
   try{
-   const controller=new AbortController();
-   const timeout=setTimeout(()=>controller.abort(),10000);
-   let response;
-   try{response=await fetch(url,{cache:'no-store',signal:controller.signal})}
-   finally{clearTimeout(timeout)}
+   // Keep the timeout active until the response body has been parsed.
+   // fetch() may resolve on headers while response.json() is still stalled.
+   const response=await fetch(url,{cache:'no-store',signal:controller.signal});
    if(!response.ok)throw Error('HTTP '+response.status);
    const data=await response.json();
    try{localStorage.setItem(cacheKey,JSON.stringify({data,savedAt:Date.now()}))}catch(_){}
@@ -23,7 +23,10 @@ async function getSchoolJson(url,key,force=false){
   }catch(error){
    if(cached?.data)return cached.data;
    throw error;
-  }finally{schoolRequests.delete(key)}
+  }finally{
+   clearTimeout(timeout);
+   schoolRequests.delete(key);
+  }
  })();
  schoolRequests.set(key,request);
  return request;
@@ -114,7 +117,16 @@ document.querySelector('#news-back')?.addEventListener('click',()=>closeNewsDeta
 async function loadNews(force=false){
  status.hidden=false;status.textContent='Neuigkeiten werden geladen …';
  try{
-  const feed=await getSchoolJson(appFeedUrl,'app-feed',force);const posts=feed?.posts;if(!Array.isArray(posts)||!posts.length)throw Error('Keine Beiträge im App-Feed');
+  let feed=null,posts=null;
+  try{
+   feed=await getSchoolJson(appFeedUrl,'app-feed',force);
+   posts=feed?.posts;
+  }catch(error){
+   // Fallback auf die native WordPress-REST-API, falls der App-Feed nicht antwortet.
+   const fallback=await getSchoolJson('https://grundschule-hoefingen.de/wp-json/wp/v2/posts?per_page=10&_embed=1&_fields=id,date,title,excerpt,content,featured_media,_embedded','wp-posts-fallback',true);
+   posts=fallback;
+  }
+  if(!Array.isArray(posts)||!posts.length)throw Error('Keine Beiträge verfügbar');
   list.replaceChildren();posts.sort((a,b)=>new Date(b.date)-new Date(a.date));
   // Keep startup lightweight: the app feed already contains titles and excerpts.
   // Fetch full post bodies and missing media only when a reader opens an article.
