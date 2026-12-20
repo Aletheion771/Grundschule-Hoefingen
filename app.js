@@ -471,8 +471,9 @@ function safeSchoolFragment(markup){
 function renderScheduleGraphic(card,source){
  const root=document.createElement('div');root.className='schedule-graphic';
  const heading=document.createElement('p');heading.className='schedule-lead';heading.textContent='Unterrichtszeiten 2026/2027';root.append(heading);
- let grade=null,gradeWrap=null,groupWrap=null;
+ let grade=null,gradeWrap=null,groupWrap=null,lastHeading='';
  const makeGroup=(label)=>{
+  if(!gradeWrap)return;
   groupWrap=document.createElement('section');groupWrap.className='schedule-group';
   const h=document.createElement('h4');h.className='schedule-group-title';h.textContent=label;groupWrap.append(h);gradeWrap.append(groupWrap);
  };
@@ -481,26 +482,32 @@ function renderScheduleGraphic(card,source){
   const h=document.createElement('h3');h.className='schedule-grade-title';h.textContent=label;gradeWrap.append(h);root.append(gradeWrap);groupWrap=null;
  };
  const addLine=(raw)=>{
-  const line=raw.replace(/\s+/g,' ').trim();if(!line)return;
-  if(/^(Stufe\s*2|2b)\s*:?$/i.test(line)){makeGroup(line.replace(/:$/,''));return;}
-  const split=line.match(/^([^:]{2,45}):\s*(.+)$/);
-  if(!split){const p=document.createElement('p');p.className='schedule-extra';p.textContent=line;(groupWrap||gradeWrap).append(p);return;}
+  const line=raw.replace(/\\s+/g,' ').trim();if(!line||!gradeWrap)return;
+  if(/^(Stufe\\s*2|2b)\\s*:?$/i.test(line)){makeGroup(line.replace(/:$/,''));return;}
+  const split=line.match(/^([^:]{2,45}):\\s*(.+)$/);
+  if(!split)return;
   const row=document.createElement('div');row.className='schedule-time-row';
   const day=document.createElement('span');day.className='schedule-day';day.textContent=split[1].trim();
-  const times=document.createElement('span');times.className='schedule-times';times.textContent=split[2].trim().replace(/\s*Uhr\b/gi,'').replace(/\s*und\s*/gi,' · ');
+  const times=document.createElement('span');times.className='schedule-times';times.textContent=split[2].trim().replace(/\\s*Uhr\\b/gi,'').replace(/\\s*und\\s*/gi,' · ');
   row.append(day,times);(groupWrap||gradeWrap).append(row);
  };
- for(const el of [...source.children]){
+ // WordPress verschachtelt die Inhalte teils in Builder-DIVs. Deshalb alle
+ // relevanten Elemente in Dokumentreihenfolge statt nur direkte Kinder lesen.
+ for(const el of source.querySelectorAll('h2,h3,h4,h5,p,li')){
   const tag=el.tagName;
   if(/^H[2-5]$/.test(tag)){
-   const label=(el.textContent||'').replace(/\s+/g,' ').trim(),match=label.match(/Klassenstufe\s*(\d)/i);
-   if(match&&grade!==match[1]){grade=match[1];makeGrade('Klassenstufe '+grade);}
+   const label=(el.textContent||'').replace(/\\s+/g,' ').trim();
+   const match=label.match(/Klassenstufe\\s*(\\d)/i);
+   if(match){
+    const number=match[1];
+    if(grade!==number){grade=number;makeGrade('Klassenstufe '+grade);}
+   }
+   lastHeading=label.toLowerCase();
    continue;
   }
-  if(tag==='P'||tag==='DIV'){
-   const lines=el.querySelector('br')?el.innerHTML.split(/<br\s*\/?\s*>/i).map(x=>{const tmp=document.createElement('div');tmp.innerHTML=x;return tmp.textContent||'';}):(el.innerText||el.textContent||'').split(/\n+/);
-   lines.map(x=>x.trim()).filter(Boolean).forEach(addLine);
-  }
+  if(el.closest('li')&&tag!=='LI')continue;
+  const lines=el.querySelector('br')?el.innerHTML.split(/<br\\s*\\/?\\s*>/i).map(x=>{const tmp=document.createElement('div');tmp.innerHTML=x;return tmp.textContent||'';}):(el.innerText||el.textContent||'').split(/\\n+/);
+  lines.map(x=>x.trim()).filter(Boolean).forEach(addLine);
  }
  if(!gradeWrap||!root.querySelector('.schedule-time-row'))return false;
  card.replaceChildren(root);card.classList.add('schedule-source-content','schedule-graphic-card');return true;
@@ -531,7 +538,7 @@ async function loadSchoolInfoPages(){
    }
    setStatus('Aktuelle Inhalte von der Schulhomepage · zuletzt geladen: '+new Date().toLocaleString('de-DE'));
   }catch(e){
-   try{const old=JSON.parse(localStorage.getItem(cacheKey)||'null');if(old?.html){card.replaceChildren(safeSchoolFragment(old.html));if(src.key==='schedule'){const st=document.createElement('p');st.className='info-note';st.textContent='Gespeicherter Stundenplan · Aktualisierung derzeit nicht möglich.';card.append(st)}setStatus('Gespeicherter Stand · Aktualisierung derzeit nicht möglich');return}}catch(_){}
+   try{const old=JSON.parse(localStorage.getItem(cacheKey)||'null');if(old?.html){const cachedDoc=new DOMParser().parseFromString(old.html,'text/html');card.replaceChildren(safeSchoolFragment(old.html));if(src.key==='schedule'){renderScheduleGraphic(card,cachedDoc.body);card.querySelectorAll('img,figure,svg,iframe').forEach(el=>el.remove());const st=document.createElement('p');st.className='info-note';st.textContent='Gespeicherter Stundenplan · Aktualisierung derzeit nicht möglich.';card.append(st)}setStatus('Gespeicherter Stand · Aktualisierung derzeit nicht möglich');return}}catch(_){}
    if(src.key==='schedule'){const fallback=document.createElement('p');fallback.className='info-note';fallback.textContent='Die aktuellen Unterrichtszeiten konnten gerade nicht geladen werden. Bitte direkt auf der Schulhomepage nachsehen.';card.replaceChildren(fallback)}
    setStatus('Homepage-Inhalte konnten nicht aktualisiert werden. Bitte die Schulhomepage öffnen.');
   }
