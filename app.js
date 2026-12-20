@@ -616,12 +616,11 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   });
   hint.textContent=count?count+' Treffer':'Keine Treffer gefunden. Versuche einen anderen Suchbegriff.';
  }
- document.querySelector('#search-open')?.addEventListener('click',async()=>{
+ document.querySelector('#search-open')?.addEventListener('click',()=>{
   overlay.hidden=false;showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();
-  input.value='';results.replaceChildren();hint.textContent='Inhalte werden für die Suche vorbereitet …';
-  window.scrollTo({top:0,behavior:'smooth'});input.focus();
-  await prepareSearch();
-  if(!overlay.hidden){hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';runSearch()}
+  input.value='';results.replaceChildren();hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';
+  input.focus({preventScroll:true});
+  prepareSearch().then(()=>{if(!overlay.hidden)runSearch()}).catch(()=>{});
  });
  document.querySelector('#search-close')?.addEventListener('click',()=>{overlay.hidden=true;showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})});
  input?.addEventListener('input',runSearch);
