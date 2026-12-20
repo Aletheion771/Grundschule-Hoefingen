@@ -572,3 +572,58 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  document.querySelectorAll('nav a[href="#news"]').forEach(a=>a.addEventListener('click',()=>countEvent('news')));
  document.querySelectorAll('a[href="#calendar"]').forEach(a=>a.addEventListener('click',()=>countEvent('calendar')));
 })();
+
+
+/* Globale Suche: Neuigkeiten, Info-Bereiche und Kalendertermine */
+(function(){
+ const overlay=document.querySelector('#app-search'),input=document.querySelector('#app-search-input'),results=document.querySelector('#search-results'),hint=document.querySelector('#search-hint');
+ const normalize=s=>(s||'').toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+ function addResult(kind,title,detail,searchText,action){
+  const b=document.createElement('button');b.type='button';b.className='search-result';
+  const tag=document.createElement('span');tag.className='search-result-kind';tag.textContent=kind;
+  const name=document.createElement('strong');name.textContent=title;
+  const sub=document.createElement('small');sub.textContent=detail||'';
+  b.append(tag,name,sub);b.addEventListener('click',()=>{overlay.hidden=true;input.value='';results.replaceChildren();action()});results.append(b);
+ }
+ async function prepareSearch(){
+  await Promise.allSettled([ensureSchoolInfoLoaded(),ensureFoerdervereinLoaded(),loadSchoolCalendar()]);
+ }
+ function runSearch(){
+  const q=normalize(input.value);results.replaceChildren();
+  if(!q){hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';return}
+  let count=0;
+  document.querySelectorAll('#newslist article').forEach(card=>{
+   const title=card.querySelector('h3')?.textContent||'Nachricht';
+   const body=card.textContent||'';
+   if(normalize(title+' '+body).includes(q)){
+    count++;addResult('Neuigkeit',title,card.querySelector('.meta')?.textContent||'',body,()=>card.querySelector('.news-open')?.click());
+   }
+  });
+  const tiles=[...document.querySelectorAll('.info-tile[data-info-target]')];
+  tiles.forEach(tile=>{
+   const id=tile.dataset.infoTarget,title=tile.dataset.infoTitle||tile.textContent.trim(),section=document.getElementById(id);
+   const body=section?.textContent||'';
+   if(normalize(title+' '+body).includes(q)){
+    count++;addResult('Information',title,plain(body).slice(0,145),body,()=>openInfoDetail(id,title));
+   }
+  });
+  calendarState.events.forEach(event=>{
+   const dateText=event.start.toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'});
+   const hay=event.title+' '+event.category+' '+dateText;
+   if(normalize(hay).includes(q)){
+    count++;addResult('Termin',event.title,dateText+(event.category?' · '+event.category:''),hay,()=>{openCalendar();calendarState.selected=new Date(event.start);calendarState.month=new Date(event.start.getFullYear(),event.start.getMonth(),1);calendarState.view='list';document.querySelectorAll('.view-choice').forEach(b=>b.classList.toggle('active',b.dataset.view==='list'));document.querySelector('#calendar-month-view').hidden=true;renderCalendar()});
+   }
+  });
+  hint.textContent=count?count+' Treffer':'Keine Treffer gefunden. Versuche einen anderen Suchbegriff.';
+ }
+ document.querySelector('#search-open')?.addEventListener('click',async()=>{
+  overlay.hidden=false;showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();
+  input.value='';results.replaceChildren();hint.textContent='Inhalte werden für die Suche vorbereitet …';
+  window.scrollTo({top:0,behavior:'smooth'});input.focus();
+  await prepareSearch();
+  if(!overlay.hidden){hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';runSearch()}
+ });
+ document.querySelector('#search-close')?.addEventListener('click',()=>{overlay.hidden=true;showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})});
+ input?.addEventListener('input',runSearch);
+ input?.addEventListener('keydown',e=>{if(e.key==='Escape'){overlay.hidden=true;showHomeContent(true)}});
+})();
