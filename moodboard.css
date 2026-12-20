@@ -588,3 +588,37 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
  -webkit-appearance:none!important;appearance:none!important;
  opacity:1!important;visibility:visible!important;
 }
+
+
+/* Build 44: enforce a three-slot header without overlap */
+.top{display:flex!important;justify-content:space-between!important;gap:8px!important;overflow:visible!important}
+.top>.brand{flex:1 1 auto!important;min-width:0!important;max-width:calc(100% - 132px)!important}
+.top>.brand .school-logo{max-width:100%!important;object-fit:contain!important}
+.top>.top-actions{display:flex!important;flex:0 0 124px!important;width:124px!important;min-width:124px!important;max-width:124px!important;gap:6px!important;margin:0!important;justify-content:flex-end!important}
+.top .top-actions>.secure-menu{order:1!important;display:block!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;height:36px!important}
+.top .top-actions>#search-open{order:2!important}
+.top .top-actions>#refresh{order:3!important}
+.top .top-actions>button,.top .top-actions>.secure-menu>summary{box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;padding:5px!important;margin:0!important;border:0!important;border-radius:50%!important}
+.top .top-actions svg,.top .secure-menu summary svg{display:block!important;width:23px!important;height:23px!important}
+@media(max-width:600px){
+ .top{height:76px!important;min-height:76px!important;padding:0 10px!important;gap:6px!important}
+ .top>.brand{max-width:calc(100% - 116px)!important}
+ .top>.brand .school-logo{width:100%!important;height:50px!important;max-width:100%!important}
+ .top>.beta-label{display:none!important}
+ .top>.top-actions{flex-basis:108px!important;width:108px!important;min-width:108px!important;max-width:108px!important;gap:4px!important}
+ .top .top-actions>.secure-menu{flex-basis:34px!important;width:34px!important;min-width:34px!important;height:34px!important}
+ .top .top-actions>button,.top .top-actions>.secure-menu>summary{flex-basis:34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;min-height:34px!important}
+ .top .top-actions svg,.top .secure-menu summary svg{width:22px!important;height:22px!important}
+}
+.search-input-wrap{position:relative!important;z-index:100!important}
+.search-input-wrap textarea{
+ display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+ min-height:44px!important;height:44px!important;max-height:44px!important;resize:none!important;
+ margin:0!important;padding:8px 2px!important;border:0!important;border-radius:0!important;
+ outline:0!important;background:transparent!important;color:var(--ink)!important;
+ font:500 18px/28px Inter,sans-serif!important;
+ pointer-events:auto!important;touch-action:pan-y!important;
+ -webkit-user-select:text!important;user-select:text!important;
+ -webkit-appearance:none!important;appearance:none!important;
+}
+.search-input-wrap textarea::placeholder{color:#999!important;opacity:1!important}
