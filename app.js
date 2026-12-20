@@ -10,12 +10,12 @@ async function getSchoolJson(url,key,force=false){
  if(!force&&cached?.data&&Date.now()-cached.savedAt<SCHOOL_CACHE_TTL)return cached.data;
  if(schoolRequests.has(key))return schoolRequests.get(key);
  const request=(async()=>{
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),10000);
   try{
-   // Keep the timeout active until the response body has been parsed.
-   // fetch() may resolve on headers while response.json() is still stalled.
-   const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),10000);
+   let response;
+   try{response=await fetch(url,{cache:'no-store',signal:controller.signal})}
+   finally{clearTimeout(timeout)}
    if(!response.ok)throw Error('HTTP '+response.status);
    const data=await response.json();
    try{localStorage.setItem(cacheKey,JSON.stringify({data,savedAt:Date.now()}))}catch(_){}
@@ -23,10 +23,7 @@ async function getSchoolJson(url,key,force=false){
   }catch(error){
    if(cached?.data)return cached.data;
    throw error;
-  }finally{
-   clearTimeout(timeout);
-   schoolRequests.delete(key);
-  }
+  }finally{schoolRequests.delete(key)}
  })();
  schoolRequests.set(key,request);
  return request;
@@ -117,16 +114,7 @@ document.querySelector('#news-back')?.addEventListener('click',()=>closeNewsDeta
 async function loadNews(force=false){
  status.hidden=false;status.textContent='Neuigkeiten werden geladen …';
  try{
-  let feed=null,posts=null;
-  try{
-   feed=await getSchoolJson(appFeedUrl,'app-feed',force);
-   posts=feed?.posts;
-  }catch(error){
-   // Fallback auf die native WordPress-REST-API, falls der App-Feed nicht antwortet.
-   const fallback=await getSchoolJson('https://grundschule-hoefingen.de/wp-json/wp/v2/posts?per_page=10&_embed=1&_fields=id,date,title,excerpt,content,featured_media,_embedded','wp-posts-fallback',true);
-   posts=fallback;
-  }
-  if(!Array.isArray(posts)||!posts.length)throw Error('Keine Beiträge verfügbar');
+  const feed=await getSchoolJson(appFeedUrl,'app-feed',force);const posts=feed?.posts;if(!Array.isArray(posts)||!posts.length)throw Error('Keine Beiträge im App-Feed');
   list.replaceChildren();posts.sort((a,b)=>new Date(b.date)-new Date(a.date));
   // Keep startup lightweight: the app feed already contains titles and excerpts.
   // Fetch full post bodies and missing media only when a reader opens an article.
@@ -483,9 +471,8 @@ function safeSchoolFragment(markup){
 function renderScheduleGraphic(card,source){
  const root=document.createElement('div');root.className='schedule-graphic';
  const heading=document.createElement('p');heading.className='schedule-lead';heading.textContent='Unterrichtszeiten 2026/2027';root.append(heading);
- let grade=null,gradeWrap=null,groupWrap=null,lastHeading='';
+ let grade=null,gradeWrap=null,groupWrap=null;
  const makeGroup=(label)=>{
-  if(!gradeWrap)return;
   groupWrap=document.createElement('section');groupWrap.className='schedule-group';
   const h=document.createElement('h4');h.className='schedule-group-title';h.textContent=label;groupWrap.append(h);gradeWrap.append(groupWrap);
  };
@@ -494,32 +481,26 @@ function renderScheduleGraphic(card,source){
   const h=document.createElement('h3');h.className='schedule-grade-title';h.textContent=label;gradeWrap.append(h);root.append(gradeWrap);groupWrap=null;
  };
  const addLine=(raw)=>{
-  const line=raw.replace(/\\s+/g,' ').trim();if(!line||!gradeWrap)return;
-  if(/^(Stufe\\s*2|2b)\\s*:?$/i.test(line)){makeGroup(line.replace(/:$/,''));return;}
-  const split=line.match(/^([^:]{2,45}):\\s*(.+)$/);
-  if(!split)return;
+  const line=raw.replace(/\s+/g,' ').trim();if(!line)return;
+  if(/^(Stufe\s*2|2b)\s*:?$/i.test(line)){makeGroup(line.replace(/:$/,''));return;}
+  const split=line.match(/^([^:]{2,45}):\s*(.+)$/);
+  if(!split){const p=document.createElement('p');p.className='schedule-extra';p.textContent=line;(groupWrap||gradeWrap).append(p);return;}
   const row=document.createElement('div');row.className='schedule-time-row';
   const day=document.createElement('span');day.className='schedule-day';day.textContent=split[1].trim();
-  const times=document.createElement('span');times.className='schedule-times';times.textContent=split[2].trim().replace(/\\s*Uhr\\b/gi,'').replace(/\\s*und\\s*/gi,' · ');
+  const times=document.createElement('span');times.className='schedule-times';times.textContent=split[2].trim().replace(/\s*Uhr\b/gi,'').replace(/\s*und\s*/gi,' · ');
   row.append(day,times);(groupWrap||gradeWrap).append(row);
  };
- // WordPress verschachtelt die Inhalte teils in Builder-DIVs. Deshalb alle
- // relevanten Elemente in Dokumentreihenfolge statt nur direkte Kinder lesen.
- for(const el of source.querySelectorAll('h2,h3,h4,h5,p,li')){
+ for(const el of [...source.children]){
   const tag=el.tagName;
   if(/^H[2-5]$/.test(tag)){
-   const label=(el.textContent||'').replace(/\\s+/g,' ').trim();
-   const match=label.match(/Klassenstufe\\s*(\\d)/i);
-   if(match){
-    const number=match[1];
-    if(grade!==number){grade=number;makeGrade('Klassenstufe '+grade);}
-   }
-   lastHeading=label.toLowerCase();
+   const label=(el.textContent||'').replace(/\s+/g,' ').trim(),match=label.match(/Klassenstufe\s*(\d)/i);
+   if(match&&grade!==match[1]){grade=match[1];makeGrade('Klassenstufe '+grade);}
    continue;
   }
-  if(el.closest('li')&&tag!=='LI')continue;
-  const lines=el.querySelector('br')?el.innerHTML.split(/<br\\s*\\/?\\s*>/i).map(x=>{const tmp=document.createElement('div');tmp.innerHTML=x;return tmp.textContent||'';}):(el.innerText||el.textContent||'').split(/\\n+/);
-  lines.map(x=>x.trim()).filter(Boolean).forEach(addLine);
+  if(tag==='P'||tag==='DIV'){
+   const lines=el.querySelector('br')?el.innerHTML.split(/<br\s*\/?\s*>/i).map(x=>{const tmp=document.createElement('div');tmp.innerHTML=x;return tmp.textContent||'';}):(el.innerText||el.textContent||'').split(/\n+/);
+   lines.map(x=>x.trim()).filter(Boolean).forEach(addLine);
+  }
  }
  if(!gradeWrap||!root.querySelector('.schedule-time-row'))return false;
  card.replaceChildren(root);card.classList.add('schedule-source-content','schedule-graphic-card');return true;
@@ -550,7 +531,7 @@ async function loadSchoolInfoPages(){
    }
    setStatus('Aktuelle Inhalte von der Schulhomepage · zuletzt geladen: '+new Date().toLocaleString('de-DE'));
   }catch(e){
-   try{const old=JSON.parse(localStorage.getItem(cacheKey)||'null');if(old?.html){const cachedDoc=new DOMParser().parseFromString(old.html,'text/html');card.replaceChildren(safeSchoolFragment(old.html));if(src.key==='schedule'){renderScheduleGraphic(card,cachedDoc.body);card.querySelectorAll('img,figure,svg,iframe').forEach(el=>el.remove());const st=document.createElement('p');st.className='info-note';st.textContent='Gespeicherter Stundenplan · Aktualisierung derzeit nicht möglich.';card.append(st)}setStatus('Gespeicherter Stand · Aktualisierung derzeit nicht möglich');return}}catch(_){}
+   try{const old=JSON.parse(localStorage.getItem(cacheKey)||'null');if(old?.html){card.replaceChildren(safeSchoolFragment(old.html));if(src.key==='schedule'){const st=document.createElement('p');st.className='info-note';st.textContent='Gespeicherter Stundenplan · Aktualisierung derzeit nicht möglich.';card.append(st)}setStatus('Gespeicherter Stand · Aktualisierung derzeit nicht möglich');return}}catch(_){}
    if(src.key==='schedule'){const fallback=document.createElement('p');fallback.className='info-note';fallback.textContent='Die aktuellen Unterrichtszeiten konnten gerade nicht geladen werden. Bitte direkt auf der Schulhomepage nachsehen.';card.replaceChildren(fallback)}
    setStatus('Homepage-Inhalte konnten nicht aktualisiert werden. Bitte die Schulhomepage öffnen.');
   }
