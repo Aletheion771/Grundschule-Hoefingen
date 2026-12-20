@@ -258,8 +258,8 @@ const welcomeSection=document.querySelector('.welcome'),newsSection=document.que
 function showHomeContent(show){if(welcomeSection)welcomeSection.hidden=!show;if(newsSection)newsSection.hidden=!show}
 const infoDashboard=document.querySelector('#info-dashboard'),infoDetailView=document.querySelector('#info-detail-view'),infoDetailContent=document.querySelector('#info-detail-content');
 function closeInfoViews(){const current=infoDetailContent?.querySelector('.info-section-item');if(current){current.open=false;document.querySelector('#info-details-source').append(current)}if(infoDashboard)infoDashboard.hidden=true;if(infoDetailView)infoDetailView.hidden=true}
-function openInfoDashboard(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));requestAnimationFrame(()=>infoDashboard.scrollIntoView({behavior:'smooth',block:'start'}))}
-function openInfoDetail(id,title){const detail=document.getElementById(id);if(!detail)return;showHomeContent(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=true;infoDetailView.hidden=false;infoDetailContent.replaceChildren();infoDetailContent.append(detail);detail.open=true;document.querySelectorAll('.info-section-item').forEach(other=>{if(other!==detail)other.open=false});document.querySelector('#info-detail-title').textContent=title;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));window.scrollTo({top:0,behavior:'smooth'})}
+function openInfoDashboard(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=false;ensureSchoolInfoLoaded();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));requestAnimationFrame(()=>infoDashboard.scrollIntoView({behavior:'smooth',block:'start'}))}
+function openInfoDetail(id,title){if(id==='foerderverein')ensureFoerdervereinLoaded();if(id==='unterrichtszeiten-info')ensureSchoolInfoLoaded();const detail=document.getElementById(id);if(!detail)return;showHomeContent(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=true;infoDetailView.hidden=false;infoDetailContent.replaceChildren();infoDetailContent.append(detail);detail.open=true;document.querySelectorAll('.info-section-item').forEach(other=>{if(other!==detail)other.open=false});document.querySelector('#info-detail-title').textContent=title;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));window.scrollTo({top:0,behavior:'smooth'})}
 function closeInfoDetail(){const detail=infoDetailContent.querySelector('.info-section-item');if(detail){detail.open=false;document.querySelector('#info-details-source').append(detail)}infoDetailView.hidden=true;infoDashboard.hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-info-target]').forEach(tile=>tile.addEventListener('click',()=>openInfoDetail(tile.dataset.infoTarget,tile.dataset.infoTitle)));
 document.querySelector('#info-back')?.addEventListener('click',closeInfoDetail);
@@ -362,9 +362,8 @@ document.querySelectorAll('.quick-link[href^="#"]').forEach(link=>{
   const cacheKey='gs-hoefingen-foerderverein-v2';
   const setStatus=t=>{const n=document.querySelector('#fv-sync-status');if(n)n.textContent=t};
   try{
-   const response=await fetch('https://grundschule-hoefingen.de/wp-json/wp/v2/pages?slug=foerderverein&_fields=content,title,link',{cache:'no-store'});
+   const pages=await getSchoolJson('https://grundschule-hoefingen.de/wp-json/wp/v2/pages?slug=foerderverein&_fields=content,title,link','page-foerderverein');
    if(!response.ok)throw Error('HTTP '+response.status);
-   const pages=await response.json();
    if(!Array.isArray(pages)||!pages[0]?.content?.rendered)throw Error('Fördervereinsseite nicht gefunden');
    const doc=new DOMParser().parseFromString(pages[0].content.rendered,'text/html');
    const norm=e=>(e?.textContent||'').replace(/\s+/g,' ').trim();
@@ -439,7 +438,8 @@ document.querySelectorAll('.quick-link[href^="#"]').forEach(link=>{
   const contact=el('div','fv-contact');contact.append(el('strong','','Kontakt zum Förderverein'),link('mailto:'+(data.email||'kontakt@foerderverein-hoefingen.de'),data.email||'kontakt@foerderverein-hoefingen.de'));
   root.append(contact,status,home);
  }
- loadFoerderverein();
+ let foerdervereinLoadPromise=null;
+ function ensureFoerdervereinLoaded(){if(!foerdervereinLoadPromise)foerdervereinLoadPromise=loadFoerderverein();return foerdervereinLoadPromise;}
 
  /* Unterrichtszeiten, Betreuung und Formulare live aus WordPress laden */
 const schoolPageSources=[
@@ -500,7 +500,8 @@ async function loadSchoolInfoPages(){
   }
  }));
 }
-loadSchoolInfoPages();
+let schoolInfoLoadPromise=null;
+function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromise=loadSchoolInfoPages();return schoolInfoLoadPromise;}
 
 /* Anonyme App-Nutzungsstatistik: nur aggregierte Ereignisse, keine Nutzerkennungen */
 (function(){
