@@ -546,3 +546,10 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 .search-result strong{font:700 17px/1.25 Fredoka,Inter,sans-serif}
 .search-result small{font:400 12px/1.4 Inter,sans-serif;opacity:.72}
 @media(max-width:600px){.app-search{padding:0 18px;margin-top:12px}.search-open{width:44px;height:44px}}
+
+.top-actions{gap:8px;flex:0 0 auto;min-width:max-content}
+.top-actions>button,.top-actions>.secure-menu>summary,.top-actions>.search-open{box-sizing:border-box;width:42px;height:42px;min-width:42px;max-width:42px;flex:0 0 42px;padding:7px;margin:0;border:0;border-radius:50%;display:grid;place-items:center}
+.top-actions>.search-open svg{display:block;width:27px;height:27px}
+.top-actions>.secure-menu{width:42px;height:42px;flex:0 0 42px}
+.top-actions>.secure-menu>summary{box-sizing:border-box;width:42px;height:42px}
+@media(max-width:520px){.top-actions{gap:6px}.top-actions>button,.top-actions>.secure-menu>summary,.top-actions>.search-open,.top-actions>.secure-menu{width:40px;height:40px;min-width:40px;max-width:40px;flex-basis:40px}.top-actions>.secure-menu>summary{width:40px;height:40px}}
