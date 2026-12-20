@@ -363,7 +363,6 @@ document.querySelectorAll('.quick-link[href^="#"]').forEach(link=>{
   const setStatus=t=>{const n=document.querySelector('#fv-sync-status');if(n)n.textContent=t};
   try{
    const pages=await getSchoolJson('https://grundschule-hoefingen.de/wp-json/wp/v2/pages?slug=foerderverein&_fields=content,title,link','page-foerderverein');
-   if(!response.ok)throw Error('HTTP '+response.status);
    if(!Array.isArray(pages)||!pages[0]?.content?.rendered)throw Error('Fördervereinsseite nicht gefunden');
    const doc=new DOMParser().parseFromString(pages[0].content.rendered,'text/html');
    const norm=e=>(e?.textContent||'').replace(/\s+/g,' ').trim();
