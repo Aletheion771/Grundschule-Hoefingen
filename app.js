@@ -259,7 +259,7 @@ function showHomeContent(show){if(welcomeSection)welcomeSection.hidden=!show;if(
 const infoDashboard=document.querySelector('#info-dashboard'),infoDetailView=document.querySelector('#info-detail-view'),infoDetailContent=document.querySelector('#info-detail-content');
 function closeInfoViews(){const current=infoDetailContent?.querySelector('.info-section-item');if(current){current.open=false;document.querySelector('#info-details-source').append(current)}if(infoDashboard)infoDashboard.hidden=true;if(infoDetailView)infoDetailView.hidden=true}
 function openInfoDashboard(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=false;ensureSchoolInfoLoaded();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));requestAnimationFrame(()=>infoDashboard.scrollIntoView({behavior:'smooth',block:'start'}))}
-function openInfoDetail(id,title){if(id==='foerderverein')ensureFoerdervereinLoaded();if(id==='unterrichtszeiten-info')ensureSchoolInfoLoaded();const detail=document.getElementById(id);if(!detail)return;showHomeContent(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=true;infoDetailView.hidden=false;infoDetailContent.replaceChildren();infoDetailContent.append(detail);detail.open=true;document.querySelectorAll('.info-section-item').forEach(other=>{if(other!==detail)other.open=false});document.querySelector('#info-detail-title').textContent=title;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));window.scrollTo({top:0,behavior:'smooth'})}
+function openInfoDetail(id,title){if(id==='foerderverein'){const st=document.querySelector('#fv-sync-status');if(st)st.textContent='Fördervereinsinformationen werden geladen …';ensureFoerdervereinLoaded().catch(()=>{if(st)st.textContent='Die Aktualisierung ist fehlgeschlagen. Bitte später erneut versuchen.'})}if(id==='unterrichtszeiten-info')ensureSchoolInfoLoaded();const detail=document.getElementById(id);if(!detail)return;showHomeContent(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=true;infoDetailView.hidden=false;infoDetailContent.replaceChildren();infoDetailContent.append(detail);detail.open=true;document.querySelectorAll('.info-section-item').forEach(other=>{if(other!==detail)other.open=false});document.querySelector('#info-detail-title').textContent=title;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));window.scrollTo({top:0,behavior:'smooth'})}
 function closeInfoDetail(){const detail=infoDetailContent.querySelector('.info-section-item');if(detail){detail.open=false;document.querySelector('#info-details-source').append(detail)}infoDetailView.hidden=true;infoDashboard.hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-info-target]').forEach(tile=>tile.addEventListener('click',()=>openInfoDetail(tile.dataset.infoTarget,tile.dataset.infoTitle)));
 document.querySelector('#info-back')?.addEventListener('click',closeInfoDetail);
@@ -587,7 +587,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   b.append(tag,name,sub);b.addEventListener('click',()=>{overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');input.textContent='';results.replaceChildren();action()});results.append(b);
  }
  async function prepareSearch(){
-  await Promise.allSettled([ensureSchoolInfoLoaded(),ensureFoerdervereinLoaded(),loadSchoolCalendar()]);
+  // Search must never wait for remote WordPress/calendar requests. Existing page content is indexed immediately.
  }
  function runSearch(){
   const q=normalize(input.textContent);results.replaceChildren();
@@ -622,7 +622,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   input.textContent='';results.replaceChildren();hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';
   overlay.hidden=false;overlay.style.display='block';overlay.setAttribute('aria-hidden','false');
   requestAnimationFrame(()=>{input.focus();});
-  prepareSearch().then(()=>{if(!overlay.hidden)runSearch()}).catch(()=>{});
+  runSearch();
  });
  document.querySelector('#search-close')?.addEventListener('click',()=>{overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})});
  input?.addEventListener('input',()=>{try{runSearch()}catch(err){hint.textContent='Suche konnte nicht ausgeführt werden. Bitte erneut versuchen.'}});
