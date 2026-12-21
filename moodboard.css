@@ -743,3 +743,17 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
 }
 #app-search .search-editable::placeholder{color:#999!important;opacity:1!important}
 #app-search .search-editable::-webkit-search-cancel-button{-webkit-appearance:none!important}
+
+/* Build 50: microphone control in search field */
+#app-search .search-input-wrap{gap:8px!important}
+#app-search .search-mic{
+ -webkit-appearance:none!important;appearance:none!important;flex:0 0 42px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:42px!important;height:42px!important;min-width:42px!important;margin:0!important;
+ padding:8px!important;border:0!important;border-radius:0!important;
+ background:#FFE35C!important;color:#141414!important;cursor:pointer!important;
+ touch-action:manipulation!important;
+}
+#app-search .search-mic svg{display:block!important;width:24px!important;height:24px!important}
+#app-search .search-mic.is-listening{background:#B89CF1!important;animation:search-mic-pulse 1.2s ease-in-out infinite alternate}
+@keyframes search-mic-pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
