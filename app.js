@@ -627,4 +627,52 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  document.querySelector('#search-close')?.addEventListener('click',()=>{overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})});
  input?.addEventListener('input',()=>{try{runSearch()}catch(err){hint.textContent='Suche konnte nicht ausgeführt werden. Bitte erneut versuchen.'}});
  input?.addEventListener('keydown',e=>{if(e.key==='Escape'){overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');showHomeContent(true)}if(e.key==='Enter'){e.preventDefault();runSearch()}});
+ const mic=document.querySelector('#search-mic');
+ let recognition=null, listening=false;
+ function setMicState(active,label){
+  listening=active;
+  mic?.classList.toggle('is-listening',active);
+  mic?.setAttribute('aria-label',label);
+  mic?.setAttribute('title',label);
+ }
+ mic?.addEventListener('click',()=>{
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){
+   hint.textContent='Spracheingabe wird von diesem Browser nicht unterstützt. Nutze alternativ das Mikrofon der iPhone-Tastatur.';
+   return;
+  }
+  if(listening){recognition?.stop();return;}
+  try{
+   recognition=new SpeechRecognition();
+   recognition.lang='de-DE';recognition.continuous=false;recognition.interimResults=true;recognition.maxAlternatives=1;
+   let finalText='';
+   recognition.onstart=()=>{setMicState(true,'Spracheingabe beenden');hint.textContent='Ich höre zu … Bitte jetzt sprechen.';};
+   recognition.onresult=event=>{
+    let interim='';
+    for(let i=event.resultIndex;i<event.results.length;i++){
+     const transcript=event.results[i][0]?.transcript||'';
+     if(event.results[i].isFinal)finalText+=transcript+' ';else interim+=transcript;
+    }
+    input.value=(finalText+interim).trim();
+    runSearch();
+   };
+   recognition.onerror=event=>{
+    setMicState(false,'Spracheingabe starten');
+    let message='Die Spracheingabe konnte nicht gestartet werden. Bitte versuche es erneut.';
+    if(event.error==='not-allowed'||event.error==='service-not-allowed')message='Bitte erlaube den Mikrofonzugriff in den Browser-Einstellungen.';
+    else if(event.error==='no-speech')message='Ich habe nichts gehört. Bitte versuche es erneut.';
+    else if(event.error==='network')message='Die Spracheingabe benötigt eine Netzwerkverbindung.';
+    hint.textContent=message;
+   };
+   recognition.onend=()=>{
+    setMicState(false,'Spracheingabe starten');
+    if(input.value.trim())runSearch();else hint.textContent='Keine Sprache erkannt. Tippe auf das Mikrofon und versuche es erneut.';
+   };
+   recognition.start();
+  }catch(err){
+   setMicState(false,'Spracheingabe starten');
+   hint.textContent='Das Mikrofon konnte nicht gestartet werden. Bitte prüfe die Mikrofonfreigabe.';
+  }
+ });
+
 })();
