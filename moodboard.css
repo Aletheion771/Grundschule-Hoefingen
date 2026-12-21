@@ -437,7 +437,7 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 /* Build 105 — original Pflicht/Spaß welcome artwork */
 .welcome{min-height:0!important;height:auto!important;aspect-ratio:684/200!important;padding:0!important;display:block!important;overflow:hidden!important;background:#FAE474!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .welcome-copy,.welcome-signet{display:none!important}
-.welcome:before{content:"";display:block;width:100%;height:100%;background:#ffe35c url("./pflicht-spass-banner.svg?v=3") center/100% 100% no-repeat!important}
+.welcome:before{content:"";display:block;width:100%;height:100%;background:#ffe35c url("./pflicht-spass-banner-original.webp?v=64") center/contain no-repeat!important}
 @media(min-width:760px){.welcome{min-height:0!important}}
 @media(max-width:600px){main .welcome{min-height:0!important;aspect-ratio:684/200!important;padding:0!important}}
 
@@ -475,7 +475,7 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 #agenda-list>.agenda-item strong{white-space:normal!important;overflow-wrap:anywhere!important}
 @media(max-width:600px){.welcome{aspect-ratio:3/1!important}#agenda-list>.agenda-item{grid-template-columns:58px minmax(0,1fr) 38px!important;gap:8px!important;padding:10px!important}}
 
-/* Build 111 — single authoritative banner rule; no legacy embedded image */
+/* Build 64 — use the supplied original Pflicht/Spaß artwork without stretching */
 .welcome{aspect-ratio:3/1!important;min-height:0!important;height:auto!important;padding:0!important;display:block!important;overflow:hidden!important;background:#ffe35c!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .welcome-copy,.welcome-signet{display:none!important}
 .welcome:before{content:"";display:block;width:100%;height:100%;background:#ffe35c url("./pflicht-spass-banner.svg?v=3") center/100% 100% no-repeat!important}
