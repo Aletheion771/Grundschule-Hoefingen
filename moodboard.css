@@ -764,3 +764,19 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
 .foerderverein-card img{display:block;max-width:100%;height:auto;object-fit:contain}
 .foerderverein-card a{overflow-wrap:anywhere}
 .foerderverein-card .fv-sync-status{font-size:.75rem;opacity:.65;margin-top:1.25rem}
+
+
+/* WordPress redesign: preserve responsive content blocks and embedded media */
+.foerderverein-card .wpb-content-wrapper,.foerderverein-card .vc_row,.foerderverein-card .vc_column_container,.foerderverein-card .vc_column-inner{width:100%;max-width:100%;box-sizing:border-box}
+.foerderverein-card .vc_row{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 1.2rem}
+.foerderverein-card .vc_column_container{flex:1 1 220px;min-width:0}
+.foerderverein-card .vc_column-inner{padding:0}
+.foerderverein-card figure{margin:0 0 1rem}
+.foerderverein-card figcaption{font-size:.85rem;opacity:.8}
+.foerderverein-card img{display:block;width:auto;max-width:100%;height:auto;object-fit:contain}
+.foerderverein-card iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:1rem 0}
+.foerderverein-card video{display:block;width:100%;max-width:100%;height:auto}
+.foerderverein-card .wpb_wrapper>*{max-width:100%}
+.foerderverein-card .vc_empty_space{display:none}
+.foerderverein-card h1,.foerderverein-card h2,.foerderverein-card h3{line-height:1.15}
+@media(max-width:600px){.foerderverein-card .vc_row{display:block}.foerderverein-card .vc_column_container{width:100%;margin-bottom:1rem}}
