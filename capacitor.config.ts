@@ -5,7 +5,6 @@ const config: CapacitorConfig = {
   appId: 'de.grundschulehoefingen.app',
   appName: 'Grundschule Höfingen',
   webDir: 'www',
-  bundledWebRuntime: false,
   server: {
     androidScheme: 'https'
   }
