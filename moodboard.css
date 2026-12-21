@@ -877,3 +877,19 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
 .event-calendar-options[hidden]{display:none!important}
 .event-calendar-options button,.event-calendar-options a{appearance:none!important;display:inline-flex;align-items:center;border:0!important;outline:0!important;box-shadow:none!important;background:rgba(246,240,226,.72)!important;color:#141414!important;text-decoration:none;padding:5px 8px!important;font:500 11px/1.25 Inter,Arial,sans-serif!important;cursor:pointer}
 .event-calendar-options button:focus-visible,.event-calendar-options a:focus-visible,.add-calendar-button:focus-visible{outline:2px solid #141414!important;outline-offset:2px}
+
+/* Build 58: persönliche Favoriten */
+.favorite-toggle{border:0;background:transparent;color:#141414;font-size:23px;line-height:1;padding:2px 5px;cursor:pointer;flex:none}
+.favorite-toggle.is-favorite{color:#B18B00}
+.favorite-toggle:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.favorites-filters{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.favorites-filters button{border:1px solid #141414;background:transparent;color:#141414;padding:7px 12px;font:600 12px Inter,Arial,sans-serif}
+.favorites-filters button.active{background:#FFE35C}
+.favorites-list{display:grid;gap:9px}
+.favorite-card{position:relative;display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:13px;background:#F6F0E2;border-left:5px solid #B89CF1;color:#141414}
+.favorite-card:nth-child(3n+2){border-left-color:#FFE35C}.favorite-card:nth-child(3n){border-left-color:#F1705A}
+.favorite-kind{font-size:10px;font-weight:800;letter-spacing:.08em;grid-column:1}
+.favorite-card>b,.favorite-card>small{grid-column:1}
+.favorite-card>small{font-size:12px}
+.favorite-card>.favorite-toggle{grid-column:2;grid-row:1 / span 3;align-self:center}
+.favorites-empty,.favorites-intro{font-size:14px;line-height:1.5}
