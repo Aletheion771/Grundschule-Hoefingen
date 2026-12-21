@@ -584,7 +584,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   const tag=document.createElement('span');tag.className='search-result-kind';tag.textContent=kind;
   const name=document.createElement('strong');name.textContent=title;
   const sub=document.createElement('small');sub.textContent=detail||'';
-  b.append(tag,name,sub);b.addEventListener('click',()=>{overlay.hidden=true;input.textContent='';results.replaceChildren();action()});results.append(b);
+  b.append(tag,name,sub);b.addEventListener('click',()=>{overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');input.textContent='';results.replaceChildren();action()});results.append(b);
  }
  async function prepareSearch(){
   await Promise.allSettled([ensureSchoolInfoLoaded(),ensureFoerdervereinLoaded(),loadSchoolCalendar()]);
@@ -618,12 +618,13 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   hint.textContent=count?count+' Treffer':'Keine Treffer gefunden. Versuche einen anderen Suchbegriff.';
  }
  document.querySelector('#search-open')?.addEventListener('click',()=>{
-  overlay.hidden=false;showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();
+  showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();
   input.textContent='';results.replaceChildren();hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';
-  input.focus();
+  overlay.hidden=false;overlay.style.display='block';overlay.setAttribute('aria-hidden','false');
+  requestAnimationFrame(()=>{input.focus();});
   prepareSearch().then(()=>{if(!overlay.hidden)runSearch()}).catch(()=>{});
  });
- document.querySelector('#search-close')?.addEventListener('click',()=>{overlay.hidden=true;showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})});
+ document.querySelector('#search-close')?.addEventListener('click',()=>{overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})});
  input?.addEventListener('input',()=>{try{runSearch()}catch(err){hint.textContent='Suche konnte nicht ausgeführt werden. Bitte erneut versuchen.'}});
  input?.addEventListener('keydown',e=>{if(e.key==='Escape'){overlay.hidden=true;showHomeContent(true)}if(e.key==='Enter'){e.preventDefault();runSearch()}});
 })();
