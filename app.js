@@ -312,7 +312,7 @@ function openInfoDetail(id,title){if(id==='foerderverein'){const st=document.que
 function closeInfoDetail(){const detail=infoDetailContent.querySelector('.info-section-item');if(detail){detail.open=false;document.querySelector('#info-details-source').append(detail)}infoDetailView.hidden=true;infoDashboard.hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-info-target]').forEach(tile=>{
  const item={type:'info',id:tile.dataset.infoTarget,title:tile.dataset.infoTitle||tile.textContent.trim(),subtitle:'Schulinformation',infoId:tile.dataset.infoTarget};
- tile.append(favoriteButton(item));
+ const star=document.createElement('span');star.className='favorite-toggle info-favorite-toggle'+(isFavorite(item.type,item.id)?' is-favorite':'');star.dataset.favoriteKey=favoriteKey(item.type,item.id);star.textContent=isFavorite(item.type,item.id)?'★':'☆';star.setAttribute('role','button');star.setAttribute('tabindex','0');star.setAttribute('aria-label',isFavorite(item.type,item.id)?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen');star.setAttribute('aria-pressed',String(isFavorite(item.type,item.id)));const toggle=()=>toggleFavorite(item);star.addEventListener('click',e=>{e.stopPropagation();toggle()});star.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();toggle()}});tile.append(star);
  tile.addEventListener('click',e=>{if(e.target.closest('.favorite-toggle'))return;openInfoDetail(tile.dataset.infoTarget,tile.dataset.infoTitle)});
 });
 document.querySelector('#info-back')?.addEventListener('click',closeInfoDetail);
