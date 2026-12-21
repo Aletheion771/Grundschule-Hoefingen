@@ -7,7 +7,7 @@ Die bestehende Web-App wird schrittweise als iOS- und Android-App mit Capacitor 
 - Capacitor 7
 - Gemeinsame Web-Codebasis für iOS und Android
 - Native Projekte werden lokal erzeugt und anschließend mit Capacitor synchronisiert
-- Push-Benachrichtigungen werden in einem separaten Schritt integriert
+- Native Push-Benachrichtigungen über `@capacitor/push-notifications` und Firebase Cloud Messaging (FCM)
 
 ## Voraussetzungen
 
@@ -47,3 +47,14 @@ Firebase Cloud Messaging kann den Transport von Push-Nachrichten kostenlos berei
 ## Web-App vorbereiten
 
 `npm run build` kopiert die vorhandenen statischen App-Dateien nach `www/`. Capacitor verwendet diesen Ordner als Web-Inhalt der nativen Apps.
+
+
+## Push-Benachrichtigungen – aktueller Stand
+
+- Die App enthält eine Aktivierung in den Einstellungen; die Berechtigungsabfrage erfolgt erst nach aktivem Tippen.
+- Das native Capacitor-Plugin wird beim Web-Build in `www/push.js` gebündelt.
+- Für Android muss die Firebase-App mit der Android-Paketkennung `de.grundschulehoefingen.app` angelegt und die Datei `google-services.json` in das native Android-App-Modul gelegt werden.
+- Für iOS muss dieselbe Bundle-ID in Firebase registriert, `GoogleService-Info.plist` dem iOS-App-Target hinzugefügt und APNs in Firebase verbunden werden.
+- Die nativen Projekte müssen mit `npx cap add android` bzw. `npx cap add ios` erzeugt und danach mit `npm run cap:sync` synchronisiert werden.
+- Der Versanddienst und die sichere Zuordnung von Geräte-Registrierungen sind noch nicht angebunden. Bis dahin kann das Gerät die Push-Berechtigung erteilen und sich lokal beim Push-Dienst registrieren, aber es werden noch keine Schulnachrichten versendet.
+- Firebase-Service-Account-Schlüssel und APNs-Private-Keys niemals in die App oder ins Repository einchecken.
