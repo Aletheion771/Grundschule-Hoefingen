@@ -914,3 +914,25 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
 .favorite-card .favorite-toggle{grid-column:2;grid-row:2}
 .favorite-open{grid-column:1/-1;justify-self:start;border:0;background:var(--yellow);padding:7px 12px;font:600 12px Inter}
 .favorites-empty{padding:18px 0;font-size:14px}
+
+
+/* Build 60: dezente, zeilenstabile Favoritensteuerung */
+.favorite-toggle{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:30px!important;height:30px!important;min-width:30px!important;flex:0 0 30px!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#6b675e!important;font-size:17px!important;
+  line-height:1!important;vertical-align:middle;white-space:nowrap;box-shadow:none!important;
+}
+.favorite-toggle.is-favorite{color:#8b79bd!important}
+.favorite-toggle:focus-visible{outline:2px solid var(--ink)!important;outline-offset:2px}
+.news-feed article>.favorite-toggle,.info-tile>.favorite-toggle{
+  position:absolute!important;right:8px!important;top:8px!important;
+  width:28px!important;height:28px!important;min-width:28px!important;z-index:3;
+}
+.agenda-item>.favorite-toggle{margin-left:auto!important;align-self:center!important}
+.favorite-card>.favorite-toggle{grid-column:2;grid-row:1 / span 3;align-self:center}
+.schedule-grade-title{display:flex;align-items:center;gap:8px;min-width:0}
+.schedule-grade-title .favorite-toggle{margin-left:auto!important}
+.schedule-grade-title .favorite-toggle::after{content:none}
+.schedule-grade-title{padding-right:2px}
