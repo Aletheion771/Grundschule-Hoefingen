@@ -831,3 +831,8 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
  .fv-date-grid{grid-template-columns:1fr 1fr}
  .fv-about-links{grid-template-columns:1fr}
 }
+/* Build 54: klare Dokument-Icons im Bereich Mehr über uns */
+.fv-about-links a{display:grid;grid-template-columns:30px 1fr;align-items:center;column-gap:12px}
+.fv-link-icon{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;grid-row:span 2}
+.fv-link-icon svg{width:30px;height:30px;display:block}
+.fv-about-links a small{grid-column:2;display:block}
