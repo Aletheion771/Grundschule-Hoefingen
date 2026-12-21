@@ -237,7 +237,7 @@ function foerdervereinEvents(){
 function calendarDateStamp(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
 function calendarUtcStamp(d){return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0')+'T'+String(d.getUTCHours()).padStart(2,'0')+String(d.getUTCMinutes()).padStart(2,'0')+'00Z'}
 function eventTiming(e){
- const text=e.title||'',range=text.match(/(?:^|\\s)(\\d{1,2})[.:](\\d{2})\\s*(?:-|–|bis)\\s*(\\d{1,2})[.:](\\d{2})\\s*Uhr\\b/i),single=text.match(/(?:^|\\s)(\\d{1,2})[.:](\\d{2})\\s*Uhr\\b/i);
+ const text=e.title||'',range=text.match(/(?:^|\s)(\d{1,2})[.:](\d{2})\s*(?:-|–|bis)\s*(\d{1,2})[.:](\d{2})\s*Uhr\b/i),single=text.match(/(?:^|\s)(\d{1,2})[.:](\d{2})\s*Uhr\b/i);
  if(!range&&!single)return null;
  const start=new Date(e.start);start.setHours(Number((range||single)[1]),Number((range||single)[2]),0,0);
  const end=new Date(e.start);if(range){end.setHours(Number(range[3]),Number(range[4]),0,0);if(end<=start)end.setDate(end.getDate()+1)}else end.setTime(start.getTime()+60*60*1000);
@@ -249,14 +249,14 @@ function googleCalendarUrl(e){
  const params=new URLSearchParams({action:'TEMPLATE',text:calendarEventText(e),dates:start+'/'+end,details:'Termin der Grundschule Höfingen. Quelle: https://grundschule-hoefingen.de/termine/'});
  return 'https://calendar.google.com/calendar/render?'+params.toString();
 }
-function icsEscape(value){return String(value||'').replace(/\\\\/g,'\\\\\\\\').replace(/\\n/g,'\\\\n').replace(/,/g,'\\\\,').replace(/;/g,'\\\\;')}
+function icsEscape(value){return String(value||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
 function downloadEventIcs(e){
  const timing=eventTiming(e),uid='gs-hoefingen-'+dayKey(e.start)+'-'+encodeURIComponent(e.title).replace(/%/g,'')+'@grundschule-hoefingen.de';
  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grundschule Hoefingen//Schul-App//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+calendarUtcStamp(new Date()),'SUMMARY:'+icsEscape(calendarEventText(e))];
  if(timing){lines.push('DTSTART:'+calendarUtcStamp(timing.start),'DTEND:'+calendarUtcStamp(timing.end))}
  else{const end=new Date(e.end.getFullYear(),e.end.getMonth(),e.end.getDate()+1);lines.push('DTSTART;VALUE=DATE:'+calendarDateStamp(e.start),'DTEND;VALUE=DATE:'+calendarDateStamp(end))}
  lines.push('DESCRIPTION:'+icsEscape('Termin der Grundschule Höfingen. Quelle: https://grundschule-hoefingen.de/termine/'),'URL:https://grundschule-hoefingen.de/termine/','END:VEVENT','END:VCALENDAR');
- const blob=new Blob([lines.join('\\r\\n')+'\\r\\n'],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='grundschule-hoefingen-'+dayKey(e.start)+'.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ const blob=new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='grundschule-hoefingen-'+dayKey(e.start)+'.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 function renderCalendar(){
  const grid=document.querySelector('#calendar-days');if(!grid)return;
