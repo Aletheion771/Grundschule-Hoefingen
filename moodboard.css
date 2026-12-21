@@ -861,3 +861,11 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
 .fv-redesign .fv-link-icon svg{width:38px;height:38px}
 .fv-redesign .fv-about-links a small{grid-column:2;grid-row:2;font-size:.8rem;line-height:1.3}
 @media(max-width:520px){.fv-redesign .fv-about-links{grid-template-columns:1fr}}
+
+/* Build 56: Kalenderimport-Aktionen je Termin */
+.event-calendar-actions{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:flex-start}
+.add-calendar-button{appearance:none;border:1.5px solid #141414;background:#FFE35C;color:#141414;padding:7px 10px;font:700 12px/1.2 Inter,Arial,sans-serif;cursor:pointer}
+.event-calendar-options{display:flex;flex-wrap:wrap;gap:6px;width:100%;padding:7px 0 2px}
+.event-calendar-options[hidden]{display:none!important}
+.event-calendar-options button,.event-calendar-options a{appearance:none;display:inline-flex;align-items:center;border:1px solid #141414;background:#F6F0E2;color:#141414;text-decoration:none;padding:7px 9px;font:600 11px/1.25 Inter,Arial,sans-serif;cursor:pointer}
+.agenda-item>div:nth-child(2){min-width:0}
