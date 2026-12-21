@@ -714,3 +714,9 @@ header.top>.beta-label{display:none!important}
 #app-search .search-panel{display:block!important;width:100%!important;max-width:720px!important;margin:0 auto!important}
 #app-search .search-input-wrap{display:flex!important;align-items:center!important;width:100%!important;min-height:60px!important;box-sizing:border-box!important;background:#fff!important;border:2px solid rgba(20,20,20,.2)!important;padding:8px 14px!important;gap:12px!important}
 #app-search .search-editable{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;min-height:42px!important;max-height:120px!important;overflow-y:auto!important;padding:6px 2px!important;margin:0!important;box-sizing:border-box!important;color:#141414!important;background:transparent!important;font:500 18px/28px Inter,sans-serif!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;outline:none!important;pointer-events:auto!important;-webkit-user-select:text!important;user-select:text!important;touch-action:manipulation!important}
+
+/* Build 47: hidden search must never intercept app navigation */
+#app-search[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#app-search:not([hidden]){pointer-events:auto!important;bottom:104px!important;height:calc(100dvh - 104px)!important}
+#app-search .search-panel,#app-search .search-input-wrap,#app-search .search-editable{pointer-events:auto!important}
+nav,.bottom-nav,.app-nav{position:relative;z-index:100001!important;pointer-events:auto!important}
