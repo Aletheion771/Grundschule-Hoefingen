@@ -626,5 +626,5 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  });
  document.querySelector('#search-close')?.addEventListener('click',()=>{overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})});
  input?.addEventListener('input',()=>{try{runSearch()}catch(err){hint.textContent='Suche konnte nicht ausgeführt werden. Bitte erneut versuchen.'}});
- input?.addEventListener('keydown',e=>{if(e.key==='Escape'){overlay.hidden=true;showHomeContent(true)}if(e.key==='Enter'){e.preventDefault();runSearch()}});
+ input?.addEventListener('keydown',e=>{if(e.key==='Escape'){overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');showHomeContent(true)}if(e.key==='Enter'){e.preventDefault();runSearch()}});
 })();
