@@ -6,7 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'www');
 const excluded = new Set([
   '.git', 'android', 'ios', 'node_modules', 'scripts', 'www',
-  'package.json', 'package-lock.json', 'capacitor.config.ts', '.gitignore'
+  'package.json', 'package-lock.json', 'capacitor.config.ts', 'push-entry.js', '.gitignore'
 ]);
 
 await rm(output, { recursive: true, force: true });
