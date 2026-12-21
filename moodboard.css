@@ -869,3 +869,11 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
 .event-calendar-options[hidden]{display:none!important}
 .event-calendar-options button,.event-calendar-options a{appearance:none;display:inline-flex;align-items:center;border:1px solid #141414;background:#F6F0E2;color:#141414;text-decoration:none;padding:7px 9px;font:600 11px/1.25 Inter,Arial,sans-serif;cursor:pointer}
 .agenda-item>div:nth-child(2){min-width:0}
+
+/* Build 57: dezente Kalenderaktion ohne Rahmen */
+.event-calendar-actions{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:7px;align-items:center}
+.add-calendar-button{appearance:none!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:#141414!important;padding:3px 0!important;font:600 12px/1.3 Inter,Arial,sans-serif!important;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#B89CF1;text-decoration-thickness:2px;text-underline-offset:3px}
+.event-calendar-options{display:flex;flex-wrap:wrap;gap:5px;width:100%;padding:2px 0 0}
+.event-calendar-options[hidden]{display:none!important}
+.event-calendar-options button,.event-calendar-options a{appearance:none!important;display:inline-flex;align-items:center;border:0!important;outline:0!important;box-shadow:none!important;background:rgba(246,240,226,.72)!important;color:#141414!important;text-decoration:none;padding:5px 8px!important;font:500 11px/1.25 Inter,Arial,sans-serif!important;cursor:pointer}
+.event-calendar-options button:focus-visible,.event-calendar-options a:focus-visible,.add-calendar-button:focus-visible{outline:2px solid #141414!important;outline-offset:2px}
