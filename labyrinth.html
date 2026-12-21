@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#141414"><title>Ö-Wurfmeister · Winterspiele</title>
+<meta name="theme-color" content="#141414"><title>Ö-Hochsprung · Grundschule Höfingen</title>
 <style>
 :root{--coral:#F1705A;--yellow:#FFE35C;--purple:#B89CF1;--paper:#F6F0E2;--ink:#141414}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif;overscroll-behavior:none}
@@ -10,43 +10,44 @@
 .top{display:flex;justify-content:space-between;padding:9px 0;font-size:12px}.top a{color:var(--paper);text-decoration:none;font-weight:800}
 .hero{background:var(--yellow);color:var(--ink);padding:11px 14px;display:flex;justify-content:space-between;align-items:center}.hero h1{font-size:clamp(23px,7vw,31px);line-height:1;margin:0}.hero p{font-size:12px;margin:6px 0 0}.logo{font-size:47px;font-weight:1000;color:var(--purple);-webkit-text-stroke:2px var(--ink);text-shadow:3px 3px var(--coral)}
 .hud{display:flex;gap:7px;margin:9px 0}.stat{flex:1;background:#292929;text-align:center;padding:7px 3px;font-size:10px;font-weight:900}.stat b{display:block;color:var(--yellow);font-size:21px}
-.stage{position:relative;overflow:hidden;border:3px solid var(--paper);background:#9edff4}canvas{display:block;width:100%;height:auto}
-.controls{background:var(--paper);color:var(--ink);padding:12px}.instructions{text-align:center;font-weight:900;font-size:14px;margin:0 0 9px}
-.meter{height:28px;position:relative;background:#ddd;border:3px solid var(--ink);margin:0 0 10px;overflow:hidden}.sweet{position:absolute;left:43%;width:14%;height:100%;background:var(--yellow);border-left:2px solid var(--ink);border-right:2px solid var(--ink)}.needle{position:absolute;top:-2px;bottom:-2px;width:5px;left:0;background:var(--coral);border:1px solid var(--ink)}
-.throw{width:100%;border:0;background:var(--yellow);color:var(--ink);font-weight:1000;font-size:20px;padding:17px 10px;touch-action:manipulation;user-select:none;box-shadow:0 5px 0 #c6a900}.throw:active{transform:translateY(3px);box-shadow:0 2px 0 #c6a900}
-.foot{text-align:center;color:#aaa;font-size:11px;margin:8px 0}
+.stage{position:relative;overflow:hidden;border:3px solid var(--paper);background:#9edff4;touch-action:none}canvas{display:block;width:100%;height:auto;touch-action:none}
+.controls{background:var(--paper);color:var(--ink);padding:10px 12px;text-align:center}.instructions{font-weight:900;font-size:14px;margin:0 0 5px}.foot{color:#aaa;text-align:center;font-size:11px;margin:8px 0}
 </style></head>
 <body><main class="wrap">
 <div class="top"><a href="./index.html">← Zurück zur App</a><b>GRUNDSCHULE HÖFINGEN</b></div>
-<header class="hero"><div><h1>Ö-Wurfmeister</h1><p>Triff den perfekten Abschlag!</p></div><div class="logo">Ö</div></header>
-<div class="hud"><div class="stat">📏 WEITE<b id="distance">0 m</b></div><div class="stat">⭐ STERNE<b id="stars">0</b></div><div class="stat">🏆 REKORD<b id="best">0 m</b></div></div>
-<div class="stage"><canvas id="game" width="520" height="390" aria-label="Ö fliegt nach einem zeitlich gut getroffenen Abschlag über eine verschneite Hügellandschaft."></canvas></div>
-<div class="controls"><p class="instructions" id="instruction">TIPPE, WENN DER ZEIGER IM GELBEN BEREICH IST!</p><div class="meter"><div class="sweet"></div><div class="needle" id="needle"></div></div><button class="throw" id="throw">🏒 JETZT SCHLAGEN!</button></div>
-<p class="foot" id="message">Der Zeiger pendelt hin und her. Je näher an der Mitte, desto weiter fliegt Ö.</p>
+<header class="hero"><div><h1>Ö-Hochsprung</h1><p>Immer höher hinaus!</p></div><div class="logo">Ö</div></header>
+<div class="hud"><div class="stat">⬆️ HÖHE<b id="height">0 m</b></div><div class="stat">⭐ STERNE<b id="stars">0</b></div><div class="stat">🏆 REKORD<b id="best">0 m</b></div></div>
+<div class="stage"><canvas id="game" width="520" height="650" aria-label="Ö springt automatisch auf Plattformen nach oben."></canvas></div>
+<div class="controls"><p class="instructions" id="instruction">Ö SPRINGT VON ALLEIN – DU STEUERST LINKS UND RECHTS!</p>Finger auf dem Spielfeld nach links oder rechts bewegen.</div>
+<p class="foot" id="message">Auf einer Plattform landen und immer weiter nach oben springen. Nicht herunterfallen!</p>
 </main>
 <script>
 const c=document.getElementById('game'),g=c.getContext('2d'),$=id=>document.getElementById(id);
-let mode='aim',tick=0,flight=0,dist=0,stars=0,best=+(localStorage.getItem('oeThrowBest')||0),power=0,px=105,py=280,vx=0,vy=0,cam=0,raf=0,particles=[];
+const W=520,H=650;let player,platforms,stars,cam,score,best=+(localStorage.getItem('oeJumpBest')||0),state='ready',raf=0,keys={left:false,right:false},pointerX=null,frame=0;
 $('best').textContent=best+' m';
-const terrain=x=>310+Math.sin(x*.012)*15+Math.sin(x*.026)*7;
-function drawSky(){let sky=g.createLinearGradient(0,0,0,390);sky.addColorStop(0,'#83d8f2');sky.addColorStop(1,'#F6F0E2');g.fillStyle=sky;g.fillRect(0,0,520,390);g.fillStyle='#FFE35C';g.beginPath();g.arc(440,55,27,0,7);g.fill();
-for(let i=0;i<5;i++){let x=(i*155-cam*.18%650+650)%650-60,y=70+i%3*35;g.fillStyle='#fff';g.beginPath();g.arc(x,y,17,0,7);g.arc(x+22,y-6,21,0,7);g.arc(x+46,y,16,0,7);g.fill()}
-g.fillStyle='#B89CF1';g.beginPath();g.moveTo(0,260);g.lineTo(75,150);g.lineTo(160,260);g.lineTo(260,145);g.lineTo(350,260);g.lineTo(440,165);g.lineTo(520,260);g.lineTo(520,390);g.lineTo(0,390);g.fill();
-g.fillStyle='#fff';g.beginPath();g.moveTo(0,270);g.lineTo(75,150);g.lineTo(122,225);g.lineTo(160,205);g.lineTo(260,145);g.lineTo(310,220);g.lineTo(350,200);g.lineTo(440,165);g.lineTo(480,225);g.lineTo(520,205);g.lineTo(520,390);g.lineTo(0,390);g.fill()}
-function drawGround(){g.beginPath();g.moveTo(0,390);for(let x=0;x<=520;x+=7)g.lineTo(x,terrain(x+cam));g.lineTo(520,390);g.closePath();g.fillStyle='#F6F0E2';g.fill();g.strokeStyle='#B89CF1';g.lineWidth=4;g.stroke()}
-function mascot(x,y,a=0){g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#B89CF1';g.strokeStyle='#141414';g.lineWidth=5;g.beginPath();g.ellipse(0,0,23,27,0,0,7);g.fill();g.stroke();g.fillStyle='#141414';g.beginPath();g.arc(-8,-6,3,0,7);g.arc(8,-6,3,0,7);g.fill();g.beginPath();g.arc(0,3,7,0,Math.PI);g.stroke();g.fillStyle='#F1705A';g.fillRect(-18,23,12,7);g.fillRect(7,23,12,7);g.restore()}
-function scene(){drawSky();g.save();g.translate(-cam,0);drawGround();for(let i=0;i<15;i++){let x=190+i*118,y=terrain(x)-42-(i%3)*23;g.font='25px system-ui';g.fillText('⭐',x,y)}for(let i=0;i<8;i++){let x=275+i*230,y=terrain(x);g.fillStyle='#B89CF1';g.beginPath();g.ellipse(x,y-7,20,8,0,0,7);g.fill()}g.restore();
-if(mode==='aim'){mascot(105,terrain(105)-25);g.save();g.translate(132,terrain(132)-22);g.rotate(-.8);g.fillStyle='#F1705A';g.fillRect(0,-5,67,10);g.fillStyle='#141414';g.fillRect(55,-11,15,22);g.restore();g.fillStyle='#141414';g.textAlign='center';g.font='bold 18px system-ui';g.fillText('Bereit zum Abschlag?',260,65)}
-else{mascot(165,py,Math.atan2(vy,vx)*.35);for(const p of particles){g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}}
-if(mode==='done'){g.fillStyle='#141414';g.textAlign='center';g.font='1000 29px system-ui';g.fillText('LANDUNG!',260,65);g.font='bold 17px system-ui';g.fillText(Math.floor(dist)+' METER',260,91)}}
-function hud(){$('distance').textContent=Math.floor(dist)+' m';$('stars').textContent=stars;$('best').textContent=best+' m'}
-function aimLoop(){if(mode!=='aim')return;tick+=.045;let p=(Math.sin(tick)+1)/2;$('needle').style.left=(p*94)+'%';raf=requestAnimationFrame(aimLoop)}
-function hit(){if(mode!=='aim')return;mode='fly';let p=(Math.sin(tick)+1)/2;power=1-Math.min(1,Math.abs(p-.5)*2);vx=7+power*10;vy=-5-power*8;py=terrain(105)-28;flight=0;cam=0;dist=0;stars=0;particles=[];$('throw').disabled=true;$('throw').textContent='Ö FLIEGT!';$('instruction').textContent=power>.86?'PERFEKT GETROFFEN!':'GUTER SCHLAG!';$('message').textContent=power>.86?'Volltreffer! Jetzt geht’s weit hinaus!':'Beim nächsten Mal den gelben Bereich noch genauer treffen.';raf=requestAnimationFrame(fly)}
-function fly(){flight++;vy+=.27;py+=vy;cam+=vx*.72;dist+=vx*.055;vx*=.997;
-const ground=terrain(cam+165)-25;if(py>ground){py=ground;vy=-Math.abs(vy)*.62;vx*=.87;if(Math.abs(vy)<2||flight>230){land();return}}
-for(let i=0;i<15;i++){let wx=190+i*118;if(Math.abs(wx-(cam+165))<vx*.8+8&&Math.abs(py-(terrain(wx)-42-(i%3)*23))<28){stars++;particles.push({x:165,y:py-18,r:5});}}
-particles=particles.slice(-20);hud();scene();if(flight>260){land();return}raf=requestAnimationFrame(fly)}
-function land(){mode='done';best=Math.max(best,Math.floor(dist));localStorage.setItem('oeThrowBest',best);hud();scene();$('instruction').textContent='DEIN WURF: '+Math.floor(dist)+' METER';$('message').textContent=stars+' Sterne gesammelt. Noch ein Versuch für einen neuen Rekord?';$('throw').disabled=false;$('throw').textContent='🔁 NOCHMAL!'}
-function reset(){cancelAnimationFrame(raf);mode='aim';tick=0;dist=0;stars=0;cam=0;hud();$('instruction').textContent='TIPPE, WENN DER ZEIGER IM GELBEN BEREICH IST!';$('message').textContent='Der Zeiger pendelt hin und her. Je näher an der Mitte, desto weiter fliegt Ö.';$('throw').disabled=false;$('throw').textContent='🏒 JETZT SCHLAGEN!';$('needle').style.left='0%';scene();aimLoop()}
-$('throw').addEventListener('click',()=>{if(mode==='done')reset();else hit()});scene();aimLoop();
+function platform(x,y,w=78,type='normal'){return{x,y,w,type,used:false}}
+function start(){cancelAnimationFrame(raf);state='play';frame=0;cam=0;score=0;stars=[];platforms=[platform(220,590,100)];let y=520;while(y>-1800){let gap=65+Math.random()*22;let w=64+Math.random()*28;platforms.push(platform(20+Math.random()*(W-w-40),y,w,Math.random()<.13?'spring':'normal'));if(Math.random()<.32)stars.push({x:40+Math.random()*440,y:y-35,taken:false});y-=gap}
+player={x:260,y:548,vx:0,vy:-10.8};$('instruction').textContent='Ö SPRINGT VON ALLEIN – DU STEUERST LINKS UND RECHTS!';$('message').textContent='Finger nach links oder rechts bewegen. Bleib auf den Plattformen!';hud();raf=requestAnimationFrame(loop)}
+function hud(){$('height').textContent=Math.floor(score/10)+' m';$('stars').textContent=stars.filter(s=>s.taken).length;$('best').textContent=best+' m'}
+function drawMascot(x,y){g.save();g.translate(x,y);g.fillStyle='#B89CF1';g.strokeStyle='#141414';g.lineWidth=5;g.beginPath();g.ellipse(0,0,23,27,0,0,7);g.fill();g.stroke();g.fillStyle='#141414';g.beginPath();g.arc(-8,-6,3,0,7);g.arc(8,-6,3,0,7);g.fill();g.beginPath();g.arc(0,3,7,0,Math.PI);g.stroke();g.fillStyle='#F1705A';g.fillRect(-18,23,12,7);g.fillRect(7,23,12,7);g.restore()}
+function scene(){let sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#83d8f2');sky.addColorStop(1,'#F6F0E2');g.fillStyle=sky;g.fillRect(0,0,W,H);
+g.fillStyle='#FFE35C';g.beginPath();g.arc(430,80,30,0,7);g.fill();
+for(let i=0;i<7;i++){let x=(i*103+frame*.12)%620-50,y=90+(i%4)*100;g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.arc(x,y,18,0,7);g.arc(x+22,y-5,21,0,7);g.arc(x+45,y,16,0,7);g.fill()}
+g.save();g.translate(0,cam);
+for(const p of platforms){if(p.y-cam>H+30||p.y-cam<-50)continue;g.fillStyle=p.type==='spring'?'#F1705A':'#B89CF1';g.strokeStyle='#141414';g.lineWidth=3;g.fillRect(p.x,p.y,p.w,13);g.strokeRect(p.x,p.y,p.w,13);g.fillStyle='#fff';g.fillRect(p.x+5,p.y+2,p.w-10,3);if(p.type==='spring'){g.strokeStyle='#141414';g.lineWidth=3;g.beginPath();g.moveTo(p.x+p.w/2,p.y);g.lineTo(p.x+p.w/2-7,p.y-10);g.lineTo(p.x+p.w/2+7,p.y-18);g.lineTo(p.x+p.w/2,p.y-25);g.stroke()}}
+for(const s of stars){if(s.taken)continue;g.font='27px system-ui';g.fillText('⭐',s.x,s.y)}
+g.restore();drawMascot(player.x,player.y-cam);if(state==='over'){g.fillStyle='rgba(20,20,20,.78)';g.fillRect(35,230,450,180);g.fillStyle='#FFE35C';g.textAlign='center';g.font='1000 34px system-ui';g.fillText('HOPPLA!',260,290);g.fillStyle='#F6F0E2';g.font='bold 18px system-ui';g.fillText('Du bist '+Math.floor(score/10)+' Meter hoch gekommen.',260,330);g.fillText('Tippe zum Neustart',260,365)}}
+function loop(){frame++;if(state!=='play')return;
+let target=pointerX===null?null:pointerX;if(target!==null){let dx=target-player.x;player.vx=Math.max(-7,Math.min(7,dx*.22))}else{player.vx=(keys.left?-6:0)+(keys.right?6:0)}
+player.x+=player.vx;if(player.x<-25)player.x=W+25;if(player.x>W+25)player.x=-25;
+let oldY=player.y;player.vy+=.28;player.y+=player.vy;
+if(player.vy>0){for(const p of platforms){if(player.x+17>p.x&&player.x-17<p.x+p.w&&oldY+25<=p.y&&player.y+25>=p.y){player.y=p.y-26;player.vy=p.type==='spring'?-17:-11.2;p.used=false;break}}}
+for(const s of stars){if(!s.taken&&Math.abs(player.x-s.x)<27&&Math.abs(player.y-s.y)<30){s.taken=true}}
+let ceiling=player.y-280;if(ceiling<cam)cam=ceiling;score=Math.max(score,Math.max(0,580-player.y));platforms=platforms.filter(p=>p.y-cam<H+80);let highest=Math.min(...platforms.map(p=>p.y));while(highest>cam-150){let w=62+Math.random()*35,y=highest-(68+Math.random()*26);platforms.push(platform(18+Math.random()*(W-w-36),y,w,Math.random()<.14?'spring':'normal'));if(Math.random()<.35)stars.push({x:45+Math.random()*430,y:y-36,taken:false});highest=y}
+stars=stars.filter(s=>s.y-cam<H+80);if(player.y-cam>H+45){end();return}hud();scene();raf=requestAnimationFrame(loop)}
+function end(){state='over';best=Math.max(best,Math.floor(score/10));localStorage.setItem('oeJumpBest',best);hud();scene();$('instruction').textContent='RUNDE BEENDET – NOCH EIN SPRUNG?';$('message').textContent='Dein Rekord: '+best+' Meter.'}
+function pos(e){const r=c.getBoundingClientRect();pointerX=(e.clientX-r.left)*W/r.width}
+c.addEventListener('pointerdown',e=>{e.preventDefault();if(state!=='play'){start();return}pos(e);c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')pos(e)});c.addEventListener('pointerup',()=>{pointerX=null});c.addEventListener('pointercancel',()=>{pointerX=null});
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;if(e.key==='ArrowRight'||e.key==='d')keys.right=true;if((e.key===' '||e.key==='Enter')&&state!=='play')start()});window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;if(e.key==='ArrowRight'||e.key==='d')keys.right=false});
+scene();$('instruction').textContent='TIPPE AUF DAS SPIELFELD ZUM STARTEN';$('message').textContent='Danach den Finger links oder rechts bewegen, um Ö zu lenken.';
 </script></body></html>
