@@ -1,34 +1,57 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#141414"><title>Ö-Quest · Sternenlauf</title>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#141414"><title>Ö-Polarflug · Förderverein</title>
 <style>
-:root{--coral:#F1705A;--yellow:#FFE35C;--purple:#B89CF1;--paper:#F6F0E2;--ink:#141414}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif;overscroll-behavior:none}.wrap{width:min(100%,620px);margin:auto;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}.top{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:12px}.top a{color:var(--paper);text-decoration:none;font-weight:800}.hero{background:var(--yellow);color:var(--ink);padding:11px 14px;display:flex;align-items:center;justify-content:space-between}.hero h1{font-size:clamp(21px,6vw,29px);line-height:1;margin:0}.hero p{font-size:12px;margin:5px 0 0}.logo{font-size:45px;font-weight:1000;color:var(--purple);-webkit-text-stroke:2px var(--ink);text-shadow:3px 3px var(--coral)}.hud{display:flex;gap:7px;margin:9px 0}.stat{flex:1;background:#292929;text-align:center;padding:7px 4px;font-size:10px;font-weight:900}.stat b{display:block;color:var(--yellow);font-size:21px}.stage{position:relative;overflow:hidden;border:3px solid var(--paper);background:var(--purple)}canvas{display:block;width:100%;height:auto;touch-action:manipulation}.overlay{position:absolute;inset:0;background:#141414c9;display:grid;place-items:center;padding:16px;text-align:center}.overlay[hidden]{display:none}.dialog{width:min(100%,330px);background:var(--paper);color:var(--ink);padding:20px;box-shadow:6px 6px 0 var(--coral)}.dialog h2{font-size:24px;margin:0 0 8px}.dialog p{font-size:14px;line-height:1.4;margin:0 0 15px}.action{width:100%;border:0;background:var(--coral);color:var(--ink);font-weight:1000;font-size:18px;padding:15px 12px;touch-action:manipulation}.tap{margin:10px 0 0;text-align:center;color:var(--yellow);font-size:14px;font-weight:900;letter-spacing:.04em}.hint{text-align:center;color:#aaa;font-size:11px;margin:7px 0 0}@media(min-width:700px){.wrap{padding-top:16px}.stage{max-height:62vh}canvas{max-height:62vh;width:100%;object-fit:contain}}
-</style></head><body><main class="wrap"><div class="top"><a href="./index.html">← Zurück zur App</a><b>GRUNDSCHULE HÖFINGEN</b></div>
-<header class="hero"><div><h1>Ö-Quest: Sternenlauf</h1><p>Ein Fingertipp. Ein Sprung. Ganz viel Spaß!</p></div><div class="logo">Ö</div></header>
-<div class="hud"><div class="stat">⭐ STERNE<b id="score">0</b></div><div class="stat">❤️ LEBEN<b id="lives">3</b></div><div class="stat">🏆 BEST<b id="best">0</b></div></div>
-<div class="stage"><canvas id="game" width="720" height="420" aria-label="Tippe zum Springen und sammle Sterne"></canvas><div class="overlay" id="overlay"><div class="dialog"><h2 id="headline">Auf die Plätze, Ö!</h2><p id="desc">Sammle die goldenen Sterne und spring über die Schulhof-Kisten. Mehr musst du nicht können!</p><button class="action" id="start">LOS GEHT'S!</button></div></div></div>
-<p class="tap">TIPPE AUF DAS SPIELFELD ZUM SPRINGEN 👆</p><p class="hint">Drei Leben – wie viele Sterne schaffst du?</p></main>
+:root{--coral:#F1705A;--yellow:#FFE35C;--purple:#B89CF1;--paper:#F6F0E2;--ink:#141414}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif;overscroll-behavior:none}
+.wrap{width:min(100%,520px);margin:auto;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:12px}.top a{color:var(--paper);text-decoration:none;font-weight:800}
+.hero{background:var(--yellow);color:var(--ink);padding:12px 14px;display:flex;justify-content:space-between;align-items:center}.hero h1{font-size:clamp(23px,7vw,32px);line-height:1;margin:0}.hero p{font-size:12px;margin:6px 0 0}.logo{font-size:48px;font-weight:1000;color:var(--purple);-webkit-text-stroke:2px var(--ink);text-shadow:3px 3px var(--coral)}
+.hud{display:flex;gap:7px;margin:9px 0}.stat{flex:1;background:#292929;text-align:center;padding:7px 3px;font-size:10px;font-weight:900}.stat b{display:block;color:var(--yellow);font-size:21px}
+.stage{position:relative;overflow:hidden;border:3px solid var(--paper);background:var(--purple)}canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+.overlay{position:absolute;inset:0;background:#141414bd;display:grid;place-items:center;padding:16px;text-align:center}.overlay[hidden]{display:none}.dialog{width:min(100%,340px);background:var(--paper);color:var(--ink);padding:20px;box-shadow:6px 6px 0 var(--coral)}.dialog h2{font-size:25px;margin:0 0 8px}.dialog p{font-size:14px;line-height:1.4;margin:0 0 15px}.action{width:100%;border:0;background:var(--coral);color:var(--ink);font-weight:1000;font-size:18px;padding:15px 12px;touch-action:manipulation}
+.prompt{margin:10px 0 0;text-align:center;color:var(--yellow);font-size:14px;font-weight:950;letter-spacing:.03em}.hint{text-align:center;color:#aaa;font-size:11px;margin:7px 0}
+@media(min-width:700px){.wrap:after{content:"Am meisten Spaß macht Ö-Polarflug auf dem Handy – einfach diese Seite dort öffnen.";display:block;color:#aaa;text-align:center;font-size:12px;margin-top:8px}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><a href="./index.html">← Zurück zur App</a><b>GRUNDSCHULE HÖFINGEN</b></div>
+<header class="hero"><div><h1>Ö-Polarflug</h1><p>Wie weit schafft es Ö durch den Schnee?</p></div><div class="logo">Ö</div></header>
+<div class="hud"><div class="stat">📏 WEITE<b id="distance">0 m</b></div><div class="stat">⭐ STERNE<b id="stars">0</b></div><div class="stat">🏆 REKORD<b id="best">0 m</b></div></div>
+<div class="stage"><canvas id="game" width="420" height="600" aria-label="Ö-Polarflug: Tippe im richtigen Moment, um Ö möglichst weit zu schleudern."></canvas>
+<div class="overlay" id="overlay"><div class="dialog"><h2 id="headline">Bereit zum Abflug?</h2><p id="desc">Ö saust auf seinem Schneeschlitten los! Triff den gelben Bereich der Kraftanzeige – je genauer, desto weiter fliegt Ö.</p><button class="action" id="start">SCHLITTEN STARTEN!</button></div></div></div>
+<p class="prompt" id="prompt">TIPP: IM GELBEN BEREICH TIPPEN! 👆</p><p class="hint">Ein Tipp zum Abschuss – danach heißt es: staunen und Daumen drücken.</p>
+</main>
 <script>
-const c=document.getElementById('game'),g=c.getContext('2d'),$=id=>document.getElementById(id);let active=false,frame=0,score=0,lives=3,speed=4.4,hero,items=[],last=0,best=+(localStorage.getItem('oeQuestBest')||0),flash=0,raf=0;
-$('best').textContent=best;
-function hud(){$('score').textContent=score;$('lives').textContent='❤️'.repeat(lives)||'—';$('best').textContent=best}
-function reset(){frame=0;score=0;lives=3;speed=4.4;items=[];last=0;flash=0;hero={x:112,y:320,vy:0,ground:true};hud()}
-function start(){cancelAnimationFrame(raf);reset();active=true;$('overlay').hidden=true;loop()}
-function jump(){if(!active)return;if(hero.ground){hero.vy=-14;hero.ground=false}}
-function spawn(){let star=Math.random()<.58;items.push({x:750,y:star?275:340,type:star?'star':'box',done:false})}
-function draw(){g.clearRect(0,0,720,420);let sky=g.createLinearGradient(0,0,0,420);sky.addColorStop(0,'#B89CF1');sky.addColorStop(1,'#F6F0E2');g.fillStyle=sky;g.fillRect(0,0,720,420);
-// sunshine and drifting clouds
-g.fillStyle='#FFE35C';g.beginPath();g.arc(620,66,35+Math.sin(frame/12)*2,0,7);g.fill();for(let i=0;i<4;i++){let x=(i*220-frame*.7%900+900)%900;g.fillStyle='#fff';g.beginPath();g.ellipse(x,90+(i%2)*35,40,12,0,0,7);g.fill()}
-// school facade
-g.fillStyle='#F1705A';g.fillRect(505,220,155,125);g.fillStyle='#141414';g.beginPath();g.moveTo(485,220);g.lineTo(582,155);g.lineTo(680,220);g.fill();g.fillStyle='#FFE35C';g.fillRect(528,242,28,28);g.fillRect(610,242,28,28);g.fillStyle='#141414';g.fillRect(574,282,35,63);
-// floor
-g.fillStyle='#B89CF1';g.fillRect(0,360,720,60);g.fillStyle='#141414';g.fillRect(0,360,720,6);for(let x=-(frame*speed%60);x<720;x+=60){g.fillStyle='#F6F0E2';g.fillRect(x,392,30,5)}
-// objects
-items.forEach(o=>{if(o.type==='star'){g.save();g.translate(o.x,o.y);g.rotate(frame*.045);g.font='34px system-ui';g.textAlign='center';g.fillText('⭐',0,12);g.restore()}else{g.fillStyle='#F1705A';g.fillRect(o.x-19,o.y-19,38,38);g.strokeStyle='#141414';g.lineWidth=4;g.strokeRect(o.x-19,o.y-19,38,38);g.beginPath();g.moveTo(o.x-15,o.y-15);g.lineTo(o.x+15,o.y+15);g.moveTo(o.x+15,o.y-15);g.lineTo(o.x-15,o.y+15);g.stroke()}});
-// Ö hero with little feet
-g.save();g.translate(hero.x,hero.y+Math.sin(frame/4)*2*(hero.ground?1:0));g.fillStyle='#B89CF1';g.strokeStyle='#141414';g.lineWidth=5;g.beginPath();g.ellipse(0,0,25,29,0,0,7);g.fill();g.stroke();g.fillStyle='#141414';g.beginPath();g.arc(-8,-5,3.5,0,7);g.arc(9,-5,3.5,0,7);g.fill();g.beginPath();g.arc(1,5,8,0,Math.PI);g.stroke();g.fillStyle='#F1705A';g.fillRect(-17,25,10,7);g.fillRect(8,25,10,7);g.restore();
-if(flash>0){g.fillStyle='rgba(255,227,92,'+(flash/14*.25)+')';g.fillRect(0,0,720,420)}}
-function loop(){if(!active)return;frame++;speed=4.4+Math.min(2.2,frame/1100);if(frame-last>Math.max(52,88-speed*5)){spawn();last=frame}hero.vy+=.68;hero.y+=hero.vy;if(hero.y>=320){hero.y=320;hero.vy=0;hero.ground=true}
-for(const o of items){o.x-=speed;if(!o.done&&Math.abs(o.x-hero.x)<34&&Math.abs(o.y-hero.y)<38){if(o.type==='star'){o.done=true;score+=1}else if(flash===0){o.done=true;lives--;flash=18;if(lives<=0){hud();finish();return}}}}items=items.filter(o=>o.x>-50&&!o.done);flash=Math.max(0,flash-1);if(frame%6===0)hud();draw();raf=requestAnimationFrame(loop)}
-function finish(){active=false;if(score>best){best=score;localStorage.setItem('oeQuestBest',best)}hud();$('headline').textContent='Super gemacht! ⭐';$('desc').textContent='Du hast '+score+' Sterne gesammelt. Dein Rekord liegt bei '+best+'. Noch eine Runde?';$('start').textContent='NOCHMAL SPIELEN';$('overlay').hidden=false}
-$('start').onclick=start;c.addEventListener('pointerdown',e=>{if(active){e.preventDefault();jump()}});draw();
+const c=document.getElementById('game'),g=c.getContext('2d'),$=id=>document.getElementById(id);
+let mode='ready',tick=0,power=0,dir=1,flight=0,dist=0,stars=0,best=+(localStorage.getItem('oePolarBest')||0),vx=0,vy=0,x=75,y=405,objects=[],clouds=[],raf=0,launchPower=0;
+$('best').textContent=best+' m';
+function drawSky(){let sky=g.createLinearGradient(0,0,0,600);sky.addColorStop(0,'#8ED8F2');sky.addColorStop(.7,'#DDF5F4');sky.addColorStop(1,'#F6F0E2');g.fillStyle=sky;g.fillRect(0,0,420,600);
+g.fillStyle='#FFE35C';g.beginPath();g.arc(335,85,38,0,7);g.fill();
+for(let i=0;i<5;i++){let cx=(i*120-tick*.25+520)%520-50,cy=95+(i%3)*48;g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,20,0,7);g.arc(cx+23,cy-8,25,0,7);g.arc(cx+48,cy,19,0,7);g.fill()}
+g.fillStyle='#B89CF1';g.beginPath();g.moveTo(0,450);g.quadraticCurveTo(100,385,210,455);g.quadraticCurveTo(320,510,420,425);g.lineTo(420,600);g.lineTo(0,600);g.fill();
+g.fillStyle='#fff';g.beginPath();g.moveTo(0,485);g.quadraticCurveTo(100,420,210,485);g.quadraticCurveTo(320,540,420,455);g.lineTo(420,600);g.lineTo(0,600);g.fill();
+}
+function drawMascot(px,py,angle=0){g.save();g.translate(px,py);g.rotate(angle);g.fillStyle='#F1705A';g.beginPath();g.moveTo(-32,13);g.lineTo(27,13);g.lineTo(42,27);g.lineTo(-18,27);g.closePath();g.fill();g.strokeStyle='#141414';g.lineWidth=4;g.stroke();
+g.fillStyle='#B89CF1';g.beginPath();g.ellipse(0,-8,24,29,0,0,7);g.fill();g.stroke();g.fillStyle='#141414';g.beginPath();g.arc(-8,-13,3.5,0,7);g.arc(9,-13,3.5,0,7);g.fill();g.beginPath();g.arc(1,-4,8,0,Math.PI);g.stroke();g.fillStyle='#FFE35C';g.font='bold 13px system-ui';g.fillText('Ö',-8,3);g.restore()}
+function drawPower(){g.fillStyle='#141414';g.fillRect(38,515,344,28);g.fillStyle='#F1705A';g.fillRect(44,521,332,16);g.fillStyle='#FFE35C';g.fillRect(44+332*.68,521,332*.18,16);g.fillStyle='#fff';g.fillRect(44+power*332,516,4,26);g.fillStyle='#141414';g.font='bold 13px system-ui';g.textAlign='center';g.fillText('ABSCHUSS-KRAFT',210,505)}
+function render(){drawSky();
+if(mode==='ready'){drawMascot(110,407,-.1);g.fillStyle='#141414';g.font='bold 17px system-ui';g.textAlign='center';g.fillText('Ö wartet auf den perfekten Moment …',210,335);drawPower()}
+if(mode==='flying'||mode==='done'){let cam=Math.max(0,dist*.7);g.save();g.translate(-cam%420,0);for(let i=0;i<7;i++){let xx=i*150+80;g.fillStyle=i%2?'#F1705A':'#FFE35C';g.beginPath();g.arc(xx,420-(i%3)*55,17,0,7);g.fill();g.fillStyle='#141414';g.font='16px system-ui';g.fillText('⭐',xx-9,426-(i%3)*55)}g.restore();
+for(let i=0;i<4;i++){let cx=(i*160-tick*1.1+700)%700-100;g.fillStyle='#fff';g.beginPath();g.arc(cx,310+(i%2)*55,24,0,7);g.arc(cx+25,300+(i%2)*55,28,0,7);g.arc(cx+52,310+(i%2)*55,22,0,7);g.fill()}
+drawMascot(x,y,Math.atan2(vy,vx)*.35);
+g.fillStyle='#141414';g.font='bold 16px system-ui';g.textAlign='center';g.fillText('⭐  '+stars,210,65);
+}
+if(mode==='ready'){} }
+function updateHud(){$('distance').textContent=Math.floor(dist)+' m';$('stars').textContent=stars;$('best').textContent=best+' m'}
+function start(){cancelAnimationFrame(raf);mode='ready';tick=0;power=0;dir=1;dist=0;stars=0;flight=0;objects=[];x=75;y=405;updateHud();$('overlay').hidden=true;$('prompt').textContent='TIPP: IM GELBEN BEREICH TIPPEN! 👆';loop()}
+function launch(){if(mode!=='ready')return;launchPower=power;vx=7+launchPower*11;vy=-8-launchPower*9;mode='flying';flight=0;$('prompt').textContent='Ö FLIEGT! ⭐';}
+function loop(){tick++;if(mode==='ready'){power+=dir*.012;if(power>=1){power=1;dir=-1}if(power<=0){power=0;dir=1}}
+if(mode==='flying'){flight++;vx*=.994;vy+=.19;x+=vx;y+=vy;dist+=Math.max(0,vx)*.055;if(flight%23===0&&Math.random()<.78)stars++;if(y>455){y=455;vy=-Math.abs(vy)*.48;vx*=.88}if(y<115){y=115;vy=Math.abs(vy)*.55}if(flight>260||vx<1.4){mode='done';best=Math.max(best,Math.floor(dist));localStorage.setItem('oePolarBest',best);$('prompt').textContent='LANDUNG! NOCH EIN VERSUCH?'}}
+updateHud();render();if(mode!=='done')raf=requestAnimationFrame(loop);else{render();setTimeout(()=>{if(mode==='done')finish()},450)}}
+function finish(){if(!$('overlay').hidden)return;$('headline').textContent='Was für ein Flug!';$('desc').textContent='Ö ist '+Math.floor(dist)+' Meter weit geflogen und hat '+stars+' Sterne gesammelt. Schaffst du beim nächsten Abschuss noch mehr?';$('start').textContent='NOCHMAL FLIEGEN';$('overlay').hidden=false}
+$('start').addEventListener('click',()=>{if(mode==='ready'&&tick>0){launch()}else start()});
+c.addEventListener('pointerdown',e=>{if(mode==='ready'&&$('overlay').hidden){e.preventDefault();launch()}});
+render();
 </script></body></html>
