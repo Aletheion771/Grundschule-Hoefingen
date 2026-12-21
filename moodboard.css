@@ -757,3 +757,10 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
 #app-search .search-mic svg{display:block!important;width:24px!important;height:24px!important}
 #app-search .search-mic.is-listening{background:#B89CF1!important;animation:search-mic-pulse 1.2s ease-in-out infinite alternate}
 @keyframes search-mic-pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+
+/* Build 51: WordPress-native Förderverein content */
+.foerderverein-card>h2,.foerderverein-card>h3{margin:1.35rem 0 .55rem}
+.foerderverein-card>p{line-height:1.55}
+.foerderverein-card img{display:block;max-width:100%;height:auto;object-fit:contain}
+.foerderverein-card a{overflow-wrap:anywhere}
+.foerderverein-card .fv-sync-status{font-size:.75rem;opacity:.65;margin-top:1.25rem}
