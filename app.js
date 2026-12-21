@@ -584,13 +584,13 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   const tag=document.createElement('span');tag.className='search-result-kind';tag.textContent=kind;
   const name=document.createElement('strong');name.textContent=title;
   const sub=document.createElement('small');sub.textContent=detail||'';
-  b.append(tag,name,sub);b.addEventListener('click',()=>{overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');input.textContent='';results.replaceChildren();action()});results.append(b);
+  b.append(tag,name,sub);b.addEventListener('click',()=>{overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');input.value='';results.replaceChildren();action()});results.append(b);
  }
  async function prepareSearch(){
   // Search must never wait for remote WordPress/calendar requests. Existing page content is indexed immediately.
  }
  function runSearch(){
-  const q=normalize(input.textContent);results.replaceChildren();
+  const q=normalize(input.value);results.replaceChildren();
   if(!q){hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';return}
   let count=0;
   document.querySelectorAll('#newslist article').forEach(card=>{
@@ -619,9 +619,9 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  }
  document.querySelector('#search-open')?.addEventListener('click',()=>{
   showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();
-  input.textContent='';results.replaceChildren();hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';
+  input.value='';results.replaceChildren();hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';
   overlay.hidden=false;overlay.style.display='block';overlay.setAttribute('aria-hidden','false');
-  requestAnimationFrame(()=>{input.focus();});
+  input.focus({preventScroll:true});
   runSearch();
  });
  document.querySelector('#search-close')?.addEventListener('click',()=>{overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})});
