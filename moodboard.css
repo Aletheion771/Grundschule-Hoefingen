@@ -959,3 +959,11 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
   min-width:20px!important;flex:0 0 20px!important;
 }
 .favorite-card .favorite-toggle{width:24px!important;height:24px!important;min-width:24px!important;font-size:15px!important}
+
+
+/* Push-Einstellungen */
+.push-setting #push-enable{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;border:0;border-radius:0;background:#FFE35C;color:#141414;font:600 14px Inter, sans-serif;cursor:pointer}
+.push-setting #push-enable:disabled{opacity:.55;cursor:default}
+.push-setting #push-status{display:block;margin-top:8px;line-height:1.45;color:#6b675e}
+.push-setting #push-status[data-state="success"]{color:#356b45}
+.push-setting #push-status[data-state="warning"],.push-setting #push-status[data-state="error"]{color:#9a4a35}
