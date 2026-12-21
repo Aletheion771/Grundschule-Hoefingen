@@ -893,3 +893,24 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
 .favorite-card>small{font-size:12px}
 .favorite-card>.favorite-toggle{grid-column:2;grid-row:1 / span 3;align-self:center}
 .favorites-empty,.favorites-intro{font-size:14px;line-height:1.5}
+
+/* Build 58: Favoriten-Sterne und Merkliste */
+.favorite-toggle{border:0;background:transparent;color:#141414;font-size:23px;line-height:1;padding:3px 6px;cursor:pointer}
+.favorite-toggle.is-favorite{color:#B89CF1}
+.news-feed article{position:relative}
+.news-feed article>.favorite-toggle{position:absolute;right:10px;top:10px;z-index:2;background:#F6F0E2}
+.info-tile{position:relative}
+.info-tile>.favorite-toggle{position:absolute;right:8px;top:8px;z-index:2;background:#F6F0E2}
+.agenda-item{position:relative}
+.agenda-item>.favorite-toggle{margin-left:auto;align-self:start}
+.favorites-filters{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.favorites-filters button{border:1px solid var(--ink);background:transparent;padding:7px 12px;font:600 12px Inter}
+.favorites-filters button.active{background:var(--yellow)}
+.favorites-list{display:grid;gap:9px}
+.favorite-card{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;padding:13px;background:var(--paper);border-bottom:2px solid var(--ink)}
+.favorite-card .favorite-kind{grid-column:1/-1;font-size:10px;font-weight:800;letter-spacing:.08em}
+.favorite-card b{font-size:15px}
+.favorite-card small{grid-column:1;font-size:12px;color:#444}
+.favorite-card .favorite-toggle{grid-column:2;grid-row:2}
+.favorite-open{grid-column:1/-1;justify-self:start;border:0;background:var(--yellow);padding:7px 12px;font:600 12px Inter}
+.favorites-empty{padding:18px 0;font-size:14px}
