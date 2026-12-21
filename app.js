@@ -584,13 +584,13 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   const tag=document.createElement('span');tag.className='search-result-kind';tag.textContent=kind;
   const name=document.createElement('strong');name.textContent=title;
   const sub=document.createElement('small');sub.textContent=detail||'';
-  b.append(tag,name,sub);b.addEventListener('click',()=>{overlay.hidden=true;input.value='';results.replaceChildren();action()});results.append(b);
+  b.append(tag,name,sub);b.addEventListener('click',()=>{overlay.hidden=true;input.textContent='';results.replaceChildren();action()});results.append(b);
  }
  async function prepareSearch(){
   await Promise.allSettled([ensureSchoolInfoLoaded(),ensureFoerdervereinLoaded(),loadSchoolCalendar()]);
  }
  function runSearch(){
-  const q=normalize(input.value);results.replaceChildren();
+  const q=normalize(input.textContent);results.replaceChildren();
   if(!q){hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';return}
   let count=0;
   document.querySelectorAll('#newslist article').forEach(card=>{
@@ -619,11 +619,11 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  }
  document.querySelector('#search-open')?.addEventListener('click',()=>{
   overlay.hidden=false;showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();
-  input.value='';results.replaceChildren();hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';
+  input.textContent='';results.replaceChildren();hint.textContent='Suche in Neuigkeiten, Informationen und Terminen.';
   input.focus();
   prepareSearch().then(()=>{if(!overlay.hidden)runSearch()}).catch(()=>{});
  });
  document.querySelector('#search-close')?.addEventListener('click',()=>{overlay.hidden=true;showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})});
  input?.addEventListener('input',()=>{try{runSearch()}catch(err){hint.textContent='Suche konnte nicht ausgeführt werden. Bitte erneut versuchen.'}});
- input?.addEventListener('keydown',e=>{if(e.key==='Escape'){overlay.hidden=true;showHomeContent(true)}});
+ input?.addEventListener('keydown',e=>{if(e.key==='Escape'){overlay.hidden=true;showHomeContent(true)}if(e.key==='Enter'){e.preventDefault();runSearch()}});
 })();
