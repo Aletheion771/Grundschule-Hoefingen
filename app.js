@@ -357,7 +357,7 @@ document.querySelectorAll('.quick-link[href^="#"]').forEach(link=>{
 
 /* Förderverein: aktuelle Inhalte der Fördervereinsseite aus WordPress laden */
  async function loadFoerderverein(){
-  // Build 53 renders the redesigned page as native app components.
+  // Build 54 renders the redesigned page as native app components.
   // Do not replace its layout with raw WordPress markup; that destroys the design.
   const status=document.querySelector('#fv-sync-status');
   if(status)status.textContent='Inhalte gemäß Förderverein-Homepage · Stand Dezember 2026';
