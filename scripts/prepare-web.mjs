@@ -17,4 +17,8 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   await cp(path.join(root, entry.name), path.join(output, entry.name), { recursive: true });
 }
 
-console.log('Web-App für Capacitor vorbereitet: www/');
+// Native Push-Komponente als kleines Bundle bereitstellen.
+const { build } = await import('esbuild');
+await build({ entryPoints: [path.join(root, 'push-entry.js')], bundle: true, platform: 'browser', target: ['es2020'], format: 'iife', outfile: path.join(output, 'push.js') });
+
+console.log('Web-App und Push-Komponente für Capacitor vorbereitet: www/');
