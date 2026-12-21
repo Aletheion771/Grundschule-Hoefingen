@@ -357,35 +357,10 @@ document.querySelectorAll('.quick-link[href^="#"]').forEach(link=>{
 
 /* Förderverein: aktuelle Inhalte der Fördervereinsseite aus WordPress laden */
  async function loadFoerderverein(){
-  const root=document.querySelector('#foerderverein .foerderverein-card');
-  if(!root)return;
-  const cacheKey='gs-hoefingen-foerderverein-v3';
-  const setStatus=t=>{const n=document.querySelector('#fv-sync-status');if(n)n.textContent=t};
-  const render=data=>{
-   if(!data?.html)return;
-   root.replaceChildren(safeSchoolFragment(data.html));
-   const status=document.createElement('p');status.id='fv-sync-status';status.className='fv-sync-status';
-   status.textContent=data.updated?'Inhalte der Schulhomepage · Stand '+new Date(data.updated).toLocaleString('de-DE'):'Inhalte der Schulhomepage';
-   const home=document.createElement('a');home.className='fv-homepage-link';home.href='https://grundschule-hoefingen.de/foerderverein/';home.target='_blank';home.rel='noopener';home.textContent='Weitere Informationen auf der Schulhomepage';
-   root.append(status,home);
-  };
-  let cached=null;
-  try{cached=JSON.parse(localStorage.getItem(cacheKey)||'null')}catch(_){}
-  if(cached?.html)render(cached);
-  setStatus(cached?.html?'Aktualisiere Fördervereinsinformationen …':'Fördervereinsinformationen werden geladen …');
-  try{
-   const pages=await getSchoolJson('https://grundschule-hoefingen.de/wp-json/wp/v2/pages?slug=foerderverein&_fields=content,title,link','page-foerderverein-v3');
-   if(!Array.isArray(pages)||!pages[0]?.content?.rendered)throw Error('Fördervereinsseite nicht gefunden');
-   const doc=new DOMParser().parseFromString(pages[0].content.rendered,'text/html');
-   const source=doc.querySelector('.entry-content,.page-content,main,article')||doc.body;
-   if(!source.textContent.trim())throw Error('Fördervereinsseite enthält keinen Inhalt');
-   const data={html:source.innerHTML,updated:new Date().toISOString()};
-   try{localStorage.setItem(cacheKey,JSON.stringify(data))}catch(_){}
-   render(data);
-  }catch(error){
-   if(cached?.html){setStatus('Gespeicherter Stand · Aktualisierung derzeit nicht möglich');return}
-   setStatus('Fördervereinsinformationen konnten nicht geladen werden. Bitte später erneut versuchen.');
-  }
+  // Build 53 renders the redesigned page as native app components.
+  // Do not replace its layout with raw WordPress markup; that destroys the design.
+  const status=document.querySelector('#fv-sync-status');
+  if(status)status.textContent='Inhalte gemäß Förderverein-Homepage · Stand Dezember 2026';
  }
  let foerdervereinLoadPromise=null;
  function ensureFoerdervereinLoaded(){if(!foerdervereinLoadPromise)foerdervereinLoadPromise=loadFoerderverein();return foerdervereinLoadPromise;}
