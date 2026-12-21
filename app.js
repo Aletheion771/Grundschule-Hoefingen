@@ -398,20 +398,34 @@ const schoolPageSources=[
 function safeSchoolFragment(markup){
  const parsed=new DOMParser().parseFromString(markup,'text/html');
  const source=parsed.querySelector('.entry-content,.page-content,main,article')||parsed.body;
- const allowed=new Set(['H2','H3','H4','H5','P','UL','OL','LI','A','STRONG','B','EM','BR','HR','TABLE','THEAD','TBODY','TR','TH','TD','CAPTION','IMG']);
+ // Preserve the WordPress/WPBakery layout wrappers used by the redesigned pages.
+ const allowed=new Set(['H1','H2','H3','H4','H5','P','DIV','SECTION','HEADER','FOOTER','FIGURE','FIGCAPTION','SPAN','BLOCKQUOTE','UL','OL','LI','A','STRONG','B','EM','I','BR','HR','TABLE','THEAD','TBODY','TR','TH','TD','CAPTION','IMG','IFRAME','VIDEO','SOURCE']);
  function cloneSafe(n){
   if(n.nodeType===Node.TEXT_NODE)return document.createTextNode(n.textContent);
   if(n.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
   if(!allowed.has(n.tagName)){const f=document.createDocumentFragment();n.childNodes.forEach(c=>f.append(cloneSafe(c)));return f;}
   const e=document.createElement(n.tagName.toLowerCase());
+  const cls=(n.getAttribute('class')||'').split(/\\s+/).filter(x=>/^[a-zA-Z0-9_-]{1,70}$/.test(x)).slice(0,20).join(' ');
+  if(cls)e.className=cls;
+  if(n.id&&/^[a-zA-Z][a-zA-Z0-9_-]{0,60}$/.test(n.id))e.id=n.id;
   if(n.tagName==='A'){
    const href=n.getAttribute('href')||'';
-   let valid=false;try{const u=new URL(href,'https://grundschule-hoefingen.de/');valid=u.hostname==='grundschule-hoefingen.de'&&u.protocol==='https:'}catch(_){}
+   let valid=false;try{const u=new URL(href,'https://grundschule-hoefingen.de/');valid=u.protocol==='https:'&&['grundschule-hoefingen.de','www.grundschule-hoefingen.de'].includes(u.hostname)}catch(_){}
    if(valid||/^(mailto:|tel:)/i.test(href)){e.href=href;if(valid){e.target='_blank';e.rel='noopener'}}
   }
   if(n.tagName==='IMG'){
+   const src=n.getAttribute('src')||n.getAttribute('data-src')||'';
+   try{const u=new URL(src,'https://grundschule-hoefingen.de/');if(u.protocol==='https:'&&['grundschule-hoefingen.de','www.grundschule-hoefingen.de'].includes(u.hostname)){e.src=u.href;e.alt=n.getAttribute('alt')||'';e.loading='lazy';e.style.maxWidth='100%';e.style.height='auto'}}catch(_){}
+   const srcset=n.getAttribute('srcset');if(srcset)e.removeAttribute('srcset');
+  }
+  if(n.tagName==='IFRAME'){
    const src=n.getAttribute('src')||'';
-   try{const u=new URL(src,'https://grundschule-hoefingen.de/');if(u.protocol==='https:'&&u.hostname==='grundschule-hoefingen.de'){e.src=u.href;e.alt=n.getAttribute('alt')||'Stundenplan';e.loading='lazy';e.style.maxWidth='100%';e.style.height='auto'}}catch(_){}
+   try{const u=new URL(src,'https://grundschule-hoefingen.de/');if(u.protocol==='https:'&&['www.youtube.com','youtube.com','www.youtube-nocookie.com','player.vimeo.com'].includes(u.hostname)){e.src=u.href;e.title=n.getAttribute('title')||'Video';e.loading='lazy';e.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';e.allowFullscreen=true}else return document.createDocumentFragment()}catch(_){return document.createDocumentFragment()}
+  }
+  if(n.tagName==='VIDEO'||n.tagName==='SOURCE'){
+   const src=n.getAttribute('src')||'';
+   try{const u=new URL(src,'https://grundschule-hoefingen.de/');if(u.protocol==='https:'&&['grundschule-hoefingen.de','www.grundschule-hoefingen.de'].includes(u.hostname))e.src=u.href}catch(_){}
+   if(n.tagName==='VIDEO'){e.controls=true;e.playsInline=true}
   }
   if(n.tagName==='TH'||n.tagName==='TD'){e.colSpan=Math.min(12,Math.max(1,Number(n.getAttribute('colspan'))||1));e.rowSpan=Math.min(12,Math.max(1,Number(n.getAttribute('rowspan'))||1))}
   n.childNodes.forEach(c=>e.append(cloneSafe(c)));return e;
