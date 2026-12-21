@@ -936,3 +936,26 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
 .schedule-grade-title .favorite-toggle{margin-left:auto!important}
 .schedule-grade-title .favorite-toggle::after{content:none}
 .schedule-grade-title{padding-right:2px}
+
+
+/* Build 61: Favoriten kompakt halten und Kalender-Duplikat vermeiden */
+.favorite-toggle{
+  width:20px!important;height:22px!important;min-width:20px!important;flex:0 0 20px!important;
+  font-size:13px!important;padding:0!important;line-height:1!important;
+}
+.news-feed article>.favorite-toggle,.info-tile>.favorite-toggle{
+  width:20px!important;height:22px!important;min-width:20px!important;
+  right:6px!important;top:6px!important;background:transparent!important;
+}
+.agenda-item>.favorite-toggle{
+  position:absolute!important;right:4px!important;top:5px!important;
+  width:18px!important;height:20px!important;min-width:18px!important;
+  margin:0!important;align-self:auto!important;
+}
+.agenda-item{padding-right:24px}
+.schedule-grade-title{display:flex;align-items:center;gap:6px;min-width:0}
+.schedule-grade-title .schedule-grade-favorite{
+  margin-left:auto!important;width:20px!important;height:22px!important;
+  min-width:20px!important;flex:0 0 20px!important;
+}
+.favorite-card .favorite-toggle{width:24px!important;height:24px!important;min-width:24px!important;font-size:15px!important}
