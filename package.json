@@ -1,0 +1,20 @@
+{
+  "name": "grundschule-hoefingen-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Store-App der Grundschule Höfingen auf Basis der bestehenden Web-App",
+  "scripts": {
+    "build": "node scripts/prepare-web.mjs",
+    "cap:sync": "npm run build && cap sync",
+    "cap:android": "npm run cap:sync && cap open android",
+    "cap:ios": "npm run cap:sync && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/ios": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
