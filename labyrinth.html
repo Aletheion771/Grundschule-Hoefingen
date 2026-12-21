@@ -1,53 +1,61 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#141414"><title>Ö-Hochsprung · Grundschule Höfingen</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<title>Ös verrückte Süßigkeitenjagd · Grundschule Höfingen</title>
 <style>
 :root{--coral:#F1705A;--yellow:#FFE35C;--purple:#B89CF1;--paper:#F6F0E2;--ink:#141414}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif;overscroll-behavior:none}
 .wrap{width:min(100%,560px);margin:auto;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
 .top{display:flex;justify-content:space-between;padding:9px 0;font-size:12px}.top a{color:var(--paper);text-decoration:none;font-weight:800}
-.hero{background:var(--yellow);color:var(--ink);padding:11px 14px;display:flex;justify-content:space-between;align-items:center}.hero h1{font-size:clamp(23px,7vw,31px);line-height:1;margin:0}.hero p{font-size:12px;margin:6px 0 0}.logo{font-size:47px;font-weight:1000;color:var(--purple);-webkit-text-stroke:2px var(--ink);text-shadow:3px 3px var(--coral)}
+.hero{background:var(--yellow);color:var(--ink);padding:11px 14px;display:flex;justify-content:space-between;align-items:center}.hero h1{font-size:clamp(22px,6.8vw,30px);line-height:1;margin:0}.hero p{font-size:12px;margin:6px 0 0}.logo{font-size:46px;font-weight:1000;color:var(--purple);-webkit-text-stroke:2px var(--ink);text-shadow:3px 3px var(--coral)}
 .hud{display:flex;gap:7px;margin:9px 0}.stat{flex:1;background:#292929;text-align:center;padding:7px 3px;font-size:10px;font-weight:900}.stat b{display:block;color:var(--yellow);font-size:21px}
-.stage{position:relative;overflow:hidden;border:3px solid var(--paper);background:#9edff4;touch-action:none}canvas{display:block;width:100%;height:auto;touch-action:none}
-.controls{background:var(--paper);color:var(--ink);padding:10px 12px;text-align:center}.instructions{font-weight:900;font-size:14px;margin:0 0 5px}.foot{color:#aaa;text-align:center;font-size:11px;margin:8px 0}
+.stage{position:relative;overflow:hidden;border:3px solid var(--paper);background:#9edff4;touch-action:manipulation}canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+.controls{background:var(--paper);color:var(--ink);padding:10px 12px;text-align:center}.instructions{font-weight:900;font-size:14px;margin:0 0 4px}.hint{font-size:12px;margin:0}.foot{color:#aaa;text-align:center;font-size:11px;margin:8px 0}
 </style></head>
 <body><main class="wrap">
 <div class="top"><a href="./index.html">← Zurück zur App</a><b>GRUNDSCHULE HÖFINGEN</b></div>
-<header class="hero"><div><h1>Ö-Hochsprung</h1><p>Immer höher hinaus!</p></div><div class="logo">Ö</div></header>
-<div class="hud"><div class="stat">⬆️ HÖHE<b id="height">0 m</b></div><div class="stat">⭐ STERNE<b id="stars">0</b></div><div class="stat">🏆 REKORD<b id="best">0 m</b></div></div>
-<div class="stage"><canvas id="game" width="520" height="650" aria-label="Ö springt automatisch auf Plattformen nach oben."></canvas></div>
-<div class="controls"><p class="instructions" id="instruction">Ö SPRINGT VON ALLEIN – DU STEUERST LINKS UND RECHTS!</p>Finger auf dem Spielfeld nach links oder rechts bewegen.</div>
-<p class="foot" id="message">Auf einer Plattform landen und immer weiter nach oben springen. Nicht herunterfallen!</p>
+<header class="hero"><div><h1>Ös Süßigkeitenjagd</h1><p>Hüpfen, naschen, Spaß haben!</p></div><div class="logo">Ö</div></header>
+<div class="hud"><div class="stat">🍬 BONBONS<b id="candies">0</b></div><div class="stat">🏃 PUNKTE<b id="score">0</b></div><div class="stat">❤️ LEBEN<b id="lives">3</b></div></div>
+<div class="stage"><canvas id="game" width="520" height="620" aria-label="Ö läuft durch eine bunte Süßigkeitenwelt. Tippe zum Springen und weiche Hindernissen aus."></canvas></div>
+<div class="controls"><p class="instructions" id="instruction">TIPPE ZUM SPRINGEN!</p><p class="hint">Sammle Bonbons und spring über die Kisten. Drei Leben hast du!</p></div>
+<p class="foot" id="message">Tipp: Mit einem zweiten Tipp in der Luft springt Ö noch einmal!</p>
 </main>
 <script>
-const c=document.getElementById('game'),g=c.getContext('2d'),$=id=>document.getElementById(id);
-const W=520,H=650;let player,platforms,stars,cam,score,best=+(localStorage.getItem('oeJumpBest')||0),state='ready',raf=0,keys={left:false,right:false},pointerX=null,frame=0;
-$('best').textContent=best+' m';
-function platform(x,y,w=78,type='normal'){return{x,y,w,type,used:false}}
-function start(){cancelAnimationFrame(raf);state='play';frame=0;cam=0;score=0;stars=[];platforms=[platform(220,590,100)];let y=520;while(y>-1800){let gap=65+Math.random()*22;let w=64+Math.random()*28;platforms.push(platform(20+Math.random()*(W-w-40),y,w,Math.random()<.13?'spring':'normal'));if(Math.random()<.32)stars.push({x:40+Math.random()*440,y:y-35,taken:false});y-=gap}
-player={x:260,y:548,vx:0,vy:-10.8};$('instruction').textContent='Ö SPRINGT VON ALLEIN – DU STEUERST LINKS UND RECHTS!';$('message').textContent='Finger nach links oder rechts bewegen. Bleib auf den Plattformen!';hud();raf=requestAnimationFrame(loop)}
-function hud(){$('height').textContent=Math.floor(score/10)+' m';$('stars').textContent=stars.filter(s=>s.taken).length;$('best').textContent=best+' m'}
-function drawMascot(x,y){g.save();g.translate(x,y);g.fillStyle='#B89CF1';g.strokeStyle='#141414';g.lineWidth=5;g.beginPath();g.ellipse(0,0,23,27,0,0,7);g.fill();g.stroke();g.fillStyle='#141414';g.beginPath();g.arc(-8,-6,3,0,7);g.arc(8,-6,3,0,7);g.fill();g.beginPath();g.arc(0,3,7,0,Math.PI);g.stroke();g.fillStyle='#F1705A';g.fillRect(-18,23,12,7);g.fillRect(7,23,12,7);g.restore()}
-function scene(){let sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#83d8f2');sky.addColorStop(1,'#F6F0E2');g.fillStyle=sky;g.fillRect(0,0,W,H);
-g.fillStyle='#FFE35C';g.beginPath();g.arc(430,80,30,0,7);g.fill();
-for(let i=0;i<7;i++){let x=(i*103+frame*.12)%620-50,y=90+(i%4)*100;g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.arc(x,y,18,0,7);g.arc(x+22,y-5,21,0,7);g.arc(x+45,y,16,0,7);g.fill()}
-g.save();g.translate(0,cam);
-for(const p of platforms){if(p.y-cam>H+30||p.y-cam<-50)continue;g.fillStyle=p.type==='spring'?'#F1705A':'#B89CF1';g.strokeStyle='#141414';g.lineWidth=3;g.fillRect(p.x,p.y,p.w,13);g.strokeRect(p.x,p.y,p.w,13);g.fillStyle='#fff';g.fillRect(p.x+5,p.y+2,p.w-10,3);if(p.type==='spring'){g.strokeStyle='#141414';g.lineWidth=3;g.beginPath();g.moveTo(p.x+p.w/2,p.y);g.lineTo(p.x+p.w/2-7,p.y-10);g.lineTo(p.x+p.w/2+7,p.y-18);g.lineTo(p.x+p.w/2,p.y-25);g.stroke()}}
-for(const s of stars){if(s.taken)continue;g.font='27px system-ui';g.fillText('⭐',s.x,s.y)}
-g.restore();drawMascot(player.x,player.y-cam);if(state==='over'){g.fillStyle='rgba(20,20,20,.78)';g.fillRect(35,230,450,180);g.fillStyle='#FFE35C';g.textAlign='center';g.font='1000 34px system-ui';g.fillText('HOPPLA!',260,290);g.fillStyle='#F6F0E2';g.font='bold 18px system-ui';g.fillText('Du bist '+Math.floor(score/10)+' Meter hoch gekommen.',260,330);g.fillText('Tippe zum Neustart',260,365)}}
-function loop(){frame++;if(state!=='play')return;
-let target=pointerX===null?null:pointerX;if(target!==null){let dx=target-player.x;player.vx=Math.max(-7,Math.min(7,dx*.22))}else{player.vx=(keys.left?-6:0)+(keys.right?6:0)}
-player.x+=player.vx;if(player.x<-25)player.x=W+25;if(player.x>W+25)player.x=-25;
-let oldY=player.y;player.vy+=.28;player.y+=player.vy;
-if(player.vy>0){for(const p of platforms){if(player.x+17>p.x&&player.x-17<p.x+p.w&&oldY+25<=p.y&&player.y+25>=p.y){player.y=p.y-26;player.vy=p.type==='spring'?-17:-11.2;p.used=false;break}}}
-for(const s of stars){if(!s.taken&&Math.abs(player.x-s.x)<27&&Math.abs(player.y-s.y)<30){s.taken=true}}
-let ceiling=player.y-280;if(ceiling<cam)cam=ceiling;score=Math.max(score,Math.max(0,580-player.y));platforms=platforms.filter(p=>p.y-cam<H+80);let highest=Math.min(...platforms.map(p=>p.y));while(highest>cam-150){let w=62+Math.random()*35,y=highest-(68+Math.random()*26);platforms.push(platform(18+Math.random()*(W-w-36),y,w,Math.random()<.14?'spring':'normal'));if(Math.random()<.35)stars.push({x:45+Math.random()*430,y:y-36,taken:false});highest=y}
-stars=stars.filter(s=>s.y-cam<H+80);if(player.y-cam>H+45){end();return}hud();scene();raf=requestAnimationFrame(loop)}
-function end(){state='over';best=Math.max(best,Math.floor(score/10));localStorage.setItem('oeJumpBest',best);hud();scene();$('instruction').textContent='RUNDE BEENDET – NOCH EIN SPRUNG?';$('message').textContent='Dein Rekord: '+best+' Meter.'}
-function pos(e){const r=c.getBoundingClientRect();pointerX=(e.clientX-r.left)*W/r.width}
-c.addEventListener('pointerdown',e=>{e.preventDefault();if(state!=='play'){start();return}pos(e);c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')pos(e)});c.addEventListener('pointerup',()=>{pointerX=null});c.addEventListener('pointercancel',()=>{pointerX=null});
-window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;if(e.key==='ArrowRight'||e.key==='d')keys.right=true;if((e.key===' '||e.key==='Enter')&&state!=='play')start()});window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;if(e.key==='ArrowRight'||e.key==='d')keys.right=false});
-scene();$('instruction').textContent='TIPPE AUF DAS SPIELFELD ZUM STARTEN';$('message').textContent='Danach den Finger links oder rechts bewegen, um Ö zu lenken.';
+(()=> {
+const c=document.getElementById('game'),g=c.getContext('2d'),$=id=>document.getElementById(id),W=520,H=620;
+let state='ready',raf=0,frame=0,player,items,score,candies,lives,speed,ground,shake=0,best=+(localStorage.getItem('oeCandyBest')||0),lastSpawn=0,toast='',toastTime=0;
+function reset(){cancelAnimationFrame(raf);state='play';frame=0;score=0;candies=0;lives=3;speed=4.2;ground=0;shake=0;items=[];lastSpawn=0;player={x:112,y:475,vy:0,jumps:0,inv:0,blink:0};$('instruction').textContent='LOS GEHT’S – HÜPF Ö!';$('message').textContent='Tippe zum Springen. In der Luft kannst du ein zweites Mal tippen!';hud();raf=requestAnimationFrame(loop)}
+function hud(){$('candies').textContent=candies;$('score').textContent=Math.floor(score);$('lives').textContent='❤️'.repeat(lives)||'0'}
+function say(t){toast=t;toastTime=90}
+function jump(){if(state!=='play'){reset();return}if(player.jumps<2){player.vy=player.jumps===0?-10.7:-9.2;player.jumps++;say(player.jumps===2?'DOPPEL-HÜPFER!':'HOPP!')}}
+function spawn(){let r=Math.random();if(r<.52){let x=W+20;for(let i=0;i<5;i++)items.push({type:'candy',x:x+i*29,y:420-Math.sin(i/4*Math.PI)*72,got:false})}else if(r<.83){items.push({type:'box',x:W+30,y:520,w:43,h:48})}else{items.push({type:'gummy',x:W+30,y:505,w:42,h:42})}}
+function rounded(x,y,w,h,r,fill,stroke){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=3;g.stroke()}}
+function mascot(x,y){g.save();g.translate(x,y);if(player.inv>0&&frame%6<3)g.globalAlpha=.42;
+g.fillStyle='#B89CF1';g.strokeStyle='#141414';g.lineWidth=5;g.beginPath();g.ellipse(0,0,24,29,0,0,Math.PI*2);g.fill();g.stroke();
+g.fillStyle='#141414';g.beginPath();g.arc(-8,-6,3,0,7);g.arc(8,-6,3,0,7);g.fill();g.beginPath();g.arc(0,3,7,0,Math.PI);g.stroke();
+g.fillStyle='#F1705A';g.beginPath();g.ellipse(-16,26,10,6,-.2,0,7);g.ellipse(16,26,10,6,.2,0,7);g.fill();g.restore()}
+function background(){let sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#83DDF4');sky.addColorStop(1,'#F6F0E2');g.fillStyle=sky;g.fillRect(0,0,W,H);
+g.fillStyle='#FFE35C';g.beginPath();g.arc(435,90,35,0,7);g.fill();
+for(let i=0;i<5;i++){let x=(i*137-frame*.35%700+700)%700-90,y=90+(i%3)*85;g.fillStyle='rgba(255,255,255,.82)';g.beginPath();g.arc(x,y,20,0,7);g.arc(x+23,y-8,23,0,7);g.arc(x+48,y,17,0,7);g.fill()}
+g.fillStyle='#B89CF1';g.beginPath();g.moveTo(0,500);for(let x=0;x<=W;x+=40)g.lineTo(x,490+Math.sin((x+frame*.5)/65)*12);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+g.fillStyle='#FFE35C';for(let i=0;i<10;i++){let x=(i*83-frame*speed*.45%600+600)%600,y=555+(i%2)*22;g.beginPath();g.arc(x,y,7,0,7);g.fill()}
+g.fillStyle='#F1705A';g.fillRect(0,565,W,55);g.fillStyle='#141414';for(let x=-30-(frame*speed%60);x<W;x+=60){g.fillRect(x,565,30,5)}}
+function draw(){g.save();if(shake>0)g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);background();
+for(const it of items){if(it.type==='candy'&&!it.got){g.save();g.translate(it.x,it.y);g.rotate(Math.sin(frame/8)*.2);g.fillStyle='#FFE35C';g.strokeStyle='#141414';g.lineWidth=3;g.beginPath();g.arc(0,0,11,0,7);g.fill();g.stroke();g.fillStyle='#F1705A';g.fillRect(-3,-8,6,16);g.restore()}
+if(it.type==='box'){rounded(it.x,it.y,it.w,it.h,5,'#F1705A','#141414');g.fillStyle='#FFE35C';g.fillRect(it.x+18,it.y,8,it.h);g.fillRect(it.x,it.y+18,it.w,7)}
+if(it.type==='gummy'){g.fillStyle='#B89CF1';g.strokeStyle='#141414';g.lineWidth=3;g.beginPath();g.arc(it.x+21,it.y+21,20,0,7);g.fill();g.stroke();g.fillStyle='#141414';g.fillRect(it.x+12,it.y+16,4,5);g.fillRect(it.x+26,it.y+16,4,5)}}
+mascot(player.x,player.y);if(toastTime>0){g.font='1000 23px system-ui';g.textAlign='center';g.lineWidth=5;g.strokeStyle='#141414';g.strokeText(toast,W/2,135);g.fillStyle='#FFE35C';g.fillText(toast,W/2,135)}
+if(state!=='play'){g.fillStyle='rgba(20,20,20,.78)';g.fillRect(28,205,464,210);g.textAlign='center';g.fillStyle='#FFE35C';g.font='1000 34px system-ui';g.fillText(state==='ready'?'BEREIT?':'SUPER GEMACHT!',260,267);g.fillStyle='#F6F0E2';g.font='bold 18px system-ui';g.fillText(state==='ready'?'Ö wartet auf dich!':'Du hast '+candies+' Bonbons gesammelt!',260,310);g.font='bold 16px system-ui';g.fillText(state==='ready'?'Tippe zum Starten':'Tippe für eine neue Runde',260,355)}g.restore()}
+function end(){state='over';localStorage.setItem('oeCandyBest',Math.max(best,Math.floor(score)));best=Math.max(best,Math.floor(score));$('instruction').textContent='NOCH EINE RUNDE?';$('message').textContent='Bestleistung: '+best+' Punkte. Du schaffst das!';hud();draw()}
+function loop(){if(state!=='play')return;frame++;score+=.11;speed=Math.min(8.1,4.2+score/210);player.vy+=.48;player.y+=player.vy;if(player.y>=475){player.y=475;player.vy=0;player.jumps=0}if(player.inv>0)player.inv--;if(shake>0)shake*=.82;
+if(frame-lastSpawn>Math.max(58,100-score/18)){spawn();lastSpawn=frame}
+for(const it of items){it.x-=speed;if(it.type==='candy'&&!it.got&&Math.hypot(it.x-player.x,it.y-player.y)<34){it.got=true;candies++;score+=8;say(['LECKER!','YUMMY!','BONBON!'][candies%3])}
+if((it.type==='box'||it.type==='gummy')&&player.inv===0&&it.x<player.x+19&&it.x+it.w>player.x-18&&player.y+22>it.y&&player.y-22<it.y+it.h){it.x=-100;lives--;player.inv=95;shake=12;say('AU WEIA!');if(lives<=0){hud();end();return}}}
+items=items.filter(it=>it.x>-80&&!(it.type==='candy'&&it.got));if(toastTime>0)toastTime--;hud();draw();raf=requestAnimationFrame(loop)}
+c.addEventListener('pointerdown',e=>{e.preventDefault();jump()});window.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();jump()}});
+draw();$('instruction').textContent='TIPPE AUF DAS SPIELFELD ZUM STARTEN';
+})();
 </script></body></html>
