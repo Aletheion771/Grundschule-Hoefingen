@@ -780,3 +780,54 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
 .foerderverein-card .vc_empty_space{display:none}
 .foerderverein-card h1,.foerderverein-card h2,.foerderverein-card h3{line-height:1.15}
 @media(max-width:600px){.foerderverein-card .vc_row{display:block}.foerderverein-card .vc_column_container{width:100%;margin-bottom:1rem}}
+
+
+/* Build 53 — dedicated app layout for the redesigned Förderverein page */
+.foerderverein-card.fv-redesign{padding:0!important;background:var(--paper)!important;color:var(--ink);overflow:hidden}
+.fv-redesign section{padding:clamp(18px,4vw,30px);margin:0}
+.fv-redesign h2,.fv-redesign h3,.fv-redesign h4,.fv-redesign p{margin-top:0}
+.fv-redesign h2{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.04;max-width:620px}
+.fv-redesign h3{font-size:clamp(1.45rem,4vw,2rem);line-height:1.08;margin:.35rem 0 .65rem}
+.fv-redesign h4{font-size:1.05rem;margin:1.5rem 0 .8rem}
+.fv-eyebrow{display:block;font-size:.68rem;font-weight:800;letter-spacing:.11em;margin-bottom:.75rem}
+.fv-hero{background:#FFE35C;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+.fv-hero-copy p,.fv-film p,.fv-people>p,.fv-join p,.fv-dates>p,.fv-about>p{line-height:1.55}
+.fv-hero-art{width:100%;max-height:180px;object-fit:contain}
+.fv-button{display:inline-flex;align-items:center;gap:12px;background:#141414;color:#FFE35C!important;text-decoration:none!important;padding:13px 16px;font-weight:800;font-size:.8rem;margin-top:8px}
+.fv-film{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center;background:#F1705A}
+.fv-film-mascot img{width:100%;max-height:140px;object-fit:contain}
+.fv-text-link{color:#141414!important;font-weight:800;text-decoration:underline!important;text-underline-offset:3px}
+.fv-people{background:#F6F0E2}
+.fv-people-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fv-person{min-width:0;background:#fff;padding:0 0 12px;display:flex;flex-direction:column}
+.fv-person img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center top;display:block;background:#eee}
+.fv-person b{font-size:.83rem;line-height:1.2;padding:9px 9px 3px}
+.fv-person span{font-size:.72rem;line-height:1.25;padding:0 9px;opacity:.78}
+.fv-assistants{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fv-join{background:#B89CF1;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;align-items:stretch}
+.fv-stat{background:#FFE35C;padding:16px;display:flex;flex-direction:column;align-items:flex-start}
+.fv-stat strong{font-size:2.5rem;line-height:1;margin-bottom:8px}
+.fv-stat b{font-size:.9rem}
+.fv-stat p{font-size:.8rem;line-height:1.45}
+.fv-stat-purple{background:#F6F0E2}
+.fv-dates{background:#F1705A}
+.fv-date-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fv-date-grid article{background:#F6F0E2;padding:14px;display:flex;flex-direction:column;gap:5px}
+.fv-date-grid time{font-weight:900;font-size:.78rem}
+.fv-date-grid b{font-size:.9rem;line-height:1.2}
+.fv-date-grid span{font-size:.76rem}
+.fv-about{background:#141414;color:#F6F0E2}
+.fv-about-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fv-about-links a{background:#FFE35C;color:#141414!important;text-decoration:none!important;padding:12px;font-weight:800;font-size:.82rem;display:flex;flex-direction:column;gap:7px;overflow-wrap:anywhere}
+.fv-about-links small{font-weight:500;font-size:.7rem}
+.fv-redesign .fv-sync-status{padding:10px 18px;margin:0;font-size:.7rem;opacity:.65}
+@media(max-width:520px){
+ .fv-hero{grid-template-columns:1fr;gap:8px}
+ .fv-hero-art{max-height:110px;object-position:left center}
+ .fv-film{grid-template-columns:75px 1fr;gap:12px}
+ .fv-people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fv-assistants{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fv-join{grid-template-columns:1fr}
+ .fv-date-grid{grid-template-columns:1fr 1fr}
+ .fv-about-links{grid-template-columns:1fr}
+}
