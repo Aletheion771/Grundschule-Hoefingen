@@ -729,3 +729,17 @@ nav,.bottom-nav,.app-nav{position:relative;z-index:100001!important;pointer-even
 header.top>.top-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important}
 header.top>.top-actions>.secure-menu,header.top>.top-actions>button{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;margin:0!important;padding:0!important}
 header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;padding:6px!important}
+
+/* Build 49: native iOS search input */
+#app-search .search-editable{
+ -webkit-appearance:none!important;appearance:none!important;
+ display:block!important;box-sizing:border-box!important;flex:1 1 auto!important;
+ width:100%!important;min-width:0!important;height:46px!important;min-height:46px!important;
+ margin:0!important;padding:8px 4px!important;border:0!important;border-radius:0!important;
+ outline:0!important;background:#fff!important;color:#141414!important;
+ font-family:Inter,Arial,sans-serif!important;font-size:18px!important;line-height:28px!important;
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ -webkit-user-select:text!important;user-select:text!important;touch-action:manipulation!important;
+}
+#app-search .search-editable::placeholder{color:#999!important;opacity:1!important}
+#app-search .search-editable::-webkit-search-cancel-button{-webkit-appearance:none!important}
