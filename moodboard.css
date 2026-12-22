@@ -478,7 +478,7 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 /* Build 64 — use the supplied original Pflicht/Spaß artwork without stretching */
 .welcome{aspect-ratio:3/1!important;min-height:0!important;height:auto!important;padding:0!important;display:block!important;overflow:hidden!important;background:#ffe35c!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .welcome-copy,.welcome-signet{display:none!important}
-.welcome:before{content:"";display:block;width:100%;height:100%;background:#ffe35c url("./pflicht-spass-banner-original.webp?v=65") center/contain no-repeat!important}
+.welcome:before{content:"";display:block;width:100%;height:100%;background:#ffe35c url("./pflicht-spass-banner.svg?v=69") center/contain no-repeat!important}
 @media(max-width:600px){main .welcome{aspect-ratio:3/1!important;min-height:0!important;padding:0!important}}
 
 /* Full article reading view inside the app */
