@@ -967,3 +967,25 @@ header.top>.top-actions>.secure-menu>summary{display:flex!important;align-items:
 .push-setting #push-status{display:block;margin-top:8px;line-height:1.45;color:#6b675e}
 .push-setting #push-status[data-state="success"]{color:#356b45}
 .push-setting #push-status[data-state="warning"],.push-setting #push-status[data-state="error"]{color:#9a4a35}
+
+
+/* Build 70 — evenly distribute the three header action icons */
+header.top>.top-actions{
+ display:grid!important;grid-template-columns:repeat(3,42px)!important;
+ justify-content:space-between!important;align-items:center!important;
+ gap:0!important;width:150px!important;min-width:150px!important;max-width:150px!important;
+ flex:0 0 150px!important;margin:0!important;padding:0!important;
+}
+header.top>.top-actions>.secure-menu,
+header.top>.top-actions>button{
+ width:42px!important;min-width:42px!important;max-width:42px!important;
+ height:42px!important;min-height:42px!important;flex:0 0 42px!important;
+}
+header.top>.top-actions>.secure-menu>summary{
+ width:42px!important;min-width:42px!important;height:42px!important;
+}
+@media(max-width:600px){
+ header.top>.top-actions{width:144px!important;min-width:144px!important;max-width:144px!important;flex-basis:144px!important;grid-template-columns:repeat(3,40px)!important}
+ header.top>.top-actions>.secure-menu,header.top>.top-actions>button{width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;flex-basis:40px!important}
+ header.top>.top-actions>.secure-menu>summary{width:40px!important;min-width:40px!important;height:40px!important}
+}
