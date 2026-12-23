@@ -95,7 +95,7 @@ async function loadNews(force=false){
    const title=plain(p.title?.rendered),excerpt=plain(p.excerpt?.rendered),event=eventDate(title),past=Boolean(event&&event<new Date());
    const published=new Date(p.date),ageDays=(Date.now()-published.getTime())/86400000,isNew=ageDays>=0&&ageDays<=14;
    const card=document.createElement('article'),meta=document.createElement('div'),content=document.createElement('div'),h=document.createElement('h3'),x=document.createElement('p'),link=document.createElement('button');
-   const media=mediaResults[index],sizes=media?.media_details?.sizes||{},imageUrl=sizes.medium_large?.source_url||sizes.large?.source_url||sizes.full?.source_url||media?.source_url;p._appMedia=media;card.append(favoriteButton({type:'news',id:p.id,title,subtitle:date(p.date)}));
+   card.dataset.postId=String(p.id);const media=mediaResults[index],sizes=media?.media_details?.sizes||{},imageUrl=sizes.medium_large?.source_url||sizes.large?.source_url||sizes.full?.source_url||media?.source_url;p._appMedia=media;card.append(favoriteButton({type:'news',id:p.id,title,subtitle:date(p.date)}));
    if(index===0)card.classList.add('featured');if(past)card.classList.add('past');
    meta.className='meta';meta.textContent=date(p.date);
    if(isNew){const tag=document.createElement('span');tag.className='news-state news-new';tag.textContent='NEU';meta.append(tag)}
