@@ -1,6 +1,6 @@
 /* Originalschriften der Corporate Identity */
-@font-face{font-family:"Hoefingen Bubble";src:url("./fonts/HoefingenBubble.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Hoefingen Hand";src:url("./fonts/HoefingenHand.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Hoefingen Bubble";src:url("../fonts/HoefingenBubble.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Hoefingen Hand";src:url("../fonts/HoefingenHand.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 /* ==========================================================================
    FOERDERVEREIN HOEFINGEN — APP DESIGN SYSTEM
    Corporate Identity: Fredoka (Display) + Inter (Text/UI)
