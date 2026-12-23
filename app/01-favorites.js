@@ -4,7 +4,7 @@
  * ========================================================== */
 const FAVORITES_KEY='gs-hoefingen-favorites-v1';
 let favoritesReturnActive=false;
-function openFavorites(){favoritesReturnActive=false;const back=document.querySelector('#calendar-favorites-back');if(back)back.hidden=true;document.querySelectorAll('main>section').forEach(s=>s.hidden=true);document.querySelector('#favorites').hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));renderFavorites();window.scrollTo({top:0,behavior:'smooth'})}
+function openFavorites(){favoritesReturnActive=false;const back=document.querySelector('#calendar-favorites-back');if(back)back.hidden=true;document.querySelectorAll('main>section').forEach(s=>s.hidden=true);document.querySelector('#favorites').hidden=false;document.body.classList.add('favorites-open');document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));renderFavorites();window.scrollTo({top:0,behavior:'smooth'})}
 function returnToFavorites(){if(!favoritesReturnActive)return false;openFavorites();return true}
 function readFavorites(){try{return JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]')}catch(_){return []}}
 function writeFavorites(items){try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(items))}catch(_){}}
@@ -27,8 +27,8 @@ function renderFavorites(filter='all'){
 }
 document.querySelector('[data-open-favorites]')?.addEventListener('click',e=>{e.preventDefault();openFavorites()});
 document.querySelector('#calendar-favorites-back')?.addEventListener('click',()=>openFavorites());
-document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{favoritesReturnActive=false;const back=document.querySelector('#calendar-favorites-back');if(back)back.hidden=true}));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{favoritesReturnActive=false;document.querySelector('#favorites').hidden=true;document.body.classList.remove('favorites-open');const back=document.querySelector('#calendar-favorites-back');if(back)back.hidden=true}));
 document.querySelector('#news-back')?.addEventListener('click',e=>{if(returnToFavorites()){e.preventDefault();e.stopImmediatePropagation()}},true);
 document.querySelector('#info-back')?.addEventListener('click',e=>{if(returnToFavorites()){e.preventDefault();e.stopImmediatePropagation()}},true);
-document.querySelector('[data-favorites-back]')?.addEventListener('click',()=>{favoritesReturnActive=false;document.querySelector('#favorites').hidden=true;document.querySelector('#more').hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));window.scrollTo({top:0,behavior:'smooth'})});
+document.querySelector('[data-favorites-back]')?.addEventListener('click',()=>{favoritesReturnActive=false;document.body.classList.remove('favorites-open');document.querySelector('#favorites').hidden=true;document.querySelector('#more').hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));window.scrollTo({top:0,behavior:'smooth'})});
 document.querySelectorAll('[data-fav-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-fav-filter]').forEach(x=>x.classList.toggle('active',x===b));renderFavorites(b.dataset.favFilter)}));
