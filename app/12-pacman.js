@@ -107,10 +107,6 @@
   const trigger=event.target.closest('[data-open-pacman]');if(!trigger)return;
   event.preventDefault();event.stopPropagation();window.openPacmanGame();
  },true);
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));
-  requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}));
- };
- document.querySelector('[data-open-pacman]')?.addEventListener('click',e=>{e.preventDefault();window.openPacmanGame()});
  document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(!section.hidden){stop();playing=false;section.hidden=true}}));
  reset();
 })();
