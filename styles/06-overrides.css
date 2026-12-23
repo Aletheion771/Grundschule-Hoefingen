@@ -2972,3 +2972,20 @@ body :is(.welcome-subline,.fv-redesign .fv-ci-hero p){
  #info-dashboard .info-group:last-child .info-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  #info-dashboard .info-group .info-tile{height:170px!important;min-height:170px!important;max-height:170px!important}
 }
+
+
+/* Build 158 – Förderverein-Signet vollständig und mit gleicher Icon-Fläche */
+#info-dashboard .info-group .info-tile.info-tile-foerderverein .tile-icon{
+ width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;
+ flex:0 0 88px!important;padding:8px!important;box-sizing:border-box!important;
+ display:grid!important;place-items:center!important;
+ overflow:visible!important;
+ background:rgba(251,248,241,.56)!important;
+ border-radius:17px!important;
+}
+#info-dashboard .info-group .info-tile.info-tile-foerderverein .tile-icon img{
+ display:block!important;width:auto!important;height:100%!important;
+ max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ overflow:visible!important;
+}
