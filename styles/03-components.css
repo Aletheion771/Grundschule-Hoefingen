@@ -1,0 +1,1198 @@
+/* Kopfzeile bleibt beim Scrollen sichtbar */
+.top {
+  position:sticky!important;
+  top:0;
+  z-index:100;
+  background:rgba(251, 248, 241, .96);
+  backdrop-filter:blur(18px)
+}
+:root[data-theme="dark"] .top {
+  background:rgba(20, 20, 20, .96)
+}
+/* Gruene Schultermine: hellgruen hinterlegte Agenda-Karten, analog zu den Ferienkarten */
+.agenda-item:not(.holiday-item) {
+  background:#FBF8F1;
+  border-color:#F6F0E3;
+  border-left:4px solid #FFE35C
+}
+.agenda-date:not(.holiday-date) {
+  background:#F6F0E3;
+  color:#11705F
+}
+.event-category:not(.holiday-category) {
+  background:#F6F0E3;
+  color:#11705F
+}
+:root[data-theme="dark"] .agenda-item:not(.holiday-item) {
+  background:#141414;
+  border-color:#11705F
+}
+:root[data-theme="dark"] .agenda-date:not(.holiday-date),:root[data-theme="dark"] .event-category:not(.holiday-category) {
+  background:#11705F;
+  color:#F6F0E3
+}
+/* Informationen als eigenständiges Dashboard */
+.info-dashboard,.info-detail-view {
+  padding:10px 0 28px;
+  scroll-margin-top:105px
+}
+.dashboard-subtitle {
+  color:var(--muted);
+  font-size:15px
+}
+.info-tile-grid {
+  gap:14px;
+  margin:20px 0 28px
+}
+.info-tile {
+  min-width:0;
+  overflow:hidden;
+  transition:transform .18s ease,box-shadow .18s ease
+}
+.info-tile:active {
+  transform:scale(.98)
+}
+.info-tile:hover {
+  box-shadow:0 9px 24px rgba(20, 20, 20, .09)
+}
+.info-tile:focus-visible,.info-back:focus-visible {
+  outline:3px solid var(--blue);
+  outline-offset:3px
+}
+.tile-icon {
+  width:58px;
+  height:58px;
+  display:grid;
+  place-items:center;
+  border-radius:17px;
+  background:rgba(251, 248, 241, .56)
+}
+.tile-icon svg {
+  width:43px;
+  height:43px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+.tile-title {
+  font:800 16px/1.22 Inter,sans-serif;
+  max-width:100%;
+  overflow-wrap:anywhere
+}
+.tile-subtitle {
+  font-size:12px;
+  line-height:1.35;
+  opacity:.82;
+  max-width:100%
+}
+.tile-arrow {
+  position:absolute;
+  right:14px;
+  bottom:11px;
+  font-size:29px;
+  line-height:1;
+  opacity:.8
+}
+.tile-blue {
+  background:linear-gradient(145deg,#F6F0E3,#F6F0E3);
+  color:#11705F
+}
+.tile-green {
+  background:linear-gradient(145deg,#FBF8F1,#F6F0E3);
+  color:#11705F
+}
+.tile-yellow {
+  background:linear-gradient(145deg,#FBF8F1,#F6F0E3);
+  color:#F0705A
+}
+.tile-pink {
+  background:linear-gradient(145deg,#FBF8F1,#F6F0E3);
+  color:#F0705A
+}
+.tile-mint {
+  background:linear-gradient(145deg,#FBF8F1,#F6F0E3);
+  color:#11705F
+}
+.info-tile .tile-title {
+  color:#141414
+}
+.info-back {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--navy);
+  font:700 14px 'Inter',sans-serif;
+  cursor:pointer;
+  margin:0 0 16px
+}
+.info-back span {
+  font-size:24px;
+  line-height:16px
+}
+.info-detail-title {
+  font:800 25px/1.2 Inter,sans-serif;
+  color:var(--navy);
+  margin:0 0 18px
+}
+#info-detail-content .info-section-item {
+  display:block;
+  margin:0;
+  border:0;
+  background:transparent;
+  box-shadow:none
+}
+#info-detail-content .info-section-summary {
+  display:none
+}
+#info-detail-content .info-card {
+  border-radius:18px
+}
+#info-details-source {
+  display:none!important
+}
+@media(min-width:700px) {
+  .info-tile-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr))
+  }
+  .info-tile {
+    min-height:190px;
+    padding:22px
+  }
+}
+@media(max-width:380px) {
+  .info-tile-grid {
+    gap:10px
+  }
+  .info-tile {
+    min-height:158px;
+    padding:14px 12px;
+    border-radius:18px
+  }
+  .tile-icon {
+    width:50px;
+    height:50px
+  }
+  .tile-icon svg {
+    width:37px;
+    height:37px
+  }
+  .tile-title {
+    font-size:14px
+  }
+  .tile-subtitle {
+    font-size:11px
+  }
+}
+:root[data-theme="dark"] .info-tile {
+  filter:brightness(.78) saturate(.85)
+}
+/* Frischer, markanter Kopfbereich mit Schulfarben */
+.top {
+  height:88px;
+  padding:0 max(18px,calc((100vw - 1000px)/2));
+  background:linear-gradient(112deg,#FBF8F1 0%,#FBF8F1 62%,#FBF8F1 100%);
+  border-bottom:0;
+  box-shadow:0 5px 22px rgba(17, 112, 95, .10);
+  isolation:isolate
+}
+.top:before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:0;
+  right:0;
+  bottom:0;
+  height:9px;
+  background:linear-gradient(90deg,#11705F 0%,#11705F 45%,#FFE35C 100%);
+  clip-path:polygon(0 0,100% 0,100% 48%,78% 100%,54% 42%,30% 100%,0 45%)
+}
+.brand {
+  gap:0;
+  min-width:0
+}
+.brand .school-logo {
+  filter:drop-shadow(0 2px 2px rgba(20, 20, 20, .08))
+}
+.top-actions {
+  gap:9px
+}
+.top-actions>button,.secure-menu>summary {
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:50%;
+  background:#F6F0E3;
+  color:#11705F;
+  font-size:23px;
+  cursor:pointer;
+  box-shadow:0 3px 10px rgba(17, 112, 95, .10)
+}
+.secure-menu {
+  position:relative
+}
+.secure-menu>summary {
+  list-style:none
+}
+.secure-menu>summary::-webkit-details-marker {
+  display:none
+}
+.secure-menu>summary svg {
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+.top-actions>button {
+  background:#11705F;
+  color:#FBF8F1;
+  font-weight:700
+}
+.top-actions>button:hover,.secure-menu>summary:hover {
+  transform:translateY(-1px)
+}
+:root[data-theme="dark"] .top {
+  background:linear-gradient(112deg,#141414 0%,#141414 70%,#11705F 100%)
+}
+:root[data-theme="dark"] .top-actions>button,:root[data-theme="dark"] .secure-menu>summary {
+  background:#11705F;
+  color:#FBF8F1
+}
+@media(max-width:420px) {
+  .top {
+    height:78px;
+    padding:0 13px
+  }
+  .brand .school-logo {
+    width:130px;
+    height:58px
+  }
+  .top-actions {
+    gap:7px
+  }
+  .top-actions>button,.secure-menu>summary {
+    width:38px;
+    height:38px
+  }
+}
+/* Termine: grüne Tage mit Schulveranstaltungen, Ferien bleiben orange */
+.calendar-day.has-school-event {
+  background:#F6F0E3;
+  color:#11705F;
+  font-weight:900
+}
+.calendar-day.has-school-event:after {
+  background:#B79CF2
+}
+.calendar-day.selected.has-school-event {
+  background:var(--blue);
+  color:#FBF8F1
+}
+.calendar-day.selected.has-school-event:after {
+  background:#FBF8F1
+}
+:root[data-theme="dark"] .calendar-day.has-school-event {
+  background:#11705F;
+  color:#F6F0E3
+}
+:root[data-theme="dark"] .calendar-day.selected.has-school-event {
+  background:var(--blue);
+  color:#FBF8F1
+}
+/* Förderverein-Termine: blau zur klaren Unterscheidung von Schulterminen */
+.agenda-item.association-item {
+  background:#FBF8F1;
+  border-color:#F6F0E3;
+  border-left:4px solid #11705F
+}
+.agenda-date.association-date {
+  background:#F6F0E3;
+  color:#11705F
+}
+.event-category.association-category {
+  background:#F6F0E3;
+  color:#11705F
+}
+.calendar-day.has-association-event:after {
+  background:#11705F
+}
+:root[data-theme="dark"] .agenda-item.association-item {
+  background:#141414;
+  border-color:#11705F
+}
+:root[data-theme="dark"] .agenda-date.association-date,:root[data-theme="dark"] .event-category.association-category {
+  background:#11705F;
+  color:#F6F0E3
+}
+/* Blue background for calendar dates with Förderverein events */
+.calendar-day.has-association-event {
+  background:#F6F0E3;
+  color:#11705F;
+  font-weight:900
+}
+.calendar-day.has-association-event:after {
+  background:#11705F
+}
+.calendar-day.selected.has-association-event {
+  background:var(--blue);
+  color:#FBF8F1
+}
+.calendar-day.selected.has-association-event:after {
+  background:#FBF8F1
+}
+:root[data-theme="dark"] .calendar-day.has-association-event {
+  background:#11705F;
+  color:#F6F0E3
+}
+:root[data-theme="dark"] .calendar-day.selected.has-association-event {
+  background:var(--blue);
+  color:#FBF8F1
+}
+/* Betaversion label in the app header */
+.beta-label {
+  margin-left:auto;
+  margin-right:14px;
+  padding:5px 10px;
+  border:1px solid #FFE35C;
+  border-radius:999px;
+  background:#F6F0E3;
+  color:#11705F;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.02em;
+  white-space:nowrap
+}
+@media(max-width:420px) {
+  .beta-label {
+    font-size:10px;
+    padding:4px 7px;
+    margin-right:8px
+  }
+}
+/* Header spacing: keep Beta-Version clear of the action icons on phones */
+.top {
+  gap:8px
+}
+.brand {
+  min-width:0
+}
+.beta-label {
+  margin-left:auto;
+  margin-right:0
+}
+.top-actions {
+  gap:6px
+}
+@media(max-width:600px) {
+  .top {
+    padding-right:12px
+  }
+  .beta-label {
+    padding:4px 7px
+  }
+}
+@media(max-width:380px) {
+  .top {
+    padding-right:8px;
+    gap:5px
+  }
+  .school-logo {
+    width:36px;
+    height:36px;
+    flex-basis:36px
+  }
+  .top-actions {
+    gap:4px
+  }
+  .top-actions button,.secure-menu>summary {
+    width:36px;
+    height:36px
+  }
+  .beta-label {
+    padding:3px 5px;
+    letter-spacing:0
+  }
+}
+/* Header layout fix: reserve real horizontal space for logo, beta label and actions */
+.top {
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:8px!important;
+  padding-left:12px!important;
+  padding-right:12px!important
+}
+.brand {
+  min-width:0!important;
+  justify-content:flex-start!important
+}
+.brand .school-logo {
+  flex:0 1 auto!important;
+  object-fit:contain!important
+}
+.beta-label {
+  flex:0 0 auto!important;
+  font-size:10px!important;
+  padding:4px 7px!important
+}
+.top-actions {
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  transform:none!important;
+  flex:0 0 auto!important;
+  gap:5px!important
+}
+.top-actions>button,.top-actions>.secure-menu>summary {
+  height:40px!important
+}
+@media(max-width:380px) {
+  .top {
+    gap:5px!important;
+    padding-left:8px!important;
+    padding-right:8px!important
+  }
+  .brand .school-logo {
+    width:clamp(100px,31vw,116px)!important;
+    height:62px!important
+  }
+  .beta-label {
+    font-size:9px!important;
+    padding:3px 5px!important
+  }
+  .top-actions {
+    gap:4px!important
+  }
+  .top-actions>button,.top-actions>.secure-menu>summary {
+    width:36px!important;
+    height:36px!important
+  }
+}
+/* Mehrfachkategorien: geteilte Tagesfläche statt Vorrang einer Farbe */
+.calendar-day.has-holiday.has-school-event {
+  background:linear-gradient(135deg,#F6F0E3 0 50%,#F6F0E3 50% 100%);
+  color:#11705F
+}
+.calendar-day.selected.has-holiday.has-school-event {
+  background:var(--blue);
+  color:#FBF8F1
+}
+.calendar-day.selected.has-holiday.has-school-event:after {
+  background:#FBF8F1
+}
+.calendar-legend .association-legend i {
+  background:#11705F
+}
+/* Förderverein: aktuelle Teamübersicht */
+.fv-board-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin:0 0 16px
+}
+.fv-board-heading {
+  grid-column:1/-1;
+  margin:12px 0 2px;
+  font:800 15px Inter,sans-serif;
+  color:var(--ink)
+}
+.fv-board-person {
+  display:grid;
+  gap:3px;
+  padding:10px 11px;
+  background:var(--paper);
+  border-left:3px solid var(--purple)
+}
+.fv-board-person strong {
+  font:800 13px Inter,sans-serif;
+  color:var(--ink)
+}
+.fv-board-person span {
+  font-size:12px;
+  line-height:1.4;
+  color:var(--ink)
+}
+.fv-dynamic-intro {
+  font-size:15px!important;
+  font-weight:600;
+  color:var(--ink)!important
+}
+@media(max-width:420px) {
+  .fv-board-list {
+    grid-template-columns:1fr
+  }
+}
+/* =========================================================
+   FOERDERVEREIN HOEFINGEN — ZENTRALES APP-DESIGN-SYSTEM
+   CI Dezember 2026 | eine einzige Stylesheet-Quelle
+   ========================================================= */
+/* NAIV & DIGITAL — ein geschlossenes Designsystem nach dem Original-Moodboard */
+:root {
+  --coral:#F0705A;
+  --yellow:#FFE35C;
+  --lila:#B79CF2;
+  --paper:#F6F0E3;
+  --ink:#141414;
+  --line:rgba(20, 20, 20, .22);
+  color-scheme:light
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:88px
+}
+body {
+  margin:0;
+  padding:0 0 100px;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.45 Inter,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+[hidden] {
+  display:none!important
+}
+a {
+  color:inherit
+}
+button {
+  font:inherit;
+  color:inherit
+}
+.top {
+  position:sticky;
+  top:0;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:none
+}
+.brand {
+  text-decoration:none
+}
+.brand .school-logo {
+  object-fit:contain
+}
+.beta-label {
+  white-space:nowrap;
+  font:600 11px/1.2 Inter
+}
+.top-actions {
+  margin-left:auto
+}
+.top-actions>button,.top-actions>.secure-menu>summary {
+  display:grid;
+  place-items:center;
+  color:var(--ink);
+  cursor:pointer
+}
+.top-actions svg,.secure-menu summary svg {
+  height:25px;
+  fill:none;
+  stroke:var(--ink);
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+.secure-menu {
+  position:relative
+}
+.secure-menu summary {
+  list-style:none
+}
+.secure-menu summary::-webkit-details-marker {
+  display:none
+}
+.secure-panel {
+  position:absolute;
+  right:0;
+  top:50px;
+  z-index:40;
+  width:220px;
+  padding:14px;
+  background:var(--paper);
+  box-shadow:4px 4px 0 var(--ink);
+  display:grid;
+  gap:10px
+}
+.secure-panel a {
+  font-weight:600;
+  text-decoration:none
+}
+main {
+  width:min(100% - 40px,980px);
+  margin:24px auto 0
+}
+.welcome {
+  min-height:270px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  padding:34px 38px;
+  background:var(--yellow);
+  border:0;
+  border-radius:0;
+  box-shadow:none
+}
+.welcome-copy {
+  position:relative;
+  z-index:2;
+  width:66%;
+  max-width:620px
+}
+.welcome h1 {
+  margin:0;
+  color:var(--ink);
+  font:700 clamp(38px,6.1vw,68px)/.93 Fredoka,sans-serif;
+  letter-spacing:-1.8px;
+  text-transform:uppercase;
+  text-shadow:-3px 3px 0 var(--coral)
+}
+.welcome h1 em {
+  color:var(--ink);
+  font-style:normal
+}
+.welcome-signet {
+  position:absolute;
+  z-index:1;
+  right:5%;
+  top:5%;
+  height:90%;
+  width:35%;
+  overflow:visible
+}
+.section-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:16px;
+  margin:34px 0 16px
+}
+.section-kicker {
+  display:block;
+  margin-bottom:4px;
+  color:var(--ink);
+  font:700 12px/1.2 Inter;
+  letter-spacing:1.5px;
+  text-transform:uppercase
+}
+.section-head h2,.info-detail-title,.more-section h2 {
+  margin:0;
+  color:var(--ink);
+  font:700 clamp(30px,5vw,42px)/1 Fredoka,sans-serif;
+  letter-spacing:-.7px
+}
+.section-link {
+  display:inline-block;
+  padding-bottom:3px;
+  border-bottom:3px solid var(--coral);
+  color:var(--ink);
+  font:700 15px/1.2 Fredoka;
+  text-decoration:none;
+  white-space:nowrap
+}
+#status,.connection-hint {
+  padding:10px 0;
+  color:var(--ink);
+  font:16px Inter
+}
+.news-feed {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px
+}
+.news-feed article {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:var(--lila);
+  border:0;
+  border-radius:0;
+  box-shadow:none
+}
+.news-feed article:nth-child(3n+2) {
+  background:var(--paper)
+}
+.news-feed article:nth-child(3n) {
+  background:var(--coral)
+}
+.news-feed article.featured {
+  grid-column:span 2;
+  display:grid;
+  grid-template-columns:1fr 1fr
+}
+.news-feed article .news-image {
+  display:block;
+  width:100%;
+  height:170px;
+  object-fit:cover
+}
+.news-feed article.featured .news-image {
+  height:100%;
+  min-height:220px
+}
+.news-content {
+  padding:16px
+}
+.news-feed .meta {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+  font:600 13px Inter
+}
+.news-state {
+  display:inline-block;
+  padding:4px 9px;
+  border-radius:0;
+  color:var(--ink);
+  font:700 11px Inter
+}
+.news-content h3 {
+  margin:0 0 8px;
+  font:700 25px/1.05 Fredoka;
+  color:var(--ink)
+}
+.news-content p {
+  margin:0 0 12px;
+  font:15px/1.4 Inter;
+  color:var(--ink)
+}
+.news-content a {
+  align-self:flex-start;
+  border-bottom:2px solid var(--ink);
+  font:700 14px Fredoka;
+  text-decoration:none
+}
+.news-feed article.past {
+  opacity:.82
+}
+.install-help {
+  border-bottom:1px solid var(--ink)
+}
+.install-help summary {
+  font:600 15px Fredoka;
+  cursor:pointer
+}
+.install-help>div {
+  font:14px Inter
+}
+.info-dashboard,.info-detail-view,.more-section,.calendar-section {
+  padding:0 0 22px
+}
+.dashboard-subtitle {
+  margin:7px 0 0;
+  font:16px Inter
+}
+.info-tile-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px
+}
+.info-tile {
+  position:relative;
+  min-height:160px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:9px;
+  padding:15px 12px 17px;
+  background:var(--coral);
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  text-align:center;
+  cursor:pointer;
+  transition:transform .15s
+}
+.info-tile:nth-child(5n+2),.info-tile:nth-child(5n+4) {
+  background:var(--lila)
+}
+.info-tile:nth-child(5n+3) {
+  background:var(--yellow)
+}
+.info-tile:active {
+  transform:translateY(2px)
+}
+.info-tile:focus-visible {
+  outline:3px solid var(--ink);
+  outline-offset:3px
+}
+.info-tile .tile-icon {
+  width:68px;
+  height:72px;
+  display:grid;
+  place-items:center;
+  flex:0 0 auto
+}
+.info-tile .tile-icon svg {
+  width:100%;
+  height:100%;
+  overflow:visible
+}
+.info-tile .tile-title {
+  color:var(--ink);
+  font:700 clamp(15px,2.1vw,21px)/1.02 Fredoka,sans-serif;
+  letter-spacing:0;
+  text-transform:uppercase;
+  overflow-wrap:anywhere
+}
+.info-tile .tile-subtitle,.info-tile .tile-arrow {
+  display:none!important
+}
+.info-detail-view {
+  padding-top:16px
+}
+.info-back {
+  margin:0 0 18px;
+  padding:7px 12px;
+  border:0;
+  border-radius:0;
+  background:var(--yellow);
+  font:600 14px Fredoka
+}
+.info-detail-title {
+  margin-bottom:18px
+}
+#info-detail-content .info-card,#info-detail-content .foerderverein-card,#info-detail-content .schedule-card,#info-detail-content .schedule-item,#info-detail-content .document-item {
+  margin:0 0 12px;
+  padding:18px;
+  background:var(--paper);
+  border:0;
+  border-radius:0;
+  box-shadow:none
+}
+#info-detail-content .document-item:nth-child(3n+1) {
+  background:var(--coral)
+}
+#info-detail-content .document-item:nth-child(3n+2) {
+  background:var(--yellow)
+}
+#info-detail-content .document-item:nth-child(3n) {
+  background:var(--lila)
+}
+#info-detail-content h3 {
+  font:700 23px/1.1 Fredoka
+}
+#info-detail-content p,#info-detail-content li {
+  font:15px/1.5 Inter
+}
+.info-call {
+  display:inline-block;
+  margin:7px 8px 7px 0;
+  padding:9px 13px;
+  border:0;
+  border-radius:0;
+  background:var(--yellow);
+  color:var(--ink);
+  font:700 14px Fredoka;
+  text-decoration:none
+}
+.more-links {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px
+}
+.more-link {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px;
+  background:var(--lila);
+  border:0;
+  border-radius:0;
+  text-decoration:none
+}
+.more-link:nth-child(2n) {
+  background:var(--coral)
+}
+.more-symbol {
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  flex:0 0 auto
+}
+.more-symbol svg {
+  width:100%;
+  height:100%
+}
+.more-link b {
+  display:block;
+  font:700 19px Fredoka
+}
+.more-link small {
+  display:block;
+  font:13px Inter
+}
+.more-arrow {
+  margin-left:auto;
+  font:700 24px Fredoka
+}
+.settings-card {
+  margin-top:18px;
+  padding:18px;
+  background:var(--paper);
+  border:1px solid var(--ink);
+  border-radius:0;
+  box-shadow:none
+}
+.settings-card h3 {
+  margin:0 0 12px;
+  font:700 23px Fredoka
+}
+.setting-group {
+  padding:12px 0;
+  border-top:1px solid var(--line)
+}
+.setting-group p {
+  margin:4px 0 10px;
+  font:14px Inter
+}
+.setting-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px
+}
+.setting-option {
+  padding:8px 12px;
+  background:var(--yellow);
+  border:0;
+  border-radius:0;
+  font:600 13px Fredoka
+}
+.setting-option.active {
+  background:var(--lila)
+}
+.setting-doodle {
+  font:700 17px Fredoka;
+  color:var(--ink)
+}
+.calendar-view-switch {
+  width:max-content;
+  display:flex;
+  gap:5px;
+  margin:12px 0 22px;
+  padding:5px;
+  background:var(--paper);
+  border:1.5px solid var(--ink);
+  border-radius:999px
+}
+.view-choice {
+  min-width:112px;
+  padding:10px 18px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  font:600 17px Fredoka;
+  cursor:pointer
+}
+.view-choice.active {
+  background:var(--lila);
+  color:var(--ink)
+}
+.calendar-card {
+  padding:18px;
+  background:var(--paper);
+  border:0;
+  border-radius:0;
+  box-shadow:none
+}
+.calendar-toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px
+}
+.calendar-toolbar h3 {
+  margin:0;
+  font:700 24px Fredoka
+}
+.calendar-toolbar button {
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:50%;
+  background:var(--yellow);
+  font:700 25px Fredoka
+}
+.calendar-toolbar button svg {
+  width:30px;
+  height:30px;
+  display:block
+}
+.calendar-weekdays,.calendar-days {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px
+}
+.calendar-weekdays {
+  margin-bottom:7px;
+  text-align:center;
+  font:700 12px Inter
+}
+.calendar-day {
+  position:relative;
+  min-height:40px;
+  padding:5px 0;
+  border:0;
+  border-radius:0;
+  background:var(--paper);
+  font:600 14px Inter;
+  cursor:pointer
+}
+.calendar-day.outside {
+  opacity:.32
+}
+.calendar-day.today {
+  outline:2px solid var(--ink);
+  outline-offset:-2px
+}
+.calendar-day.has-event,.calendar-day.has-school-event {
+  background:var(--coral)!important
+}
+.calendar-day.has-holiday {
+  background:var(--yellow)!important
+}
+.calendar-day.has-association-event {
+  background:var(--lila)!important
+}
+.calendar-day.has-holiday.has-school-event {
+  background:linear-gradient(135deg,var(--yellow) 0 50%,var(--coral) 50% 100%)!important
+}
+.calendar-day.selected.has-holiday.has-school-event {
+  background:var(--lila)!important
+}
+.calendar-day.selected {
+  box-shadow:inset 0 0 0 2px var(--ink)
+}
+.calendar-legend {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  margin-top:16px;
+  font:13px Inter
+}
+.calendar-legend span {
+  display:inline-flex;
+  align-items:center;
+  gap:6px
+}
+.calendar-legend i {
+  width:12px;
+  height:12px;
+  display:inline-block;
+  border-radius:50%;
+  background:var(--coral)
+}
+.calendar-legend .holiday-legend i {
+  background:var(--yellow)
+}
+.calendar-legend .association-legend i {
+  background:var(--lila)
+}
+.calendar-legend small {
+  margin-left:auto;
+  font:12px Inter
+}
+.calendar-agenda {
+  margin-top:22px
+}
+.agenda-heading h3 {
+  margin:0 0 14px;
+  font:700 29px/1.05 Fredoka
+}
+#agenda-list {
+  gap:12px
+}
+.agenda-item {
+  position:relative;
+  box-shadow:none
+}
+.agenda-item.holiday-item {
+  background:var(--yellow)
+}
+.agenda-item.association-item {
+  background:var(--lila)
+}
+.agenda-date {
+  min-height:76px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  background:var(--paper);
+  border:0;
+  border-radius:0;
+  color:var(--ink)
+}
+.agenda-date b {
+  font:700 29px/1 Fredoka
+}
+.agenda-date small {
+  text-transform:uppercase
+}
+.agenda-item strong {
+  margin-bottom:6px;
+  font:700 22px/1.08 Fredoka
+}
+.event-category {
+  display:inline-block;
+  margin:0 0 6px;
+  padding:4px 9px;
+  background:var(--paper);
+  border:0;
+  border-radius:0;
+  font:600 12px Fredoka
+}
+.event-category.holiday-category {
+  background:var(--yellow)
+}
+.event-category.association-category {
+  background:var(--lila)
+}
+.agenda-item p {
+  font:14px/1.35 Inter
+}
+.agenda-doodle {
+  align-self:center
+}
+.agenda-doodle svg {
+  overflow:visible
+}
+.calendar-empty,.calendar-loading {
+  padding:18px;
+  background:var(--yellow);
+  font:15px Inter
+}
+nav[aria-label="Hauptnavigation"] {
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:25;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
+  padding:8px max(12px,calc((100vw - 620px)/2)) max(8px,env(safe-area-inset-bottom));
+  background:var(--paper);
+  border-top:2px solid var(--ink);
+  box-shadow:none
+}
