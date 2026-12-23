@@ -2691,3 +2691,7 @@ body.pacman-open #pacman-game .pacman-actions{display:flex!important;flex-wrap:n
 body.pacman-open #pacman-game .pacman-actions button,body.pacman-open #pacman-game .pacman-back{min-width:0!important;min-height:38px!important;padding:7px 12px!important;font-size:12px!important;white-space:nowrap!important}
 body.pacman-open #pacman-game .pacman-controls,body.pacman-open #pacman-game .pacman-help{display:none!important}
 @media(max-height:620px){body.pacman-open #pacman-game{gap:4px!important;padding-top:calc(env(safe-area-inset-top) + 4px)!important;padding-bottom:calc(env(safe-area-inset-bottom) + 4px)!important}body.pacman-open #pacman-game .pacman-heading p{display:none!important}body.pacman-open #pacman-game .pacman-heading img{width:30px!important;height:30px!important}body.pacman-open #pacman-game .pacman-scorebar>div{padding:3px!important}body.pacman-open #pacman-game .pacman-actions button{min-height:34px!important}}
+
+/* Build 144 – eigens gestaltetes Ö-Pacman-Spielsymbol im Mehr-Menü */
+.pacman-launch-symbol{display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+.pacman-launch-symbol .pacman-launch-icon{position:static!important;display:block!important;width:100%!important;height:100%!important;max-width:76px!important;max-height:76px!important;object-fit:contain!important}
