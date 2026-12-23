@@ -1617,3 +1617,35 @@ body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search
   .welcome .welcome-logo{width:82%!important;max-height:48px!important}
   .welcome .welcome-headline{font-size:clamp(20px,5.8vw,28px)!important;overflow-wrap:anywhere}
 }
+
+
+/* Build 116 – lower hero card height and expose patterned area above it */
+.welcome{
+  padding:78px 0 34px!important;
+  min-height:0!important;
+  height:auto!important;
+}
+.welcome-pattern-image{
+  position:absolute!important;
+  inset:0!important;
+  background-size:600px 400px!important;
+}
+.welcome .welcome-frame{
+  padding:17px 18px!important;
+  gap:20px!important;
+  min-height:0!important;
+  height:auto!important;
+}
+.welcome .welcome-logo{
+  max-height:52px!important;
+}
+.welcome .welcome-headline{
+  line-height:1!important;
+  margin:0!important;
+}
+@media(max-width:600px){
+  .welcome{padding:48px 0 22px!important}
+  .welcome .welcome-frame{padding:14px 8px!important;gap:14px!important}
+  .welcome .welcome-logo{max-height:42px!important}
+  .welcome-pattern-image{background-size:360px 240px!important}
+}
