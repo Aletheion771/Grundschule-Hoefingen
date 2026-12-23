@@ -23,7 +23,7 @@ const appBundle = (await Promise.all(appSources.map(file => readFile(path.join(r
 await writeFile(path.join(root, 'app.js'), appBundle, 'utf8');
 const excluded = new Set([
   '.git', 'android', 'ios', 'node_modules', 'scripts', 'www',
-  'package.json', 'package-lock.json', 'capacitor.config.ts', 'push-entry.js', '.gitignore'
+  'package.json', 'package-lock.json', 'capacitor.config.ts', 'push-entry.js', '.gitignore', 'app'
 ]);
 
 await rm(output, { recursive: true, force: true });
