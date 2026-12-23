@@ -1969,3 +1969,220 @@ header.top>.top-actions>.secure-menu>summary {
     min-height:40px!important;
   }
 }
+
+
+/* Build 124 – Favoritenseite: ruhige Typografie, feine Flächen, keine schweren Rahmen */
+#favorites.favorites-section {
+  max-width:1000px!important;
+  margin:0 auto!important;
+  padding:0 28px 34px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#141414!important;
+  font-family:Inter,Arial,sans-serif!important;
+}
+#favorites .section-head {
+  align-items:center!important;
+  gap:14px!important;
+  margin:28px 0 14px!important;
+}
+#favorites .section-head h2 {
+  margin:0!important;
+  color:#141414!important;
+  font-family:"Hoefingen Hand",Inter,sans-serif!important;
+  font-size:clamp(34px,8vw,48px)!important;
+  font-weight:400!important;
+  line-height:1.04!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+#favorites .section-kicker {
+  margin:0 0 7px!important;
+  color:#141414!important;
+  font:400 14px/1.2 "Hoefingen Hand",Inter,sans-serif!important;
+  letter-spacing:.04em!important;
+  text-transform:none!important;
+}
+#favorites .favorites-intro {
+  margin:0 0 20px!important;
+  color:#292929!important;
+  font:400 16px/1.55 Inter,Arial,sans-serif!important;
+}
+#favorites .section-link {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  min-height:36px!important;
+  padding:5px 0 5px 10px!important;
+  border:0!important;
+  border-bottom:1px solid #E27662!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#141414!important;
+  font:600 14px/1.2 Inter,Arial,sans-serif!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+  white-space:nowrap!important;
+}
+#favorites .section-link::before {
+  content:"←";
+  font-size:16px;
+  font-weight:400;
+}
+#favorites .favorites-filters {
+  display:flex!important;
+  gap:8px!important;
+  flex-wrap:wrap!important;
+  margin:0 0 18px!important;
+}
+#favorites .favorites-filters button {
+  min-height:38px!important;
+  padding:8px 14px!important;
+  border:1px solid #D8D1C4!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#242424!important;
+  font:500 13px/1.2 Inter,Arial,sans-serif!important;
+  box-shadow:none!important;
+}
+#favorites .favorites-filters button.active {
+  border-color:#FFE35C!important;
+  background:#FFE35C!important;
+  color:#141414!important;
+  font-weight:700!important;
+}
+#favorites .favorites-list {
+  display:grid!important;
+  gap:12px!important;
+}
+#favorites .favorite-card {
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:52px minmax(0,1fr) 34px!important;
+  grid-template-rows:auto auto auto!important;
+  align-items:center!important;
+  gap:5px 14px!important;
+  min-width:0!important;
+  padding:16px 16px 16px 14px!important;
+  border:0!important;
+  border-left:3px solid #B79CF2!important;
+  border-radius:0!important;
+  background:#FBF8F0!important;
+  color:#141414!important;
+  box-shadow:0 2px 8px rgba(20,20,20,.055)!important;
+}
+#favorites .favorite-card:nth-child(3n+2) {border-left-color:#FFE35C!important}
+#favorites .favorite-card:nth-child(3n) {border-left-color:#E27662!important}
+#favorites .favorite-card-icon {
+  grid-column:1!important;
+  grid-row:1 / span 3!important;
+  width:44px!important;
+  height:44px!important;
+  padding:8px!important;
+  background:#F3EEDF!important;
+  object-fit:contain!important;
+}
+#favorites .favorite-card .favorite-kind {
+  grid-column:2!important;
+  grid-row:1!important;
+  margin:0!important;
+  color:#555!important;
+  font:500 11px/1.2 Inter,Arial,sans-serif!important;
+  letter-spacing:.08em!important;
+  text-transform:uppercase!important;
+}
+#favorites .favorite-card b {
+  grid-column:2!important;
+  grid-row:2!important;
+  min-width:0!important;
+  color:#141414!important;
+  font:600 16px/1.35 Inter,Arial,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+  overflow-wrap:anywhere!important;
+}
+#favorites .favorite-card small {
+  grid-column:2!important;
+  grid-row:3!important;
+  color:#555!important;
+  font:400 13px/1.4 Inter,Arial,sans-serif!important;
+}
+#favorites .favorite-card .favorite-toggle {
+  grid-column:3!important;
+  grid-row:1 / span 2!important;
+  align-self:center!important;
+  justify-self:end!important;
+  width:30px!important;
+  height:30px!important;
+  color:#A78BE5!important;
+  font-size:21px!important;
+}
+#favorites .favorite-card .favorite-open {
+  grid-column:2!important;
+  grid-row:4!important;
+  justify-self:start!important;
+  min-height:30px!important;
+  margin-top:7px!important;
+  padding:5px 0!important;
+  border:0!important;
+  border-bottom:1px solid #D8D1C4!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#315F53!important;
+  font:600 13px/1.2 Inter,Arial,sans-serif!important;
+  box-shadow:none!important;
+}
+#favorites .favorite-card .favorite-open::after {
+  content:" →";
+  font-weight:400;
+}
+#favorites .favorites-empty {
+  padding:20px 0!important;
+  color:#555!important;
+  font:400 14px/1.55 Inter,Arial,sans-serif!important;
+}
+@media(max-width:600px) {
+  #favorites.favorites-section {
+    padding:0 16px 28px!important;
+  }
+  #favorites .section-head {
+    margin:24px 0 12px!important;
+    align-items:center!important;
+  }
+  #favorites .section-head h2 {
+    font-size:clamp(32px,9vw,42px)!important;
+  }
+  #favorites .section-link {
+    font-size:13px!important;
+  }
+  #favorites .favorites-intro {
+    margin-bottom:18px!important;
+    font-size:15px!important;
+  }
+  #favorites .favorites-filters {
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:6px!important;
+  }
+  #favorites .favorites-filters button {
+    min-width:0!important;
+    min-height:40px!important;
+    padding:8px 3px!important;
+    font-size:12px!important;
+  }
+  #favorites .favorite-card {
+    grid-template-columns:44px minmax(0,1fr) 30px!important;
+    gap:5px 10px!important;
+    padding:13px 11px!important;
+  }
+  #favorites .favorite-card-icon {
+    width:40px!important;
+    height:40px!important;
+    padding:7px!important;
+  }
+  #favorites .favorite-card b {
+    font-size:15px!important;
+  }
+}
