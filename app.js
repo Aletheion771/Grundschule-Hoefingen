@@ -357,14 +357,43 @@ function renderCalendar(){
  if(!items.length){const p=document.createElement('p');p.className='calendar-empty';p.textContent=calendarState.loaded?(calendarState.view==='list'?'Aktuell sind keine zukünftigen Termine hinterlegt.':'Für diesen Monat sind keine Termine hinterlegt.'):'Termine werden geladen …';agenda.append(p)}
  for(const e of items){const row=document.createElement('div'),dateBox=document.createElement('div'),body=document.createElement('div'),num=document.createElement('b'),mon=document.createElement('small'),title=document.createElement('strong'),desc=document.createElement('p');row.className='agenda-item';if(e.category==='Ferien')row.classList.add('holiday-item');if(e.category==='Förderverein')row.classList.add('association-item');if(e.category==='Betreuung')row.classList.add('care-item');if(e.category==='Schließtag')row.classList.add('closed-item');dateBox.className='agenda-date';if(e.category==='Ferien')dateBox.classList.add('holiday-date');if(e.category==='Förderverein')dateBox.classList.add('association-date');num.textContent=e.start.getDate()+(dayKey(e.end)!==dayKey(e.start)?'–'+e.end.getDate():'');mon.textContent=months[e.start.getMonth()].slice(0,3);dateBox.append(num,mon);title.textContent=e.title;desc.textContent=e.start.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long'})+(dayKey(e.end)!==dayKey(e.start)?' – '+e.end.toLocaleDateString('de-DE',{day:'2-digit',month:'long'}):'');if(e.category){const cat=document.createElement('span');cat.className='event-category'+(e.category==='Ferien'?' holiday-category':e.category==='Förderverein'?' association-category':e.category==='Betreuung'?' care-category':'');cat.textContent=e.category;body.append(title,cat,desc)}else body.append(title,desc);const addWrap=document.createElement('div');addWrap.className='event-calendar-actions';const addBtn=document.createElement('button');addBtn.type='button';addBtn.className='add-calendar-button';addBtn.textContent='＋ Zum Kalender hinzufügen';addBtn.setAttribute('aria-expanded','false');const addOptions=document.createElement('div');addOptions.className='event-calendar-options';addOptions.hidden=true;const icsLink=document.createElement('button');icsLink.type='button';icsLink.textContent='Apple Kalender / Outlook';icsLink.addEventListener('click',()=>downloadEventIcs(e));const googleLink=document.createElement('a');googleLink.href=googleCalendarUrl(e);googleLink.target='_blank';googleLink.rel='noopener';googleLink.textContent='Google Kalender';addOptions.append(icsLink,googleLink);addBtn.addEventListener('click',()=>{const open=addOptions.hidden;addOptions.hidden=!open;addBtn.setAttribute('aria-expanded',String(open));addBtn.textContent=open?'− Kalenderoptionen schließen':'＋ Zum Kalender hinzufügen'});addWrap.append(addBtn,addOptions);body.append(addWrap);const doodle=document.createElement('span');doodle.className='agenda-doodle';doodle.setAttribute('aria-hidden','true');doodle.innerHTML=e.category==='Ferien'?'<svg viewBox="0 0 64 64"><path d="M32 5l2 9m15-3-5 8m14 7-10 2m9 15-10-2m-5 16-4-9m-17 9 3-10M6 43l10-4M5 25l10 3m1-16 6 8" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="15" fill="#F1705A" stroke="#141414" stroke-width="3.5"/></svg>':e.category==='Förderverein'?'<svg viewBox="0 0 64 64"><path d="M32 54Q26 48 16 39Q6 28 15 18Q24 9 32 22Q41 9 50 18Q59 29 47 40Z" fill="#F1705A" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/></svg>':e.category==='Betreuung'?'<svg viewBox="0 0 64 64"><path d="M32 54Q26 48 16 39Q6 28 15 18Q24 9 32 22Q41 9 50 18Q59 29 47 40Z" fill="#B89CF1" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 64 64"><path d="M38 10Q40 7 44 8L44 43Q44 51 35 54Q26 57 25 49Q24 41 34 38Q38 37 40 39L40 20L56 16L56 36Q56 44 47 47Q39 49 38 43Z" fill="#F6F0E2" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/><path d="M39 21l16-4" stroke="#B89CF1" stroke-width="4" stroke-linecap="round"/></svg>';row.append(dateBox,body,doodle);row.append(favoriteButton({type:'event',id:dayKey(e.start)+'|'+dayKey(e.end)+'|'+e.title,title:e.title,subtitle:e.start.toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'})+(e.category?' · '+e.category:''),dateKey:dayKey(e.start)}));agenda.append(row)}
 }
+
+function renderHomeUpcoming(){
+ const host=document.querySelector('#home-upcoming-list');if(!host)return;
+ if(!calendarState.loaded){
+  host.innerHTML='<p class="home-events-loading">Termine werden geladen …</p>';return;
+ }
+ const today=new Date();today.setHours(0,0,0,0);
+ const upcoming=calendarState.events.filter(e=>e.end>=today).sort((a,b)=>a.start-b.start).slice(0,3);
+ host.replaceChildren();
+ if(!upcoming.length){const p=document.createElement('p');p.className='home-events-loading';p.textContent='Aktuell sind keine kommenden Termine hinterlegt.';host.append(p);return}
+ for(const e of upcoming){
+  const row=document.createElement('article');row.className='home-event';
+  if(e.category==='Ferien')row.classList.add('home-event-holiday');
+  if(e.category==='Förderverein')row.classList.add('home-event-association');
+  const dateBox=document.createElement('div');dateBox.className='home-event-date';
+  const dateStart=document.createElement('strong');dateStart.textContent=e.start.toLocaleDateString('de-DE',{day:'2-digit'});
+  const dateMonth=document.createElement('small');dateMonth.textContent=e.start.toLocaleDateString('de-DE',{month:'short'});
+  dateBox.append(dateStart,dateMonth);
+  const detail=document.createElement('div');detail.className='home-event-detail';
+  const title=document.createElement('strong');title.textContent=e.title;
+  const meta=document.createElement('small');
+  meta.textContent=e.start.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'long'})+(dayKey(e.end)!==dayKey(e.start)?' – '+e.end.toLocaleDateString('de-DE',{day:'2-digit',month:'long'}):'')+(e.category?' · '+e.category:'');
+  detail.append(title,meta);row.append(dateBox,detail);
+  row.append(favoriteButton({type:'event',id:dayKey(e.start)+'|'+dayKey(e.end)+'|'+e.title,title:e.title,subtitle:e.start.toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'})+(e.category?' · '+e.category:''),dateKey:dayKey(e.start)}));
+  host.append(row);
+ }
+}
 async function loadSchoolCalendar(force=false){
  const target=document.querySelector('#agenda-list');if(!target||calendarState.loading)return;if(calendarState.loaded&&!force)return;calendarState.loading=true;target.innerHTML='<p class="calendar-loading">Termine werden von der Schulhomepage geladen …</p>';
- try{const feed=await getSchoolJson(appFeedUrl,'app-feed',force);const calendar=feed?.calendar;if(!calendar?.content?.rendered)throw Error('Terminseite fehlt im App-Feed');const pageEvents=parseSchoolEvents(calendar.content.rendered);const preserved=calendarState.events||[];const merged=[...preserved,...pageEvents,...officialCareEvents(),...foerdervereinEvents()];const unique=new Map();for(const e of merged)unique.set(dayKey(e.start)+'|'+dayKey(e.end)+'|'+e.title,e);calendarState.events=[...unique.values()].sort((a,b)=>a.start-b.start);if(!calendarState.events.length)throw Error('Keine Termine erkannt');calendarState.loaded=true;renderCalendar()}catch(e){calendarState.loaded=false;renderCalendar();target.innerHTML='<p class="calendar-empty">Die Termine konnten nicht automatisch eingelesen werden. Bitte nutze die <a href="https://grundschule-hoefingen.de/termine/" target="_blank" rel="noopener">offizielle Terminübersicht</a>.</p>'}finally{calendarState.loading=false}
+ try{const feed=await getSchoolJson(appFeedUrl,'app-feed',force);const calendar=feed?.calendar;if(!calendar?.content?.rendered)throw Error('Terminseite fehlt im App-Feed');const pageEvents=parseSchoolEvents(calendar.content.rendered);const preserved=calendarState.events||[];const merged=[...preserved,...pageEvents,...officialCareEvents(),...foerdervereinEvents()];const unique=new Map();for(const e of merged)unique.set(dayKey(e.start)+'|'+dayKey(e.end)+'|'+e.title,e);calendarState.events=[...unique.values()].sort((a,b)=>a.start-b.start);if(!calendarState.events.length)throw Error('Keine Termine erkannt');calendarState.loaded=true;renderCalendar();renderHomeUpcoming()}catch(e){calendarState.loaded=false;renderCalendar();target.innerHTML='<p class="calendar-empty">Die Termine konnten nicht automatisch eingelesen werden. Bitte nutze die <a href="https://grundschule-hoefingen.de/termine/" target="_blank" rel="noopener">offizielle Terminübersicht</a>.</p>'}finally{calendarState.loading=false;if(!calendarState.loaded)renderHomeUpcoming()}
 }
 document.querySelectorAll('.view-choice').forEach(button=>button.addEventListener('click',()=>{calendarState.view=button.dataset.view;document.querySelectorAll('.view-choice').forEach(b=>b.classList.toggle('active',b===button));document.querySelector('#calendar-month-view').hidden=calendarState.view!=='month';renderCalendar()}));
 document.querySelector('#month-prev')?.addEventListener('click',()=>{calendarState.month=new Date(calendarState.month.getFullYear(),calendarState.month.getMonth()-1,1);calendarState.selected=new Date(calendarState.month);renderCalendar()});
 document.querySelector('#month-next')?.addEventListener('click',()=>{calendarState.month=new Date(calendarState.month.getFullYear(),calendarState.month.getMonth()+1,1);calendarState.selected=new Date(calendarState.month);renderCalendar()});
 renderCalendar();
+renderHomeUpcoming();
+loadSchoolCalendar();
 /* ==========================================================
  * 5. Ansichten und Hauptnavigation
  * ========================================================== */
@@ -388,6 +417,12 @@ document.querySelectorAll('a[href="#calendar"]').forEach(a=>a.addEventListener('
 document.querySelector('nav a[href="#"]').addEventListener('click',e=>{e.preventDefault();closeNewsDetail(false);showHomeContent(true);closeCalendar();closeInfoViews();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'));window.scrollTo({top:0,behavior:'smooth'})});
 
 
+
+/* Schnellzugriffe der Startseite */
+document.querySelectorAll('[data-home-info]').forEach(button=>{
+ button.addEventListener('click',()=>{const id=button.dataset.homeInfo;const titles={krankmeldung:'Krankmeldung & Beurlaubung','betreuung-info':'Schulkindbetreuung','formulare-info':'Formulare'};openInfoDetail(id,titles[id]||'Schulinformation')});
+});
+document.querySelectorAll('[data-home-calendar]').forEach(button=>button.addEventListener('click',openCalendar));
 /* ==========================================================
  * 6. Mehr-Bereich, Übersetzungen und Erscheinungsbild
  * ========================================================== */
