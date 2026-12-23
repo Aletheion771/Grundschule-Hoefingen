@@ -2989,3 +2989,22 @@ body :is(.welcome-subline,.fv-redesign .fv-ci-hero p){
  object-fit:contain!important;object-position:center!important;
  overflow:visible!important;
 }
+
+
+/* Build 159 – Ö-Signet mit festem Original-Seitenverhältnis statt gestreckter Bildhöhe */
+#info-dashboard .info-group .info-tile.info-tile-foerderverein .tile-icon{
+ width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;
+ flex:0 0 88px!important;padding:8px!important;box-sizing:border-box!important;
+ display:grid!important;place-items:center!important;
+ overflow:hidden!important;background:rgba(251,248,241,.56)!important;
+ border-radius:17px!important;
+}
+#info-dashboard .info-group .info-tile.info-tile-foerderverein .tile-icon img{
+ display:block!important;
+ width:44px!important;height:70px!important;
+ min-width:44px!important;min-height:70px!important;
+ max-width:44px!important;max-height:70px!important;
+ aspect-ratio:44.43 / 70.87!important;
+ object-fit:contain!important;object-position:center!important;
+ margin:auto!important;transform:none!important;
+}
