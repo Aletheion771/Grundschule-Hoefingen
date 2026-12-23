@@ -2,7 +2,7 @@
  * 5. Ansichten und Hauptnavigation
  * ========================================================== */
 const welcomeSection=document.querySelector('.welcome'),newsSection=document.querySelector('#news'),homeDashboard=document.querySelector('#home-dashboard');
-function showHomeContent(show){if(welcomeSection)welcomeSection.hidden=!show;if(newsSection)newsSection.hidden=!show;if(homeDashboard)homeDashboard.hidden=!show}
+function showHomeContent(show){if(welcomeSection)welcomeSection.hidden=!show;if(newsSection)newsSection.hidden=!show;if(homeDashboard)homeDashboard.hidden=!show;if(show)closeAllNews()}
 const infoDashboard=document.querySelector('#info-dashboard'),infoDetailView=document.querySelector('#info-detail-view'),infoDetailContent=document.querySelector('#info-detail-content');
 function closeInfoViews(){const current=infoDetailContent?.querySelector('.info-section-item');if(current){current.open=false;document.querySelector('#info-details-source').append(current)}if(infoDashboard)infoDashboard.hidden=true;if(infoDetailView)infoDetailView.hidden=true}
 function openInfoDashboard(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=false;ensureSchoolInfoLoaded();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));requestAnimationFrame(()=>infoDashboard.scrollIntoView({behavior:'smooth',block:'start'}))}
@@ -27,3 +27,6 @@ document.querySelectorAll('[data-home-info]').forEach(button=>{
  button.addEventListener('click',()=>{const id=button.dataset.homeInfo;const titles={krankmeldung:'Krankmeldung & Beurlaubung','betreuung-info':'Schulkindbetreuung','formulare-info':'Formulare'};openInfoDetail(id,titles[id]||'Schulinformation')});
 });
 document.querySelectorAll('[data-home-calendar]').forEach(button=>button.addEventListener('click',openCalendar));
+
+// Die Meldungsübersicht ist eine eigenständige Ansicht und wird beim Wechsel der Hauptnavigation geschlossen.
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',closeAllNews));
