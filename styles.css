@@ -13,7 +13,7 @@
   --yellow:#FFE35C;
   --lila:#B79CF2;
   --tanne:#11705F;
-  --paper:#FBF8F1;
+  --paper:#F6F0E3;
   --white:#FBF8F1;
   --ink:#141414;
   --line:#F6F0E3;
@@ -7097,3 +7097,5 @@ main .welcome h1.welcome-headline{
 /* Build 86 – Original-CI-Icons aus den Uploads */
 .nav-doodle img{display:block;width:100%;height:100%;object-fit:contain}
 .nav-house img,.nav-calendar img,.nav-bubble img{width:100%;height:100%}
+
+.care-icon img{display:block;width:100%;height:100%;object-fit:contain}
