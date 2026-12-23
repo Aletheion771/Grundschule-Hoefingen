@@ -837,13 +837,6 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
     ['sprechblase','Sprechblase','sprechblase.svg','ornament'],
     ['stift','Stift','stift.svg','ornament'],
     ['wolke','Wolke','wolke.svg','ornament'],
-    ['logo-signet-standard','Logo-Signet','logo-signet-standard.svg','logo'],
-    ['logo-signet-auf-lila','Logo auf Lila','logo-signet-auf-lila.svg','logo'],
-    ['logo-signet-auf-tanne','Logo auf Tanne','logo-signet-auf-tanne.svg','logo'],
-    ['logo-signet-auf-tinte','Logo auf Tinte','logo-signet-auf-tinte.svg','logo'],
-    ['wortmarke-standard','Wortmarke','wortmarke-standard.svg','logo'],
-    ['wortmarke-hell-auf-dunkel','Wortmarke hell','wortmarke-hell-auf-dunkel.svg','logo'],
-    ['signet','Signet','signet.svg','logo']
   ];
   const delays={easy:1400,medium:950,hard:550};
   const difficultyNames={easy:'Leicht',medium:'Mittel',hard:'Knifflig'};
