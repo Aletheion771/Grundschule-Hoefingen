@@ -22,11 +22,13 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Check JavaScript syntax
-        run: |
-          node --check app.js
-          node --check push-entry.js
+        run: node --check push-entry.js
       - name: Build web app
         run: npm run build
+      - name: Verify app bundle matches source modules
+        run: npm run check:bundle
+      - name: Check generated JavaScript syntax
+        run: node --check app.js
       - name: Verify build output
         run: |
           test -s www/index.html
