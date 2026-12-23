@@ -190,6 +190,7 @@
 </section> <!-- Ende Ö-Memory: Pacman und Kalender sind eigenständige Ansichten. -->
 <section id="pacman-game" class="pacman-section" hidden aria-labelledby="pacman-title">
  <div class="pacman-heading"><div><span class="section-kicker">SPIEL & SPASS · Ö-LAB</span><h2 id="pacman-title">Ö-PACMAN</h2><p>Sammle alle Funkelsterne und pass auf die Ö-Figuren auf!</p></div><img src="./assets/ci/oe-jubel.svg" alt="Jubelndes Ö-Maskottchen"></div>
+ <div class="pacman-speed-row"><label for="pacman-speed">SPIELTEMPO</label><select id="pacman-speed" aria-label="Spielgeschwindigkeit"><option value="600" selected>Langsam</option><option value="420">Normal</option><option value="280">Schnell</option></select></div>
  <div class="pacman-scorebar" aria-live="polite"><div><small>PUNKTE</small><strong id="pacman-score">0</strong></div><div><small>LEBEN</small><strong id="pacman-lives">♥ ♥ ♥</strong></div><div><small>REKORD</small><strong id="pacman-best">0</strong></div></div>
  <div class="pacman-board-wrap"><canvas id="pacman-board" width="450" height="390" role="img" aria-label="Ö-Pacman-Labyrinth"></canvas></div>
  <p id="pacman-status" class="pacman-status" role="status" aria-live="polite">Tippe auf Start und sammle alle Sterne!</p>
