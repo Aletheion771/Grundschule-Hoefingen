@@ -1649,3 +1649,24 @@ body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search
   .welcome .welcome-logo{max-height:42px!important}
   .welcome-pattern-image{background-size:360px 240px!important}
 }
+
+
+/* Build 117 – Startseite: Favoriten direkt erreichbar, Installationshinweis entfernt */
+.home-upcoming{
+  background:#FFE35C!important;
+  color:#141414!important;
+}
+.home-upcoming :is(h2,.section-kicker,.home-event,.home-event strong,.home-event small,.home-events-loading){
+  color:#141414!important;
+}
+.home-favorites-link{
+  display:flex!important;
+  width:100%;
+  box-sizing:border-box;
+  margin-top:10px!important;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none!important;
+  color:#141414!important;
+}
+.home-favorites-link :is(span){color:#141414!important}
