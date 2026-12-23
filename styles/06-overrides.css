@@ -2186,3 +2186,46 @@ header.top>.top-actions>.secure-menu>summary {
     font-size:15px!important;
   }
 }
+
+
+/* Build 125 – Favoriten nur über den Startseiten-Link, nicht zusätzlich unter Mehr */
+#more .more-links-primary [data-open-favorites] {display:none!important}
+
+/* Build 125 – Ö-Maskottchen im Ö-Lab-Teaser sauber innerhalb des Icons zentrieren */
+#more .memory-launch-symbol {
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 64px!important;
+  width:64px!important;
+  height:64px!important;
+  min-width:64px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+#more .memory-launch-symbol img {
+  display:none!important;
+}
+#more .memory-launch-symbol img:first-child {
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+}
+@media(max-width:600px) {
+  #more .memory-launch-symbol {
+    flex-basis:58px!important;
+    width:58px!important;
+    height:58px!important;
+    min-width:58px!important;
+  }
+}
