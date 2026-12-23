@@ -1852,3 +1852,29 @@ body.favorites-open main {
   .home-favorites-copy strong {font-size:20px!important}
   .home-favorites-copy small {font-size:15px!important}
 }
+
+
+/* Build 121 – Das Jubel-Ö ersetzt das Fördervereinslogo im Förderverein-Hero */
+.fv-redesign .fv-ci-hero {
+  min-height: 390px;
+  gap: 18px;
+}
+.fv-ci-oe {
+  display:block;
+  width:auto;
+  height:clamp(210px,32vw,290px);
+  max-width:min(76%,300px);
+  max-height:none;
+  object-fit:contain;
+  flex:0 0 auto;
+}
+@media(max-width:600px) {
+  .fv-redesign .fv-ci-hero {
+    min-height:340px;
+    padding:24px 16px;
+  }
+  .fv-ci-oe {
+    height:clamp(190px,58vw,245px);
+    max-width:78%;
+  }
+}
