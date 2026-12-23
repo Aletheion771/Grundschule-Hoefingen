@@ -2665,3 +2665,7 @@ body #memory-game.memory-section[hidden]{
 
 /* Build 139 – Pacman-Ansicht auch nach dem Öffnen garantiert sichtbar */
 #pacman-game:not([hidden]){display:block!important;visibility:visible!important;position:relative!important;z-index:1!important}
+
+
+/* Build 140 – Pacman-Ansicht auch nach dem Öffnen garantiert sichtbar */
+#pacman-game:not([hidden]){display:block!important;visibility:visible!important;position:relative!important;z-index:1!important}
