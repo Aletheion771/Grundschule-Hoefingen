@@ -898,6 +898,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   startButton.addEventListener('click',startGame);restartButton.addEventListener('click',startGame);backButton.addEventListener('click',()=>{window.closeMemoryGame();openMore()});
   pairSelect.addEventListener('change',renderBest);difficultySelect.addEventListener('change',renderBest);
   renderBest();
-  window.closeMemoryGame=function(){stopTimer();section.hidden=true;document.body.classList.remove('memory-open')};\n   window.openMemoryGame=function(){window.closeMemoryGame();showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();closeMore();document.body.classList.add('memory-open');section.hidden=false;config.hidden=false;playPanel.hidden=true;restartButton.hidden=true;document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));renderBest();requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}))};
+  window.closeMemoryGame=function(){stopTimer();section.hidden=true;document.body.classList.remove('memory-open')};
+   window.openMemoryGame=function(){window.closeMemoryGame();showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();closeMore();document.body.classList.add('memory-open');section.hidden=false;config.hidden=false;playPanel.hidden=true;restartButton.hidden=true;document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));renderBest();requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}))};
   document.querySelector('[data-open-memory]')?.addEventListener('click',event=>{event.preventDefault();window.openMemoryGame()});
 })();
