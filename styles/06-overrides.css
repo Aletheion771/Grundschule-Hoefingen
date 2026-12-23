@@ -1878,3 +1878,25 @@ body.favorites-open main {
     max-width:78%;
   }
 }
+
+
+/* Build 122 – Jubel-Ö als großes Maskottchen im tatsächlich sichtbaren Startseiten-Hero */
+main .welcome .welcome-mascot {
+  display:block!important;
+  width:auto!important;
+  height:clamp(170px,24vw,240px)!important;
+  max-width:min(76%,300px)!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  flex:0 0 auto!important;
+  margin:0 auto!important;
+}
+@media(max-width:600px) {
+  main .welcome .welcome-frame {
+    gap:clamp(18px,4vw,26px)!important;
+  }
+  main .welcome .welcome-mascot {
+    height:clamp(175px,48vw,220px)!important;
+    max-width:78%!important;
+  }
+}
