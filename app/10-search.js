@@ -6,12 +6,14 @@
  const overlay=document.querySelector('#app-search'),input=document.querySelector('#app-search-input'),results=document.querySelector('#search-results'),hint=document.querySelector('#search-hint');
  if(input){input.readOnly=false;input.disabled=false;input.removeAttribute('readonly');input.removeAttribute('disabled');}
  const normalize=s=>(s||'').toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
- function addResult(kind,title,detail,searchText,action,favoriteItem){
-  const b=document.createElement('button');b.type='button';b.className='search-result';
+ function addResult(kind,title,detail,action,favoriteItem){
+  const row=document.createElement('div');row.className='search-result';
+  const open=document.createElement('button');open.type='button';open.className='search-result-open';
   const tag=document.createElement('span');tag.className='search-result-kind';tag.textContent=kind;
   const name=document.createElement('strong');name.textContent=title;
   const sub=document.createElement('small');sub.textContent=detail||'';
-  b.append(tag,name,sub);if(favoriteItem)b.append(favoriteButton(favoriteItem));b.addEventListener('click',()=>{overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');input.value='';results.replaceChildren();action()});results.append(b);
+  open.append(tag,name,sub);open.addEventListener('click',()=>{overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');input.value='';results.replaceChildren();action()});
+  row.append(open);if(favoriteItem)row.append(favoriteButton(favoriteItem));results.append(row);
  }
  async function prepareSearch(){
   // Search must never wait for remote WordPress/calendar requests. Existing page content is indexed immediately.
@@ -24,7 +26,7 @@
    const title=card.querySelector('h3')?.textContent||'Nachricht';
    const body=card.textContent||'';
    if(normalize(title+' '+body).includes(q)){
-    count++;const postId=card.dataset.postId||card.querySelector('[data-post-id]')?.dataset.postId;const newsFavorite={type:'news',id:postId||title,title,subtitle:card.querySelector('.meta')?.textContent||''};matchedFavorites.add(favoriteKey('news',newsFavorite.id));addResult('Neuigkeit',title,card.querySelector('.meta')?.textContent||'',body,()=>card.querySelector('.news-open')?.click(),newsFavorite);
+    count++;const postId=card.dataset.postId;const newsFavorite={type:'news',id:postId||title,title,subtitle:card.querySelector('.meta')?.textContent||''};matchedFavorites.add(favoriteKey('news',newsFavorite.id));addResult('Neuigkeit',title,card.querySelector('.meta')?.textContent||'',()=>card.querySelector('.news-open')?.click(),newsFavorite);
    }
   });
   const tiles=[...document.querySelectorAll('.info-tile[data-info-target]')];
@@ -32,20 +34,20 @@
    const id=tile.dataset.infoTarget,title=tile.dataset.infoTitle||tile.textContent.trim(),section=document.getElementById(id);
    const body=section?.textContent||'';
    if(normalize(title+' '+body).includes(q)){
-    count++;const infoFavorite={type:'info',id,title,subtitle:'Schulinformation',infoId:id};matchedFavorites.add(favoriteKey('info',id));addResult('Information',title,plain(body).slice(0,145),body,()=>openInfoDetail(id,title),infoFavorite);
+    count++;const infoFavorite={type:'info',id,title,subtitle:'Schulinformation',infoId:id};matchedFavorites.add(favoriteKey('info',id));addResult('Information',title,plain(body).slice(0,145),()=>openInfoDetail(id,title),infoFavorite);
    }
   });
   calendarState.events.forEach(event=>{
    const dateText=event.start.toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'});
    const hay=event.title+' '+event.category+' '+dateText;
    if(normalize(hay).includes(q)){
-    count++;const eventId=dayKey(event.start)+'|'+dayKey(event.end)+'|'+event.title;const eventFavorite={type:'event',id:eventId,title:event.title,subtitle:dateText+(event.category?' · '+event.category:''),dateKey:dayKey(event.start)};matchedFavorites.add(favoriteKey('event',eventId));addResult('Termin',event.title,dateText+(event.category?' · '+event.category:''),hay,()=>{openCalendar();calendarState.selected=new Date(event.start);calendarState.month=new Date(event.start.getFullYear(),event.start.getMonth(),1);calendarState.view='list';document.querySelectorAll('.view-choice').forEach(b=>b.classList.toggle('active',b.dataset.view==='list'));document.querySelector('#calendar-month-view').hidden=true;renderCalendar()},eventFavorite);
+    count++;const eventId=dayKey(event.start)+'|'+dayKey(event.end)+'|'+event.title;const eventFavorite={type:'event',id:eventId,title:event.title,subtitle:dateText+(event.category?' · '+event.category:''),dateKey:dayKey(event.start)};matchedFavorites.add(favoriteKey('event',eventId));addResult('Termin',event.title,dateText+(event.category?' · '+event.category:''),()=>{openCalendar();calendarState.selected=new Date(event.start);calendarState.month=new Date(event.start.getFullYear(),event.start.getMonth(),1);calendarState.view='list';document.querySelectorAll('.view-choice').forEach(b=>b.classList.toggle('active',b.dataset.view==='list'));document.querySelector('#calendar-month-view').hidden=true;renderCalendar()},eventFavorite);
    }
   });
   readFavorites().forEach(item=>{
    if(matchedFavorites.has(item.key)||!normalize((item.title||'')+' '+(item.subtitle||'')).includes(q))return;
    count++;matchedFavorites.add(item.key);
-   addResult('Gespeichert',item.title,item.subtitle||'In deinen Favoriten',item.title+' '+item.subtitle,()=>{
+   addResult('Gespeichert',item.title,item.subtitle||'In deinen Favoriten',()=>{
     if(item.type==='event'){openCalendar();const event=calendarState.events.find(e=>dayKey(e.start)+'|'+dayKey(e.end)+'|'+e.title===item.id);if(event){calendarState.selected=new Date(event.start);calendarState.month=new Date(event.start.getFullYear(),event.start.getMonth(),1);renderCalendar()}}
     else if(item.type==='info')openInfoDetail(item.infoId||item.id,item.title);
     else {const card=[...document.querySelectorAll('#newslist article')].find(x=>x.querySelector('h3')?.textContent===item.title);showHomeContent(true);card?.querySelector('.news-open')?.click()}
