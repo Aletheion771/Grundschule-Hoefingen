@@ -1545,3 +1545,48 @@ body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search
 @media(max-width:600px){
   .welcome-pattern-image{background-size:360px 240px!important}
 }
+
+
+/* Build 114 – compact hero card with visible CI pattern as a frame on every side */
+.welcome{
+  min-height:0!important;
+  height:auto!important;
+  padding:34px 0!important;
+}
+.welcome-pattern-image{
+  position:absolute!important;
+  inset:0!important;
+  background-size:600px 400px!important;
+}
+.welcome .welcome-frame{
+  box-sizing:border-box!important;
+  width:calc(100% - 80px)!important;
+  max-width:760px!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0 auto!important;
+  padding:28px 22px!important;
+  gap:30px!important;
+}
+.welcome .welcome-logo{
+  width:min(48%,280px)!important;
+  max-height:68px!important;
+}
+.welcome .welcome-headline{
+  margin:0!important;
+  font-size:clamp(30px,4.5vw,50px)!important;
+  line-height:1!important;
+}
+@media(max-width:600px){
+  .welcome{padding:22px 0!important;min-height:0!important}
+  .welcome .welcome-frame{
+    width:calc(100% - 40px)!important;
+    max-width:none!important;
+    margin:0 auto!important;
+    padding:22px 12px!important;
+    gap:22px!important;
+  }
+  .welcome .welcome-logo{width:min(68%,240px)!important;max-height:58px!important}
+  .welcome .welcome-headline{font-size:clamp(27px,7vw,36px)!important}
+  .welcome-pattern-image{background-size:360px 240px!important}
+}
