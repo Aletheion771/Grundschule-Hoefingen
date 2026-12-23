@@ -2742,3 +2742,19 @@ body.pacman-open #pacman-game .pacman-board-wrap{
 .fv-contact a{color:#141414;font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
 .fv-homepage-link{display:inline-block;margin-top:12px;padding:13px 18px;background:#FFE35C;color:#141414!important;text-decoration:none!important;font-weight:800!important;text-transform:uppercase}
 @media(max-width:560px){.fv-impact-grid,.fv-participate-grid{grid-template-columns:1fr}.fv-impact-grid article,.fv-participate-grid article{padding:13px 0}.fv-impact,.fv-participate,.fv-contact{margin:26px 0;padding:22px 0}}
+
+
+/* Build 148 – einstellbares, standardmäßig langsames Spieltempo */
+body.pacman-open #pacman-game .pacman-speed-row{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ gap:8px!important;margin:0 4px!important;min-height:32px!important;
+}
+body.pacman-open #pacman-game .pacman-speed-row label{
+ font-size:10px!important;font-weight:800!important;letter-spacing:.06em!important;
+}
+body.pacman-open #pacman-game #pacman-speed{
+ min-width:118px!important;max-width:145px!important;min-height:32px!important;
+ padding:4px 26px 4px 10px!important;border:1.5px solid #6B35B5!important;
+ border-radius:8px!important;background:#FFF9EC!important;color:#292536!important;
+ font-size:12px!important;font-weight:700!important;
+}
