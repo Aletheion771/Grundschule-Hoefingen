@@ -146,7 +146,9 @@
   if(map[e.key]){e.preventDefault();direction(map[e.key])}if(e.key===' '&&playing){e.preventDefault();pause()}
  });
  startButton.addEventListener('click',start);restartButton.addEventListener('click',start);pauseButton.addEventListener('click',pause);
- function closeGame(){stop();playing=false;section.hidden=true;document.body.classList.remove('pacman-open');openMore()}
+ function hideGameView(){stop();playing=false;paused=false;section.hidden=true;document.body.classList.remove('pacman-open')}
+ window.closePacmanGameView=hideGameView;
+ function closeGame(){hideGameView();openMore()}
  backButton.addEventListener('click',closeGame);
  window.openPacmanGame=function(){
   try{if(typeof showHomeContent==='function')showHomeContent(false)}catch(e){console.warn(e)}
