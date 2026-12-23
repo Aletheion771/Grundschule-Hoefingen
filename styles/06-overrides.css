@@ -1452,3 +1452,7 @@ body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search
 }
 .memory-card[data-kind="logo"] .memory-card-front img{width:88%!important;height:78%!important;object-fit:contain!important}
 .memory-heading-mascot{object-fit:contain!important;object-position:center!important;overflow:hidden!important}
+
+/* Build 109 – alle Textinhalte in Kalender und Mehr konsequent in Tintenfarbe */
+#calendar :is(p,small,strong,b,span,a,h2,h3,h4,label,button,li){color:#141414!important}
+.more-section :is(p,small,strong,b,span,a,h2,h3,h4,label,button,li){color:#141414!important}
