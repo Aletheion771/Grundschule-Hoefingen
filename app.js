@@ -1,3 +1,4 @@
+/* ===== app/00-ci-assets.js ===== */
 /* Zentrale CI-Asset-Registry.
  * Pfade stammen ausschließlich aus assets/ci/manifest.json.
  * Für neue UI-Grafiken bitte diese Keys verwenden, keine Asset-Kopien anlegen.
@@ -49,6 +50,8 @@ window.fvCiAsset = function ciAsset(name) {
   else apply();
 })();
 
+
+/* ===== app/01-favorites.js ===== */
 /* Persönliche Favoriten: lokal auf diesem Gerät gespeichert */
 /* ==========================================================
  * 1. Favoriten und lokale Gerätespeicherung
@@ -74,7 +77,7 @@ function renderFavorites(filter='all'){
  const root=document.querySelector('#favorites-list');if(!root)return;root.replaceChildren();
  const items=readFavorites().filter(x=>filter==='all'||x.type===filter);
  if(!items.length){const empty=document.createElement('p');empty.className='favorites-empty';empty.textContent=readFavorites().length?'In dieser Kategorie gibt es noch keine Favoriten.':'Noch keine Favoriten gespeichert. Tippe bei einem Termin, einer Nachricht oder Info auf den Stern.';root.append(empty);return}
- items.forEach(item=>{const card=document.createElement('article');card.className='favorite-card';const meta=document.createElement('span');meta.className='favorite-kind';meta.textContent=item.scheduleGrade?'UNTERRICHT':item.type==='event'?'KALENDER':item.type==='news'?'NEWS':'INFO';const title=document.createElement('b');title.textContent=item.title;const sub=document.createElement('small');sub.textContent=item.subtitle||'';const remove=favoriteButton(item);const open=document.createElement('button');open.type='button';open.className='favorite-open';open.textContent='Öffnen';open.addEventListener('click',()=>{favoritesReturnActive=true;document.querySelector('#favorites').hidden=true;if(item.type==='event'){const back=document.querySelector('#calendar-favorites-back');if(back)back.hidden=false;openCalendar();const e=calendarState.events.find(x=>dayKey(x.start)+'|'+dayKey(x.end)+'|'+x.title===item.id);if(e){calendarState.selected=new Date(e.start);calendarState.month=new Date(e.start.getFullYear(),e.start.getMonth(),1);calendarState.view='list';document.querySelectorAll('.view-choice').forEach(b=>b.classList.toggle('active',b.dataset.view==='list'));document.querySelector('#calendar-month-view').hidden=true;renderCalendar()}}else if(item.type==='info'){if(item.scheduleGrade){ensureSchoolInfoLoaded().then(()=>{openInfoDetail(item.infoId||item.id,item.title);requestAnimationFrame(()=>{const target=document.querySelector('#unterrichtszeiten-info .schedule-grade[data-grade=\"'+item.scheduleGrade+'\"]');target?.scrollIntoView({behavior:'smooth',block:'start'})})})}else openInfoDetail(item.infoId||item.id,item.title)}else{const newsCard=[...document.querySelectorAll('#newslist article')].find(x=>x.querySelector('h3')?.textContent===item.title);showHomeContent(true);if(newsCard)newsCard.querySelector('.news-open')?.click()}});card.append(meta,title,sub,remove,open);root.append(card)});
+ items.forEach(item=>{const card=document.createElement('article');card.className='favorite-card favorite-card-'+(item.scheduleGrade?'schedule':item.type);const icon=document.createElement('img');icon.className='favorite-card-icon';icon.alt='';icon.setAttribute('aria-hidden','true');icon.src=item.scheduleGrade?'./assets/ci/kalender.svg':item.type==='event'?'./assets/ci/kalender.svg':item.type==='news'?'./assets/ci/sprechblase.svg':'./assets/ci/haus.svg';const meta=document.createElement('span');meta.className='favorite-kind';meta.textContent=item.scheduleGrade?'UNTERRICHT':item.type==='event'?'KALENDER':item.type==='news'?'NEWS':'INFO';const title=document.createElement('b');title.textContent=item.title;const sub=document.createElement('small');sub.textContent=item.subtitle||'';const remove=favoriteButton(item);const open=document.createElement('button');open.type='button';open.className='favorite-open';open.textContent='Öffnen';open.addEventListener('click',()=>{favoritesReturnActive=true;document.querySelector('#favorites').hidden=true;if(item.type==='event'){const back=document.querySelector('#calendar-favorites-back');if(back)back.hidden=false;openCalendar();const e=calendarState.events.find(x=>dayKey(x.start)+'|'+dayKey(x.end)+'|'+x.title===item.id);if(e){calendarState.selected=new Date(e.start);calendarState.month=new Date(e.start.getFullYear(),e.start.getMonth(),1);calendarState.view='list';document.querySelectorAll('.view-choice').forEach(b=>b.classList.toggle('active',b.dataset.view==='list'));document.querySelector('#calendar-month-view').hidden=true;renderCalendar()}}else if(item.type==='info'){if(item.scheduleGrade){ensureSchoolInfoLoaded().then(()=>{openInfoDetail(item.infoId||item.id,item.title);requestAnimationFrame(()=>{const target=document.querySelector('#unterrichtszeiten-info .schedule-grade[data-grade=\"'+item.scheduleGrade+'\"]');target?.scrollIntoView({behavior:'smooth',block:'start'})})})}else openInfoDetail(item.infoId||item.id,item.title)}else{const newsCard=[...document.querySelectorAll('#newslist article')].find(x=>x.querySelector('h3')?.textContent===item.title);showHomeContent(true);if(newsCard)newsCard.querySelector('.news-open')?.click()}});card.append(icon,meta,title,sub,remove,open);root.append(card)});
 }
 document.querySelector('[data-open-favorites]')?.addEventListener('click',e=>{e.preventDefault();openFavorites()});
 document.querySelector('#calendar-favorites-back')?.addEventListener('click',()=>openFavorites());
@@ -84,6 +87,8 @@ document.querySelector('#info-back')?.addEventListener('click',e=>{if(returnToFa
 document.querySelector('[data-favorites-back]')?.addEventListener('click',()=>{favoritesReturnActive=false;document.querySelector('#favorites').hidden=true;document.querySelector('#more').hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));window.scrollTo({top:0,behavior:'smooth'})});
 document.querySelectorAll('[data-fav-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-fav-filter]').forEach(x=>x.classList.toggle('active',x===b));renderFavorites(b.dataset.favFilter)}));
 
+
+/* ===== app/02-data-cache.js ===== */
 /* ==========================================================
  * 2. WordPress-Datenzugriff und gemeinsamer Cache
  * ========================================================== */
@@ -118,6 +123,9 @@ async function getSchoolJson(url,key,force=false){
  return request;
 }
 
+
+
+/* ===== app/03-news.js ===== */
 /* ==========================================================
  * 3. Neuigkeiten: Laden, sichere Darstellung und Detailansicht
  * ========================================================== */
@@ -230,6 +238,8 @@ async function loadNews(force=false){
 }
 document.querySelector('#refresh').addEventListener('click',()=>{loadNews(true);loadSchoolCalendar(true)});loadNews();
 
+
+/* ===== app/04-calendar.js ===== */
 /* ==========================================================
  * 4. Schulkalender: Termine, Ferien und Kalenderexport
  * ========================================================== */
@@ -364,7 +374,7 @@ function renderCalendar(){
  const upcoming=calendarState.events.filter(e=>e.end>=new Date(new Date().setHours(0,0,0,0))).sort((a,b)=>a.start-b.start)[0],spotlight=document.querySelector('#next-event');
  if(spotlight)spotlight.textContent=upcoming?upcoming.start.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long'})+(upcoming.end>upcoming.start?' – '+upcoming.end.toLocaleDateString('de-DE',{day:'2-digit',month:'long'}):'')+' · '+upcoming.title:'Alle aktuellen Termine findest du im Schulkalender.';
  if(!items.length){const p=document.createElement('p');p.className='calendar-empty';p.textContent=calendarState.loaded?(calendarState.view==='list'?'Aktuell sind keine zukünftigen Termine hinterlegt.':'Für diesen Monat sind keine Termine hinterlegt.'):'Termine werden geladen …';agenda.append(p)}
- for(const e of items){const row=document.createElement('div'),dateBox=document.createElement('div'),body=document.createElement('div'),num=document.createElement('b'),mon=document.createElement('small'),title=document.createElement('strong'),desc=document.createElement('p');row.className='agenda-item';if(e.category==='Ferien')row.classList.add('holiday-item');if(e.category==='Förderverein')row.classList.add('association-item');if(e.category==='Betreuung')row.classList.add('care-item');if(e.category==='Schließtag')row.classList.add('closed-item');dateBox.className='agenda-date';if(e.category==='Ferien')dateBox.classList.add('holiday-date');if(e.category==='Förderverein')dateBox.classList.add('association-date');num.textContent=e.start.getDate()+(dayKey(e.end)!==dayKey(e.start)?'–'+e.end.getDate():'');mon.textContent=months[e.start.getMonth()].slice(0,3);dateBox.append(num,mon);title.textContent=e.title;desc.textContent=e.start.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long'})+(dayKey(e.end)!==dayKey(e.start)?' – '+e.end.toLocaleDateString('de-DE',{day:'2-digit',month:'long'}):'');if(e.category){const cat=document.createElement('span');cat.className='event-category'+(e.category==='Ferien'?' holiday-category':e.category==='Förderverein'?' association-category':e.category==='Betreuung'?' care-category':'');cat.textContent=e.category;body.append(title,cat,desc)}else body.append(title,desc);const addWrap=document.createElement('div');addWrap.className='event-calendar-actions';const addBtn=document.createElement('button');addBtn.type='button';addBtn.className='add-calendar-button';addBtn.textContent='＋ Zum Kalender hinzufügen';addBtn.setAttribute('aria-expanded','false');const addOptions=document.createElement('div');addOptions.className='event-calendar-options';addOptions.hidden=true;const icsLink=document.createElement('button');icsLink.type='button';icsLink.textContent='Apple Kalender / Outlook';icsLink.addEventListener('click',()=>downloadEventIcs(e));const googleLink=document.createElement('a');googleLink.href=googleCalendarUrl(e);googleLink.target='_blank';googleLink.rel='noopener';googleLink.textContent='Google Kalender';addOptions.append(icsLink,googleLink);addBtn.addEventListener('click',()=>{const open=addOptions.hidden;addOptions.hidden=!open;addBtn.setAttribute('aria-expanded',String(open));addBtn.textContent=open?'− Kalenderoptionen schließen':'＋ Zum Kalender hinzufügen'});addWrap.append(addBtn,addOptions);body.append(addWrap);const doodle=document.createElement('span');doodle.className='agenda-doodle';doodle.setAttribute('aria-hidden','true');const iconPath=e.category==='Ferien'?'sonne.svg':e.category==='Förderverein'?'blume.svg':e.category==='Betreuung'?'herz.svg':e.category==='Schließtag'?'schirm.svg':'kalender.svg';const icon=document.createElement('img');icon.src='./assets/ci/'+iconPath;icon.alt='';icon.loading='lazy';icon.decoding='async';doodle.append(icon);row.append(dateBox,body,doodle);row.append(favoriteButton({type:'event',id:dayKey(e.start)+'|'+dayKey(e.end)+'|'+e.title,title:e.title,subtitle:e.start.toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'})+(e.category?' · '+e.category:''),dateKey:dayKey(e.start)}));agenda.append(row)}
+ for(const e of items){const row=document.createElement('div'),dateBox=document.createElement('div'),body=document.createElement('div'),num=document.createElement('b'),mon=document.createElement('small'),title=document.createElement('strong'),desc=document.createElement('p');row.className='agenda-item';if(e.category==='Ferien')row.classList.add('holiday-item');if(e.category==='Förderverein')row.classList.add('association-item');if(e.category==='Betreuung')row.classList.add('care-item');if(e.category==='Schließtag')row.classList.add('closed-item');dateBox.className='agenda-date';if(e.category==='Ferien')dateBox.classList.add('holiday-date');if(e.category==='Förderverein')dateBox.classList.add('association-date');num.textContent=e.start.getDate()+(dayKey(e.end)!==dayKey(e.start)?'–'+e.end.getDate():'');mon.textContent=months[e.start.getMonth()].slice(0,3);dateBox.append(num,mon);title.textContent=e.title;desc.textContent=e.start.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long'})+(dayKey(e.end)!==dayKey(e.start)?' – '+e.end.toLocaleDateString('de-DE',{day:'2-digit',month:'long'}):'');if(e.category){const cat=document.createElement('span');cat.className='event-category'+(e.category==='Ferien'?' holiday-category':e.category==='Förderverein'?' association-category':e.category==='Betreuung'?' care-category':'');cat.textContent=e.category;body.append(title,cat,desc)}else body.append(title,desc);const addWrap=document.createElement('div');addWrap.className='event-calendar-actions';const addBtn=document.createElement('button');addBtn.type='button';addBtn.className='add-calendar-button';addBtn.textContent='＋ Zum Kalender hinzufügen';addBtn.setAttribute('aria-expanded','false');const addOptions=document.createElement('div');addOptions.className='event-calendar-options';addOptions.hidden=true;const icsLink=document.createElement('button');icsLink.type='button';icsLink.textContent='Apple Kalender / Outlook';icsLink.addEventListener('click',()=>downloadEventIcs(e));const googleLink=document.createElement('a');googleLink.href=googleCalendarUrl(e);googleLink.target='_blank';googleLink.rel='noopener';googleLink.textContent='Google Kalender';addOptions.append(icsLink,googleLink);addBtn.addEventListener('click',()=>{const open=addOptions.hidden;addOptions.hidden=!open;addBtn.setAttribute('aria-expanded',String(open));addBtn.textContent=open?'− Kalenderoptionen schließen':'＋ Zum Kalender hinzufügen'});addWrap.append(addBtn,addOptions);body.append(addWrap);const doodle=document.createElement('span');doodle.className='agenda-doodle';doodle.setAttribute('aria-hidden','true');const iconPath=e.category==='Ferien'?'sonne.svg':e.category==='Förderverein'?'signet.svg':e.category==='Betreuung'?'herz.svg':e.category==='Schließtag'?'schirm.svg':'kalender.svg';const icon=document.createElement('img');icon.src='./assets/ci/'+iconPath;icon.alt='';icon.loading='lazy';icon.decoding='async';doodle.append(icon);row.append(dateBox,body,doodle);row.append(favoriteButton({type:'event',id:dayKey(e.start)+'|'+dayKey(e.end)+'|'+e.title,title:e.title,subtitle:e.start.toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'})+(e.category?' · '+e.category:''),dateKey:dayKey(e.start)}));agenda.append(row)}
 }
 
 function renderHomeUpcoming(){
@@ -404,6 +414,8 @@ renderCalendar();
 renderHomeUpcoming();
 loadSchoolCalendar();
 
+
+/* ===== app/05-navigation.js ===== */
 /* ==========================================================
  * 5. Ansichten und Hauptnavigation
  * ========================================================== */
@@ -434,6 +446,8 @@ document.querySelectorAll('[data-home-info]').forEach(button=>{
 });
 document.querySelectorAll('[data-home-calendar]').forEach(button=>button.addEventListener('click',openCalendar));
 
+
+/* ===== app/06-settings.js ===== */
 /* ==========================================================
  * 6. Mehr-Bereich, Übersetzungen und Erscheinungsbild
  * ========================================================== */
@@ -491,6 +505,9 @@ document.querySelectorAll('[data-language-choice]').forEach(b=>b.classList.toggl
 
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=26',{updateViaCache:'none'}).catch(()=>{}));
 
+
+
+/* ===== app/07-app-state.js ===== */
 /* ==========================================================
  * 7. App-Status, Offline-Hinweise und Info-Akkordeons
  * ========================================================== */
@@ -518,6 +535,10 @@ document.querySelectorAll('.quick-link[href^="#"]').forEach(link=>{
  });
 });
 
+
+
+
+/* ===== app/08-school-info.js ===== */
 /* ==========================================================
  * 8. Förderverein und dynamische Schulinformationen
  * ========================================================== */
@@ -654,6 +675,9 @@ async function loadSchoolInfoPages(){
 let schoolInfoLoadPromise=null;
 function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromise=loadSchoolInfoPages();return schoolInfoLoadPromise;}
 
+
+
+/* ===== app/09-analytics.js ===== */
 /* ==========================================================
  * 9. Anonyme Nutzungsstatistik
  * ========================================================== */
@@ -681,6 +705,10 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  document.querySelectorAll('a[href="#calendar"]').forEach(a=>a.addEventListener('click',()=>countEvent('calendar')));
 })();
 
+
+
+
+/* ===== app/10-search.js ===== */
 /* ==========================================================
  * 10. Globale Suche und Spracheingabe
  * ========================================================== */
@@ -798,6 +826,8 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
 
 })();
 
+
+/* ===== app/11-memory.js ===== */
 /* ==========================================================
  * Memory-Spiel – Förderverein-CI
  * Ausschließlich Originaldateien aus assets/ci/
