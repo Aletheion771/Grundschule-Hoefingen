@@ -1422,3 +1422,33 @@ body.memory-open footer{display:none!important}
 
 /* Keine grünen Textfarben: Text bleibt in der CI-Tintenfarbe */
 body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search-result-kind,.favorite-card .favorite-kind,.memory-status){color:#141414!important}
+
+
+/* Build 109 – Farbsicherheit, iPhone-Kachel und eigenständige Memory-Ansicht */
+.home-dashboard-heading h2{color:#141414!important}
+#calendar :is(.section-head h2,.section-kicker,.calendar-toolbar h3,.agenda-heading h3,.calendar-legend,.calendar-legend span,.calendar-legend small,.agenda-item,.agenda-item :is(strong,b,small,p,span),.calendar-empty,.calendar-loading,.calendar-view-switch button,.calendar-school-link){color:#141414!important}
+.more-section :is(h2,h3,p,b,strong,small,a,span,label,button){color:#141414!important}
+.more-section .more-link{color:#141414!important}
+.more-section .more-link :is(b,small,.more-arrow){color:#141414!important}
+.info-tile-grid .info-tile.info-tile-foerderverein{
+  -webkit-appearance:none!important;appearance:none!important;
+  background:#FFE35C!important;background-color:#FFE35C!important;background-image:none!important;
+  color:#141414!important;
+}
+.info-tile-grid .info-tile.info-tile-foerderverein .tile-icon{
+  width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;
+  flex:0 0 88px!important;padding:8px!important;box-sizing:border-box!important;
+  display:grid!important;place-items:center!important;overflow:hidden!important;background:transparent!important;
+}
+.info-tile-grid .info-tile.info-tile-foerderverein .tile-icon img{
+  display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;box-sizing:border-box!important;
+}
+.memory-card-back,.memory-card-front{padding:8px!important;box-sizing:border-box!important}
+.memory-card-back img,.memory-card-front img{
+  display:block!important;width:82%!important;height:82%!important;max-width:100%!important;max-height:100%!important;
+  min-width:0!important;min-height:0!important;object-fit:contain!important;object-position:center!important;
+  margin:auto!important;box-sizing:border-box!important;
+}
+.memory-card[data-kind="logo"] .memory-card-front img{width:88%!important;height:78%!important;object-fit:contain!important}
+.memory-heading-mascot{object-fit:contain!important;object-position:center!important;overflow:hidden!important}
