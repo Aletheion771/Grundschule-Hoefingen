@@ -1281,3 +1281,22 @@ body :is(a,a:link,a:visited,a:hover,a:active){
 .search-result-open small{font:12px/1.4 Inter,Arial,sans-serif;color:#414141}
 .search-result>.favorite-toggle{position:static;align-self:center;flex:0 0 38px;transform:none;width:38px;height:38px;margin-right:10px;border:0;background:#FFE35C;color:#141414;font-size:23px;line-height:1;cursor:pointer}
 .search-result>.favorite-toggle.is-favorite{background:#B79CF2}
+
+
+/* Build 103 – Rückweg aus Favoriten und mobile Favoritenbedienung */
+.section-head-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.section-head-actions .section-link{white-space:nowrap}
+.favorite-card b{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.favorite-open{min-height:40px;cursor:pointer}
+.favorites-filters button{min-height:40px;cursor:pointer}
+@media(max-width:420px){
+ .favorites-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .favorites-filters button{padding:8px 4px;font-size:11px}
+ .favorite-card{grid-template-columns:minmax(0,1fr) 36px;gap:7px 8px;padding:12px}
+ .favorite-card .favorite-kind{grid-column:1/-1}
+ .favorite-card b{font-size:14px}
+ .favorite-card small{overflow-wrap:anywhere}
+ .favorite-card>.favorite-toggle{grid-column:2;grid-row:2 / span 2}
+ .favorite-open{grid-column:1/-1;width:100%;text-align:center}
+ .section-head-actions{width:100%;justify-content:flex-start}
+}
