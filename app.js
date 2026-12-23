@@ -1,4 +1,3 @@
-/* ===== app/00-ci-assets.js ===== */
 /* Zentrale CI-Asset-Registry.
  * Pfade stammen ausschließlich aus assets/ci/manifest.json.
  * Für neue UI-Grafiken bitte diese Keys verwenden, keine Asset-Kopien anlegen.
@@ -49,16 +48,13 @@ window.fvCiAsset = function ciAsset(name) {
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply,{once:true});
   else apply();
 })();
-
-
-/* ===== app/01-favorites.js ===== */
 /* Persönliche Favoriten: lokal auf diesem Gerät gespeichert */
 /* ==========================================================
  * 1. Favoriten und lokale Gerätespeicherung
  * ========================================================== */
 const FAVORITES_KEY='gs-hoefingen-favorites-v1';
 let favoritesReturnActive=false;
-function openFavorites(){window.closeMemoryGame?.();favoritesReturnActive=false;const back=document.querySelector('#calendar-favorites-back');if(back)back.hidden=true;document.querySelectorAll('main>section').forEach(s=>s.hidden=true);document.querySelector('#favorites').hidden=false;document.body.classList.add('favorites-open');document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));renderFavorites();window.scrollTo({top:0,behavior:'smooth'})}
+function openFavorites(){favoritesReturnActive=false;const back=document.querySelector('#calendar-favorites-back');if(back)back.hidden=true;document.querySelectorAll('main>section').forEach(s=>s.hidden=true);document.querySelector('#favorites').hidden=false;document.body.classList.add('favorites-open');document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));renderFavorites();window.scrollTo({top:0,behavior:'smooth'})}
 function returnToFavorites(){if(!favoritesReturnActive)return false;openFavorites();return true}
 function readFavorites(){try{return JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]')}catch(_){return []}}
 function writeFavorites(items){try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(items))}catch(_){}}
@@ -81,14 +77,11 @@ function renderFavorites(filter='all'){
 }
 document.querySelector('[data-open-favorites]')?.addEventListener('click',e=>{e.preventDefault();openFavorites()});
 document.querySelector('#calendar-favorites-back')?.addEventListener('click',()=>openFavorites());
-document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{favoritesReturnActive=false;document.body.classList.remove('favorites-open');const back=document.querySelector('#calendar-favorites-back');if(back)back.hidden=true}));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{favoritesReturnActive=false;const favoritesView=document.querySelector('#favorites');if(favoritesView)favoritesView.hidden=true;document.body.classList.remove('favorites-open');const back=document.querySelector('#calendar-favorites-back');if(back)back.hidden=true}));
 document.querySelector('#news-back')?.addEventListener('click',e=>{if(returnToFavorites()){e.preventDefault();e.stopImmediatePropagation()}},true);
 document.querySelector('#info-back')?.addEventListener('click',e=>{if(returnToFavorites()){e.preventDefault();e.stopImmediatePropagation()}},true);
 document.querySelector('[data-favorites-back]')?.addEventListener('click',()=>{favoritesReturnActive=false;document.body.classList.remove('favorites-open');document.querySelector('#favorites').hidden=true;document.querySelector('#more').hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));window.scrollTo({top:0,behavior:'smooth'})});
 document.querySelectorAll('[data-fav-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-fav-filter]').forEach(x=>x.classList.toggle('active',x===b));renderFavorites(b.dataset.favFilter)}));
-
-
-/* ===== app/02-data-cache.js ===== */
 /* ==========================================================
  * 2. WordPress-Datenzugriff und gemeinsamer Cache
  * ========================================================== */
@@ -123,9 +116,6 @@ async function getSchoolJson(url,key,force=false){
  return request;
 }
 
-
-
-/* ===== app/03-news.js ===== */
 /* ==========================================================
  * 3. Neuigkeiten: Laden, sichere Darstellung und Detailansicht
  * ========================================================== */
@@ -237,9 +227,6 @@ async function loadNews(force=false){
  }catch(e){status.textContent=navigator.onLine?'Nachrichten konnten gerade nicht automatisch geladen werden.':'Keine Internetverbindung – die Neuigkeiten können gerade nicht geladen werden.';list.replaceChildren()}
 }
 document.querySelector('#refresh').addEventListener('click',()=>{loadNews(true);loadSchoolCalendar(true)});loadNews();
-
-
-/* ===== app/04-calendar.js ===== */
 /* ==========================================================
  * 4. Schulkalender: Termine, Ferien und Kalenderexport
  * ========================================================== */
@@ -413,9 +400,6 @@ document.querySelector('#month-next')?.addEventListener('click',()=>{calendarSta
 renderCalendar();
 renderHomeUpcoming();
 loadSchoolCalendar();
-
-
-/* ===== app/05-navigation.js ===== */
 /* ==========================================================
  * 5. Ansichten und Hauptnavigation
  * ========================================================== */
@@ -423,8 +407,8 @@ const welcomeSection=document.querySelector('.welcome'),newsSection=document.que
 function showHomeContent(show){if(welcomeSection)welcomeSection.hidden=!show;if(newsSection)newsSection.hidden=!show;if(homeDashboard)homeDashboard.hidden=!show}
 const infoDashboard=document.querySelector('#info-dashboard'),infoDetailView=document.querySelector('#info-detail-view'),infoDetailContent=document.querySelector('#info-detail-content');
 function closeInfoViews(){const current=infoDetailContent?.querySelector('.info-section-item');if(current){current.open=false;document.querySelector('#info-details-source').append(current)}if(infoDashboard)infoDashboard.hidden=true;if(infoDetailView)infoDetailView.hidden=true}
-function openInfoDashboard(){window.closeMemoryGame?.();showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=false;ensureSchoolInfoLoaded();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));requestAnimationFrame(()=>infoDashboard.scrollIntoView({behavior:'smooth',block:'start'}))}
-function openInfoDetail(id,title){window.closeMemoryGame?.();if(id==='foerderverein'){const st=document.querySelector('#fv-sync-status');if(st)st.textContent='Fördervereinsinformationen werden geladen …';ensureFoerdervereinLoaded().catch(()=>{if(st)st.textContent='Die Aktualisierung ist fehlgeschlagen. Bitte später erneut versuchen.'})}if(id==='unterrichtszeiten-info')ensureSchoolInfoLoaded();const detail=document.getElementById(id);if(!detail)return;showHomeContent(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=true;infoDetailView.hidden=false;infoDetailContent.replaceChildren();infoDetailContent.append(detail);detail.open=true;document.querySelectorAll('.info-section-item').forEach(other=>{if(other!==detail)other.open=false});document.querySelector('#info-detail-title').textContent=title;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));window.scrollTo({top:0,behavior:'smooth'})}
+function openInfoDashboard(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=false;ensureSchoolInfoLoaded();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));requestAnimationFrame(()=>infoDashboard.scrollIntoView({behavior:'smooth',block:'start'}))}
+function openInfoDetail(id,title){if(id==='foerderverein'){const st=document.querySelector('#fv-sync-status');if(st)st.textContent='Fördervereinsinformationen werden geladen …';ensureFoerdervereinLoaded().catch(()=>{if(st)st.textContent='Die Aktualisierung ist fehlgeschlagen. Bitte später erneut versuchen.'})}if(id==='unterrichtszeiten-info')ensureSchoolInfoLoaded();const detail=document.getElementById(id);if(!detail)return;showHomeContent(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=true;infoDetailView.hidden=false;infoDetailContent.replaceChildren();infoDetailContent.append(detail);detail.open=true;document.querySelectorAll('.info-section-item').forEach(other=>{if(other!==detail)other.open=false});document.querySelector('#info-detail-title').textContent=title;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));window.scrollTo({top:0,behavior:'smooth'})}
 function closeInfoDetail(){const detail=infoDetailContent.querySelector('.info-section-item');if(detail){detail.open=false;document.querySelector('#info-details-source').append(detail)}infoDetailView.hidden=true;infoDashboard.hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-info-target]').forEach(tile=>{
  const item={type:'info',id:tile.dataset.infoTarget,title:tile.dataset.infoTitle||tile.textContent.trim(),subtitle:'Schulinformation',infoId:tile.dataset.infoTarget};
@@ -433,10 +417,10 @@ document.querySelectorAll('[data-info-target]').forEach(tile=>{
 });
 document.querySelector('#info-back')?.addEventListener('click',closeInfoDetail);
 document.querySelector('nav a[href="#infos"]')?.addEventListener('click',e=>{e.preventDefault();openInfoDashboard()});
-function openCalendar(){window.closeMemoryGame?.();const section=document.querySelector('#calendar');if(!section)return;showHomeContent(false);closeNewsDetail(false);closeInfoViews();closeMore();section.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#calendar'));if(!calendarState.loaded)loadSchoolCalendar();requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}))}
+function openCalendar(){const section=document.querySelector('#calendar');if(!section)return;showHomeContent(false);closeNewsDetail(false);closeInfoViews();closeMore();section.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#calendar'));if(!calendarState.loaded)loadSchoolCalendar();requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}))}
 function closeCalendar(){document.querySelector('#calendar').hidden=true}
 document.querySelectorAll('a[href="#calendar"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openCalendar()}));
-document.querySelector('nav a[href="#"]').addEventListener('click',e=>{window.closeMemoryGame?.();e.preventDefault();closeNewsDetail(false);showHomeContent(true);closeCalendar();closeInfoViews();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'));window.scrollTo({top:0,behavior:'smooth'})});
+document.querySelector('nav a[href="#"]').addEventListener('click',e=>{e.preventDefault();closeNewsDetail(false);showHomeContent(true);closeCalendar();closeInfoViews();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'));window.scrollTo({top:0,behavior:'smooth'})});
 
 
 
@@ -445,16 +429,13 @@ document.querySelectorAll('[data-home-info]').forEach(button=>{
  button.addEventListener('click',()=>{const id=button.dataset.homeInfo;const titles={krankmeldung:'Krankmeldung & Beurlaubung','betreuung-info':'Schulkindbetreuung','formulare-info':'Formulare'};openInfoDetail(id,titles[id]||'Schulinformation')});
 });
 document.querySelectorAll('[data-home-calendar]').forEach(button=>button.addEventListener('click',openCalendar));
-
-
-/* ===== app/06-settings.js ===== */
 /* ==========================================================
  * 6. Mehr-Bereich, Übersetzungen und Erscheinungsbild
  * ========================================================== */
 /* Mehr-Bereich, Farbschema und App-Sprache */
 const moreSection=document.querySelector('#more');
 function closeMore(){if(moreSection)moreSection.hidden=true}
-function openMore(){window.closeMemoryGame?.();showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();moreSection.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));applyTranslations();requestAnimationFrame(()=>moreSection.scrollIntoView({behavior:'smooth',block:'start'}))}
+function openMore(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();moreSection.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));applyTranslations();requestAnimationFrame(()=>moreSection.scrollIntoView({behavior:'smooth',block:'start'}))}
 document.querySelector('nav a[href="#more"]')?.addEventListener('click',e=>{e.preventDefault();openMore()});
 document.querySelector('nav a[href="#"]')?.addEventListener('click',()=>closeMore());
 document.querySelector('nav a[href="#news"]')?.addEventListener('click',()=>closeMore());
@@ -505,9 +486,6 @@ document.querySelectorAll('[data-language-choice]').forEach(b=>b.classList.toggl
 
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=26',{updateViaCache:'none'}).catch(()=>{}));
 
-
-
-/* ===== app/07-app-state.js ===== */
 /* ==========================================================
  * 7. App-Status, Offline-Hinweise und Info-Akkordeons
  * ========================================================== */
@@ -536,9 +514,6 @@ document.querySelectorAll('.quick-link[href^="#"]').forEach(link=>{
 });
 
 
-
-
-/* ===== app/08-school-info.js ===== */
 /* ==========================================================
  * 8. Förderverein und dynamische Schulinformationen
  * ========================================================== */
@@ -675,9 +650,6 @@ async function loadSchoolInfoPages(){
 let schoolInfoLoadPromise=null;
 function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromise=loadSchoolInfoPages();return schoolInfoLoadPromise;}
 
-
-
-/* ===== app/09-analytics.js ===== */
 /* ==========================================================
  * 9. Anonyme Nutzungsstatistik
  * ========================================================== */
@@ -706,9 +678,6 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
 })();
 
 
-
-
-/* ===== app/10-search.js ===== */
 /* ==========================================================
  * 10. Globale Suche und Spracheingabe
  * ========================================================== */
@@ -825,9 +794,6 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  });
 
 })();
-
-
-/* ===== app/11-memory.js ===== */
 /* ==========================================================
  * Memory-Spiel – Förderverein-CI
  * Ausschließlich Originaldateien aus assets/ci/
@@ -895,10 +861,9 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   function flip(card){if(locked||finished||card.classList.contains('is-open')||card.classList.contains('is-matched'))return;startClock();card.classList.add('is-open');card.setAttribute('aria-label',card.querySelector('.memory-card-front img').alt);opened.push(card);if(opened.length!==2)return;moves++;movesNode.textContent=String(moves);const [first,second]=opened;if(first.dataset.key===second.dataset.key){first.classList.add('is-matched');second.classList.add('is-matched');first.disabled=true;second.disabled=true;matched++;opened=[];statusNode.textContent='Paar gefunden! Weiter so!';if(matched===Number(pairSelect.value))win()}else{locked=true;statusNode.textContent='Fast! Versuch es noch einmal.';window.setTimeout(()=>{opened.forEach(item=>{item.classList.remove('is-open');item.setAttribute('aria-label','Verdeckte Memory-Karte')});opened=[];locked=false},delays[difficultySelect.value])}}
   function celebrate(){const layer=section.querySelector('#memory-confetti');layer.replaceChildren();const colors=['#F0705A','#FFE35C','#B79CF2','#11705F','#F6F0E3'];for(let i=0;i<64;i++){const piece=document.createElement('i');piece.style.left=Math.random()*100+'%';piece.style.background=colors[i%colors.length];piece.style.setProperty('--fall',(.9+Math.random()*1.7)+'s');piece.style.setProperty('--drift',(Math.random()*180-90)+'px');piece.style.animationDelay=(Math.random()*.55)+'s';layer.append(piece)}layer.hidden=false;window.setTimeout(()=>{layer.hidden=true;layer.replaceChildren()},3600)}
   function win(){finished=true;stopTimer();timeNode.textContent=formatTime(seconds);const key=highscoreKey(),best=readBest();const record=!best||moves<best.moves||(moves===best.moves&&seconds<best.seconds);if(record){try{localStorage.setItem(key,JSON.stringify({moves,seconds}))}catch{}statusNode.textContent='Geschafft! Das ist dein neuer persönlicher Rekord!'}else statusNode.textContent='Geschafft! Alle Paare gefunden – prima gespielt!';renderBest();celebrate()}
-  startButton.addEventListener('click',startGame);restartButton.addEventListener('click',startGame);backButton.addEventListener('click',()=>{window.closeMemoryGame();openMore()});
+  startButton.addEventListener('click',startGame);restartButton.addEventListener('click',startGame);backButton.addEventListener('click',()=>{stopTimer();section.hidden=true;openMore()});
   pairSelect.addEventListener('change',renderBest);difficultySelect.addEventListener('change',renderBest);
   renderBest();
-  window.closeMemoryGame=function(){stopTimer();section.hidden=true;document.body.classList.remove('memory-open')};
-   window.openMemoryGame=function(){window.closeMemoryGame();showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();closeMore();document.body.classList.add('memory-open');section.hidden=false;config.hidden=false;playPanel.hidden=true;restartButton.hidden=true;document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));renderBest();requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}))};
+  window.openMemoryGame=function(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();closeMore();section.hidden=false;config.hidden=false;playPanel.hidden=true;restartButton.hidden=true;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));renderBest();requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}))};
   document.querySelector('[data-open-memory]')?.addEventListener('click',event=>{event.preventDefault();window.openMemoryGame()});
 })();
