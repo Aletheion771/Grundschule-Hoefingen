@@ -1,0 +1,102 @@
+/* Ö-Pacman – eigenständiges Spiel, Soft-CI, Original-Assets */
+(function(){
+ const section=document.querySelector('#pacman-game');if(!section)return;
+ const canvas=section.querySelector('#pacman-board'),ctx=canvas.getContext('2d');
+ const scoreNode=section.querySelector('#pacman-score'),livesNode=section.querySelector('#pacman-lives'),bestNode=section.querySelector('#pacman-best'),statusNode=section.querySelector('#pacman-status');
+ const startButton=section.querySelector('#pacman-start'),pauseButton=section.querySelector('#pacman-pause'),restartButton=section.querySelector('#pacman-restart'),backButton=section.querySelector('#pacman-back');
+ const rows=['###############','#.............#','#.###.###.###.#','#o#...#...#...#','#.#.#.#.#.#.#.#','#...#...#...#.#','###.###.###.###','#...#...#...#.#','#.#.#.#.#.#.#.#','#...#...#...#o#','#.###.###.###.#','#.............#','###############'];
+ const cols=15,rowCount=13,tile=30,stepMs=145,dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},BEST_KEY='fv-oepacman-best-v1';
+ const load=src=>{const img=new Image();img.src=src;return img};
+ const playerImg=load('./assets/ci/oe-jubel.svg'),enemyImgs=['oe-aufgeregt','oe-staunen','oe-verlegen','oe-rentier'].map(x=>load('./assets/ci/'+x+'.svg')),sparkle=load('./assets/ci/funkel.svg');
+ let maze=[],dots=0,score=0,lives=3,timer=null,tick=0,playing=false,paused=false;
+ let player={x:1,y:1,dir:'right',next:'right'},enemies=[];
+ function best(){try{return Number(localStorage.getItem(BEST_KEY)||0)}catch(_){return 0}}
+ function hud(){scoreNode.textContent=score;livesNode.textContent='♥ '.repeat(lives).trim()||'–';bestNode.textContent=best()}
+ function reset(){
+  maze=rows.map(r=>r.split(''));dots=maze.reduce((n,r)=>n+r.filter(c=>c==='.'||c==='o').length,0);
+  score=0;lives=3;tick=0;player={x:1,y:1,dir:'right',next:'right'};
+  enemies=[{x:13,y:1,dir:'left',image:0},{x:13,y:11,dir:'up',image:1},{x:1,y:11,dir:'right',image:2},{x:7,y:5,dir:'down',image:3}];hud();draw();
+ }
+ function wall(x,y){return y<0||y>=rowCount||x<0||x>=cols||maze[y][x]==='#'}
+ function move(o,dir){const d=dirs[dir];if(!d||wall(o.x+d.x,o.y+d.y))return false;o.x+=d.x;o.y+=d.y;o.dir=dir;return true}
+ function enemyMove(e){
+  const reverse={up:'down',down:'up',left:'right',right:'left'}[e.dir];
+  const options=Object.keys(dirs).filter(k=>!wall(e.x+dirs[k].x,e.y+dirs[k].y));
+  const forward=options.filter(k=>k!==reverse),pool=forward.length?forward:options;if(!pool.length)return;
+  const dir=Math.random()<.4?pool.slice().sort((a,b)=>{
+   const da=dirs[a],db=dirs[b];
+   return Math.abs(e.x+da.x-player.x)+Math.abs(e.y+da.y-player.y)-Math.abs(e.x+db.x-player.x)-Math.abs(e.y+db.y-player.y)
+  })[0]:pool[Math.floor(Math.random()*pool.length)];move(e,dir);
+ }
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function finish(win){
+  stop();playing=false;paused=false;pauseButton.disabled=true;startButton.disabled=false;startButton.textContent='Noch einmal spielen';
+  statusNode.textContent=win?'Juhu! Alle Funkelsterne gesammelt – du hast gewonnen!':'Oh je! Keine Leben mehr. Versuch es gleich noch einmal!';draw();
+ }
+ function collect(){
+  const c=maze[player.y][player.x];if(c!=='.'&&c!=='o')return;
+  maze[player.y][player.x]=' ';dots--;score+=c==='o'?50:10;
+  if(score>best())try{localStorage.setItem(BEST_KEY,String(score))}catch(_){}
+  hud();if(dots<=0)finish(true);
+ }
+ function hit(){
+  if(!enemies.some(e=>e.x===player.x&&e.y===player.y))return;
+  lives--;hud();if(lives<=0){finish(false);return}
+  statusNode.textContent='Huch! Ein Ö hat dich erwischt. Weiter geht’s!';
+  player={x:1,y:1,dir:'right',next:'right'};
+  enemies.forEach((e,i)=>Object.assign(e,{x:[13,13,1,7][i],y:[1,11,11,5][i]}));
+ }
+ function tickGame(){
+  tick++;if(!move(player,player.next))move(player,player.dir);collect();if(!playing)return;
+  if(tick%2===0)enemies.forEach(enemyMove);hit();if(!playing)return;draw();
+ }
+ function start(){
+  stop();reset();playing=true;paused=false;startButton.disabled=true;pauseButton.disabled=false;pauseButton.textContent='Pause';
+  statusNode.textContent='Los geht’s! Sammle alle Sterne und weiche den Ö-Figuren aus!';timer=setInterval(tickGame,stepMs);
+ }
+ function pause(){
+  if(!playing)return;
+  if(paused){paused=false;timer=setInterval(tickGame,stepMs);pauseButton.textContent='Pause';statusNode.textContent='Weiter geht’s!'}
+  else{paused=true;stop();pauseButton.textContent='Weiter';statusNode.textContent='Spiel pausiert.'}
+  draw();
+ }
+ function draw(){
+  const w=cols*tile,h=rowCount*tile;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  ctx.clearRect(0,0,w,h);ctx.fillStyle='#F6F0E3';ctx.fillRect(0,0,w,h);
+  for(let y=0;y<rowCount;y++)for(let x=0;x<cols;x++){
+   const c=maze[y][x],px=x*tile,py=y*tile;
+   if(c==='#'){ctx.fillStyle='#E8DFF5';ctx.fillRect(px+1,py+1,tile-2,tile-2);ctx.fillStyle='#D6C6EE';ctx.fillRect(px+5,py+5,tile-10,tile-10)}
+   else if(c==='.'){ctx.beginPath();ctx.fillStyle='#F0705A';ctx.arc(px+15,py+15,2.5,0,Math.PI*2);ctx.fill()}
+   else if(c==='o'){if(sparkle.complete&&sparkle.naturalWidth)ctx.drawImage(sparkle,px+5,py+5,20,20);else{ctx.beginPath();ctx.fillStyle='#FFE35C';ctx.arc(px+15,py+15,7,0,Math.PI*2);ctx.fill()}}
+  }
+  function sprite(img,x,y,color){const px=x*tile+3,py=y*tile+3;if(img.complete&&img.naturalWidth)ctx.drawImage(img,px,py,24,24);else{ctx.beginPath();ctx.fillStyle=color;ctx.arc(px+12,py+12,10,0,Math.PI*2);ctx.fill()}}
+  sprite(playerImg,player.x,player.y,'#F0705A');enemies.forEach((e,i)=>sprite(enemyImgs[e.image],e.x,e.y,['#B79CF2','#11705F','#F0705A','#E8B94F'][i]));
+  if(paused){ctx.fillStyle='rgba(246,240,227,.78)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#51466A';ctx.font='bold 25px Inter,Arial';ctx.textAlign='center';ctx.fillText('PAUSE',w/2,h/2)}
+ }
+ function direction(d){if(dirs[d])player.next=d}
+ section.querySelectorAll('[data-pacman-dir]').forEach(b=>b.addEventListener('click',()=>direction(b.dataset.pacmanDir)));
+ let touch=null;
+ canvas.addEventListener('pointerdown',e=>{touch={x:e.clientX,y:e.clientY}});
+ canvas.addEventListener('pointerup',e=>{
+  if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;
+  if(Math.max(Math.abs(dx),Math.abs(dy))>12)direction(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));touch=null;
+ });
+ window.addEventListener('keydown',e=>{
+  if(section.hidden)return;const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+  if(map[e.key]){e.preventDefault();direction(map[e.key])}if(e.key===' '&&playing){e.preventDefault();pause()}
+ });
+ startButton.addEventListener('click',start);restartButton.addEventListener('click',start);pauseButton.addEventListener('click',pause);
+ function closeGame(){stop();playing=false;section.hidden=true;openMore()}
+ backButton.addEventListener('click',closeGame);
+ window.openPacmanGame=function(){
+  showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();closeMore();
+  const memory=document.querySelector('#memory-game');if(memory)memory.hidden=true;
+  section.hidden=false;reset();playing=false;startButton.disabled=false;startButton.textContent='Spiel starten';pauseButton.disabled=true;
+  statusNode.textContent='Tippe auf Start und sammle alle Sterne!';
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));
+  requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}));
+ };
+ document.querySelector('[data-open-pacman]')?.addEventListener('click',e=>{e.preventDefault();window.openPacmanGame()});
+ document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(!section.hidden){stop();playing=false;section.hidden=true}}));
+ reset();
+})();
