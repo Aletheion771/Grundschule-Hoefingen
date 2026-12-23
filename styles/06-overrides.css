@@ -1590,3 +1590,30 @@ body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search
   .welcome .welcome-headline{font-size:clamp(27px,7vw,36px)!important}
   .welcome-pattern-image{background-size:360px 240px!important}
 }
+
+
+/* Build 115 – reserve at least one third of the hero width for the letter pattern */
+.welcome .welcome-frame{
+  width:66.6667%!important;
+  max-width:680px!important;
+  min-width:0!important;
+  padding:26px 18px!important;
+  gap:34px!important;
+}
+.welcome .welcome-logo{
+  width:min(48%,260px)!important;
+  max-height:64px!important;
+}
+.welcome .welcome-headline{
+  font-size:clamp(28px,3.8vw,44px)!important;
+}
+@media(max-width:600px){
+  .welcome .welcome-frame{
+    width:66.6667%!important;
+    max-width:none!important;
+    padding:18px 8px!important;
+    gap:18px!important;
+  }
+  .welcome .welcome-logo{width:82%!important;max-height:48px!important}
+  .welcome .welcome-headline{font-size:clamp(20px,5.8vw,28px)!important;overflow-wrap:anywhere}
+}
