@@ -1,0 +1,1200 @@
+nav[aria-label="Hauptnavigation"] a {
+  min-height:70px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  border-radius:0;
+  color:var(--ink);
+  text-decoration:none
+}
+nav[aria-label="Hauptnavigation"] a.active {
+  background:var(--yellow)
+}
+.nav-doodle {
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center
+}
+.nav-doodle svg {
+  width:100%;
+  height:100%;
+  overflow:visible
+}
+nav[aria-label="Hauptnavigation"] small {
+  font:700 14px Fredoka;
+  color:var(--ink)
+}
+footer {
+  padding:24px 18px 20px;
+  text-align:center;
+  color:var(--ink);
+  font:12px/1.5 Inter
+}
+footer a {
+  border-bottom:2px solid var(--coral);
+  text-decoration:none
+}
+:root[data-theme="dark"] {
+  color-scheme:light;
+  --coral:#F0705A;
+  --yellow:#FFE35C;
+  --lila:#B79CF2;
+  --paper:#F6F0E3;
+  --ink:#141414
+}
+:root[data-theme="dark"] .info-tile,:root[data-theme="dark"] .agenda-item,:root[data-theme="dark"] .calendar-day {
+  filter:none!important;
+  color:var(--ink)!important
+}
+:root[data-theme="dark"] .agenda-item.holiday-item {
+  background:var(--yellow)!important
+}
+:root[data-theme="dark"] .agenda-item.association-item,.agenda-item.care-item {
+  background:var(--lila)!important
+}
+.agenda-item.closed-item {
+  background:var(--coral)!important
+}
+:root[data-theme="dark"] .agenda-item:not(.holiday-item):not(.association-item) {
+  background:var(--coral)!important
+}
+.care-feature,.care-contact,.care-hours,.care-holiday,.fv-brand,.fv-fee-panel,.fv-activities-list>div,.fv-contact,.schedule-notice,.day-card,.period-block {
+  background:var(--paper)!important;
+  color:var(--ink)!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important
+}
+.care-feature:nth-of-type(3n+1),.fv-activities-list>div:nth-child(3n+1),.day-card:nth-child(3n+1) {
+  background:var(--lila)!important
+}
+.care-feature:nth-of-type(3n+2),.fv-activities-list>div:nth-child(3n+2),.day-card:nth-child(3n+2) {
+  background:var(--coral)!important
+}
+.care-feature:nth-of-type(3n),.fv-activities-list>div:nth-child(3n),.day-card:nth-child(3n) {
+  background:var(--yellow)!important
+}
+.care-feature h3,.care-contact h3,.care-hours h3,.care-holiday h3,.fv-activities-list b,.fv-fee-panel strong,.fv-contact strong,.schedule-item summary,.day-card h4 {
+  font:700 20px/1.1 Fredoka,sans-serif!important;
+  color:var(--ink)!important
+}
+.care-feature p,.care-contact p,.care-hours span,.care-holiday p,.fv-activities-list p,.schedule-notice p,.day-card-note {
+  color:var(--ink)!important;
+  font:14px/1.45 Inter,sans-serif!important
+}
+.care-icon {
+  display:none!important
+}
+.care-time,.care-time-list,.period-block strong {
+  color:var(--ink)!important;
+  font-family:'Hoefingen Hand',sans-serif!important
+}
+.care-paid,.care-phone,.schedule-source,.fv-homepage-link,.fv-fee-panel a {
+  display:inline-block;
+  padding:7px 12px;
+  border:0;
+  border-radius:0;
+  background:var(--yellow)!important;
+  color:var(--ink)!important;
+  font:700 13px Fredoka,sans-serif!important;
+  text-decoration:none
+}
+.care-phone.secondary {
+  background:var(--lila)!important
+}
+.care-holiday,.fv-fee-panel {
+  background:var(--yellow)!important
+}
+.fv-activities-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px
+}
+.fv-activities-list>div {
+  padding:12px!important
+}
+.fv-brand img {
+  max-width:72px;
+  object-fit:contain
+}
+.schedule-item {
+  overflow:hidden
+}
+.schedule-item>summary {
+  padding:13px 15px;
+  background:var(--lila);
+  cursor:pointer
+}
+.schedule-item:nth-of-type(even)>summary {
+  background:var(--yellow)
+}
+.schedule-content {
+  padding:10px
+}
+.week-grid,.day-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px
+}
+.period-block {
+  padding:9px!important;
+  margin:6px 0!important
+}
+.period-block small {
+  color:var(--ink)!important;
+  font:700 10px Inter,sans-serif!important
+}
+.info-note,.source-sync-status,.fv-sync-status,.translation-note {
+  color:var(--ink)!important;
+  font:13px/1.4 Inter,sans-serif!important
+}
+.info-card hr {
+  border:0;
+  border-top:1px solid var(--ink)
+}
+.info-card a:not(.info-call),.fv-contact a {
+  color:var(--ink)!important;
+  text-decoration-thickness:2px;
+  text-decoration-color:var(--coral)
+}
+.document-item summary {
+  font-family:'Hoefingen Hand',sans-serif!important;
+  color:var(--ink)!important
+}
+.document-open a {
+  display:inline-block;
+  padding:8px 11px;
+  background:var(--yellow);
+  border-radius:0;
+  color:var(--ink)!important;
+  font:700 13px Fredoka,sans-serif!important
+}
+@media(min-width:760px) {
+  .news-feed {
+    grid-template-columns:repeat(3,minmax(0,1fr))
+  }
+  .news-feed article.featured {
+    grid-column:span 2
+  }
+  .welcome {
+    min-height:310px
+  }
+}
+@media(max-width:600px) {
+  body {
+    padding-bottom:92px
+  }
+  .top {
+    padding:0 10px
+  }
+  .brand .school-logo {
+    max-width:110px
+  }
+  .beta-label {
+    padding:4px 7px
+  }
+  .top-actions {
+    gap:5px
+  }
+  .top-actions>button,.top-actions>.secure-menu>summary {
+    height:36px
+  }
+  main {
+    width:calc(100% - 30px);
+    margin-top:14px
+  }
+  .welcome {
+    min-height:222px;
+    padding:22px 18px
+  }
+  .welcome-copy {
+    width:66%
+  }
+  .welcome h1 {
+    font-size:clamp(31px,8vw,46px);
+    letter-spacing:-1px;
+    text-shadow:-2px 2px 0 var(--coral)
+  }
+  .welcome-signet {
+    right:0;
+    top:9%;
+    width:38%;
+    height:82%
+  }
+  .section-head {
+    margin:27px 0 13px
+  }
+  .section-head h2,.info-detail-title,.more-section h2 {
+    font-size:33px
+  }
+  .section-link {
+    font-size:13px
+  }
+  .news-feed {
+    grid-template-columns:1fr;
+    gap:10px
+  }
+  .news-feed article.featured {
+    grid-column:auto;
+    grid-template-columns:1fr
+  }
+  .news-feed article.featured .news-image {
+    height:160px;
+    min-height:0
+  }
+  .news-feed article .news-image {
+    height:150px
+  }
+  .news-content {
+    padding:14px
+  }
+  .news-content h3 {
+    font-size:23px
+  }
+  .info-tile-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px
+  }
+  .info-tile {
+    min-height:126px;
+    padding:10px 5px 12px
+  }
+  .info-tile .tile-icon {
+    width:50px;
+    height:54px
+  }
+  .info-tile .tile-title {
+    font-size:12px
+  }
+  .more-links {
+    grid-template-columns:1fr
+  }
+  .calendar-view-switch {
+    margin:10px 0 18px
+  }
+  .view-choice {
+    min-width:100px;
+    padding:9px 14px;
+    font-size:16px
+  }
+  .calendar-card {
+    padding:10px
+  }
+  .calendar-days,.calendar-weekdays {
+    gap:3px
+  }
+  .calendar-day {
+    min-height:37px;
+    font-size:13px
+  }
+  .agenda-item {
+    padding:10px
+  }
+  .agenda-date {
+    min-height:64px
+  }
+  .agenda-date b {
+    font-size:24px
+  }
+  .agenda-item strong {
+    font-size:18px
+  }
+  .agenda-item p {
+    font-size:12px
+  }
+  .agenda-doodle {
+    height:40px
+  }
+  nav[aria-label="Hauptnavigation"] a {
+    min-height:64px
+  }
+  .nav-doodle {
+    width:34px;
+    height:34px
+  }
+  nav[aria-label="Hauptnavigation"] small {
+    font-size:13px
+  }
+}
+@media(max-width:360px) {
+  .info-tile-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .info-tile {
+    min-height:120px
+  }
+  .welcome-copy {
+    width:70%
+  }
+  .welcome-signet {
+    width:34%
+  }
+}
+/* FINAL REFINEMENT — Header and calendar */
+.top:before {
+  display:none!important
+}
+.top {
+  height:88px!important;
+  min-height:88px!important;
+  padding:8px 16px!important;
+  gap:12px!important;
+  background:var(--paper)!important;
+  border-bottom:2px solid var(--ink)!important;
+  box-shadow:none!important
+}
+.brand {
+  display:flex!important;
+  align-items:center!important;
+  flex:0 0 auto!important
+}
+.brand .school-logo {
+  filter:none!important
+}
+.beta-label {
+  display:flex!important;
+  align-items:center!important;
+  gap:7px!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important
+}
+.beta-label .build-number {
+  font:800 11px Inter,sans-serif!important
+}
+.beta-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--coral);
+  display:inline-block
+}
+.top-actions {
+  display:flex!important;
+  align-items:center!important;
+  margin-left:auto!important
+}
+.top-actions>button,.top-actions>.secure-menu>summary {
+  box-shadow:none!important
+}
+.top-actions svg,.secure-menu summary svg {
+  height:25px
+}
+.secure-panel {
+  border-radius:0!important;
+  box-shadow:4px 4px 0 var(--ink)!important
+}
+.agenda-item {
+  display:grid!important;
+  grid-template-columns:76px minmax(0,1fr) 58px!important;
+  align-items:center!important;
+  gap:14px!important;
+  padding:16px!important;
+  background:var(--coral)!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:var(--ink)!important
+}
+.agenda-item.holiday-item {
+  background:var(--yellow)!important
+}
+.agenda-item.association-item,.agenda-item.care-item {
+  background:var(--lila)!important
+}
+.agenda-item:has(.event-category:not(.holiday-category):not(.association-category):not(.care-category)) {
+  background:var(--coral)!important
+}
+.agenda-date,.agenda-date.holiday-date,.agenda-date.association-date,.agenda-date:not(.holiday-date) {
+  min-height:76px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  padding:8px 4px!important;
+  background:rgba(251, 248, 241, .52)!important;
+  border:0!important;
+  border-radius:0!important;
+  color:var(--ink)!important;
+  text-align:center!important
+}
+.agenda-date b {
+  font:700 29px/1 Fredoka,sans-serif!important;
+  color:var(--ink)!important
+}
+.agenda-date small {
+  font:700 13px/1 Inter,sans-serif!important;
+  color:var(--ink)!important;
+  text-transform:uppercase
+}
+.agenda-item>div:nth-child(2) {
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:5px!important
+}
+.agenda-item strong {
+  display:block!important;
+  margin:0!important;
+  color:var(--ink)!important;
+  font:700 22px/1.08 Fredoka,sans-serif!important;
+  overflow-wrap:anywhere
+}
+.agenda-item p {
+  margin:0!important;
+  color:var(--ink)!important;
+  font:14px/1.35 Inter,sans-serif!important;
+  opacity:.82
+}
+.event-category,.event-category.holiday-category,.event-category.association-category,.event-category:not(.holiday-category) {
+  display:inline-block!important;
+  margin:0!important;
+  padding:5px 9px!important;
+  background:rgba(251, 248, 241, .58)!important;
+  border:0!important;
+  border-radius:0!important;
+  color:var(--ink)!important;
+  font:700 12px/1.2 Fredoka,sans-serif!important
+}
+.agenda-doodle {
+  width:54px!important;
+  height:54px!important;
+  display:grid!important;
+  place-items:center!important;
+  align-self:center!important;
+  justify-self:center!important
+}
+.agenda-doodle svg {
+  width:100%!important;
+  height:100%!important;
+  overflow:visible
+}
+.calendar-day.has-event,.calendar-day.has-school-event {
+  background:var(--coral)!important;
+  color:var(--ink)!important
+}
+.calendar-day.has-holiday {
+  background:var(--yellow)!important;
+  color:var(--ink)!important
+}
+.calendar-day.has-association-event {
+  background:var(--lila)!important;
+  color:var(--ink)!important
+}
+.calendar-day.has-holiday.has-school-event {
+  background:linear-gradient(135deg,var(--yellow) 0 50%,var(--coral) 50% 100%)!important;
+  color:var(--ink)!important
+}
+.calendar-day.selected,.calendar-day.selected.has-holiday,.calendar-day.selected.has-school-event,.calendar-day.selected.has-association-event {
+  background:var(--lila)!important;
+  color:var(--ink)!important;
+  box-shadow:inset 0 0 0 2px var(--ink)!important
+}
+.calendar-day.has-event:after {
+  background:var(--ink)!important
+}
+.calendar-legend .holiday-legend i {
+  background:var(--yellow)!important;
+  border:1px solid var(--ink)
+}
+.calendar-legend .association-legend i {
+  background:var(--lila)!important
+}
+.calendar-legend i {
+  background:var(--coral)!important
+}
+@media(max-width:600px) {
+  .top {
+    gap:7px!important
+  }
+  .brand .school-logo {
+    max-width:94px!important
+  }
+  .beta-label {
+    gap:5px!important;
+    padding:5px 7px!important;
+    font-size:10px!important
+  }
+  .beta-label .build-number {
+    font-size:10px!important
+  }
+  .top-actions {
+    gap:5px!important
+  }
+  .top-actions>button,.top-actions>.secure-menu>summary {
+    height:38px!important
+  }
+  .top-actions svg,.secure-menu summary svg {
+    height:23px
+  }
+  .agenda-item {
+    grid-template-columns:58px minmax(0,1fr) 42px!important;
+    gap:9px!important;
+    padding:11px!important
+  }
+  .agenda-date {
+    min-height:66px!important
+  }
+  .agenda-date b {
+    font-size:24px!important
+  }
+  .agenda-item strong {
+    font-size:19px!important
+  }
+  .agenda-item p {
+    font-size:13px!important
+  }
+  .agenda-doodle {
+    width:40px!important;
+    height:40px!important
+  }
+}
+@media(max-width:370px) {
+  .brand .school-logo {
+    width:80px!important;
+    max-width:80px!important
+  }
+  .top {
+    gap:5px!important;
+    padding-right:8px!important
+  }
+  .beta-label {
+    font-size:9px!important;
+    padding:4px 5px!important
+  }
+  .top-actions>button,.top-actions>.secure-menu>summary {
+    width:34px!important;
+    height:34px!important
+  }
+}
+/* Header: official Förderverein logo, transparent SVG */
+.top {
+  height:88px;
+  min-height:88px;
+  align-items:flex-start;
+  padding-top:8px;
+  padding-bottom:8px;
+  background:var(--paper);
+  border-bottom:2px solid var(--ink)
+}
+.top .brand {
+  flex:0 1 auto
+}
+.top .brand .school-logo {
+  object-position:left center
+}
+.top .beta-label {
+  top:auto;
+  bottom:7px;
+  left:50%;
+  z-index:1
+}
+.top .top-actions {
+  margin-top:7px;
+  gap:7px
+}
+@media(max-width:600px) {
+  .top {
+    padding:6px 9px 7px
+  }
+  .top .brand {
+    width:calc(100% - 95px);
+    max-width:220px
+  }
+  .top .brand .school-logo {
+    max-height:58px;
+    max-width:220px
+  }
+  .top .beta-label {
+    bottom:4px;
+    padding:2px 7px
+  }
+  .top .top-actions {
+    margin-top:3px;
+    gap:5px
+  }
+  .top .top-actions>button,.top .top-actions>.secure-menu>summary {
+    height:34px
+  }
+}
+/* Build 103 — finale Header-, Link- und Installationskorrekturen */
+.top {
+  height:82px!important;
+  min-height:82px!important;
+  padding:7px 12px!important;
+  background:var(--paper)!important;
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  outline:0!important
+}
+.brand {
+  height:100%!important;
+  flex:0 1 auto!important;
+  justify-content:flex-start!important;
+  min-width:0!important
+}
+.brand .school-logo {
+  display:block!important;
+  width:190px!important;
+  height:64px!important;
+  max-width:45vw!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important
+}
+.beta-label {
+  position:absolute!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  margin:0!important;
+  padding:5px 8px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:var(--yellow)!important;
+  color:var(--ink)!important;
+  font:600 10px/1.2 Inter,sans-serif!important;
+  box-shadow:none!important
+}
+.beta-label .build-number {
+  color:var(--ink)!important;
+  font-weight:800!important
+}
+.top-actions {
+  gap:6px!important;
+  margin-left:auto!important
+}
+.top-actions>button,.top-actions>.secure-menu>summary {
+  width:36px!important;
+  height:36px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:var(--yellow)!important;
+  box-shadow:none!important;
+  outline:0!important
+}
+.top-actions svg,.secure-menu summary svg {
+  width:24px!important;
+  height:24px!important
+}
+.secure-panel {
+  border:0!important;
+  box-shadow:0 5px 18px rgba(20, 20, 20, .14)!important
+}
+.install-help {
+  margin:18px 0!important;
+  padding:12px 0!important;
+  border:0!important;
+  border-top:0!important;
+  border-bottom:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important
+}
+.install-help summary {
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  color:var(--ink)!important
+}
+.install-help>div,.install-help p {
+  color:var(--ink)!important
+}
+.news-feed article,.news-feed article.past {
+  opacity:1!important
+}
+.news-feed article .meta,.news-feed article .meta time,.news-feed article .meta span {
+  color:var(--ink)!important;
+  opacity:1!important
+}
+.news-feed article h3,.news-feed article .news-content h3,
+.news-feed article p,.news-feed article .news-content p,
+.news-feed article a,.news-feed article .news-content a,
+.news-feed article .news-state,.news-feed article .news-state * {
+  color:var(--ink)!important;
+  opacity:1!important
+}
+.news-feed article a,.news-feed article .news-content a {
+  border-color:var(--coral)!important;
+  text-decoration:none!important;
+  text-decoration-color:var(--coral)!important
+}
+.section-link,.section-link:visited,.news-content a:visited,
+.news-feed article a:visited,.info-card a,.info-card a:visited,
+.document-link-list a,.document-open a,.fv-links a {
+  color:var(--ink)!important
+}
+.section-link {
+  border-color:var(--coral)!important
+}
+.news-state {
+  background:var(--yellow)!important;
+  color:var(--ink)!important
+}
+@media(max-width:600px) {
+  .top {
+    gap:4px!important
+  }
+  .brand .school-logo {
+    width:150px!important;
+    height:58px!important;
+    max-width:43vw!important
+  }
+  .beta-label {
+    font-size:9px!important;
+    padding:5px 6px!important
+  }
+  .beta-label .build-number {
+    font-size:9px!important
+  }
+  .top-actions {
+    gap:4px!important
+  }
+  .top-actions>button,.top-actions>.secure-menu>summary {
+    width:34px!important;
+    height:34px!important
+  }
+  .top-actions svg,.secure-menu summary svg {
+    width:22px!important;
+    height:22px!important
+  }
+}
+/* Build 104 — Moodboard-Linkzeichen, Info-Unterseiten und stabiler Header */
+.top {
+  position:sticky!important;
+  top:0!important;
+  z-index:30!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;
+  column-gap:8px!important;
+  height:82px!important;
+  min-height:82px!important;
+  padding:7px 12px!important;
+  background:var(--paper)!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.top .brand {
+  width:auto!important;
+  max-width:100%!important;
+  height:64px!important;
+  min-width:0!important;
+  display:flex!important;
+  align-items:center!important;
+  flex:0 1 auto!important
+}
+.top .brand .school-logo {
+  display:block!important;
+  width:min(220px,100%)!important;
+  height:62px!important;
+  max-width:100%!important;
+  max-height:62px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important
+}
+.top .beta-label {
+  align-self:center!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:5px!important;
+  margin:0!important;
+  padding:6px 9px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:var(--yellow)!important;
+  color:var(--ink)!important;
+  font:700 10px/1.1 Inter,sans-serif!important;
+  white-space:nowrap!important;
+  box-shadow:none!important
+}
+.top .beta-label .build-number {
+  font:800 10px/1.1 Inter,sans-serif!important;
+  color:var(--ink)!important
+}
+.top .top-actions {
+  margin:0!important
+}
+.top .top-actions>button,.top .top-actions>.secure-menu>summary {
+  border-radius:50%!important;
+  background:var(--yellow)!important;
+  box-shadow:none!important;
+  outline:0!important
+}
+.top .top-actions svg,.top .secure-menu summary svg {
+  height:23px!important
+}
+@media(max-width:600px) {
+  .top {
+    column-gap:5px!important
+  }
+  .top .brand {
+    height:60px!important;
+    width:auto!important
+  }
+  .top .brand .school-logo {
+    height:56px!important;
+    max-height:56px!important
+  }
+  .top .beta-label {
+    font-size:9px!important;
+    padding:5px 6px!important;
+    gap:3px!important
+  }
+  .top .beta-label .build-number {
+    font-size:9px!important
+  }
+  .top .top-actions {
+    gap:4px!important
+  }
+  .top .top-actions>button,.top .top-actions>.secure-menu>summary {
+    height:34px!important
+  }
+  .top .top-actions svg,.top .secure-menu summary svg {
+    height:21px!important
+  }
+}
+@media(max-width:370px) {
+  .top {
+    column-gap:3px!important;
+    padding-left:7px!important;
+    padding-right:7px!important
+  }
+  .top .brand .school-logo {
+    width:min(150px,100%)!important
+  }
+  .top .beta-label {
+    font-size:8px!important;
+    padding:4px 5px!important
+  }
+  .top .beta-label .build-number {
+    font-size:8px!important
+  }
+  .top .top-actions>button,.top .top-actions>.secure-menu>summary {
+    width:31px!important;
+    height:31px!important
+  }
+}
+/* Hand-drawn external-link arrow: no emoji, no blue square */
+a[target="_blank"]:not(.more-link):after {
+  content:"";
+  display:inline-block;
+  vertical-align:-.18em;
+  width:1.12em;
+  height:1.12em;
+  margin-left:.28em;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 24 Q10 18 17 12 L23 7 M13 7 L24 6 L24 17' fill='none' stroke='%23141414' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M4 10l-2-3 M8 6L7 2' stroke='%23F1705A' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")
+}
+a[target="_blank"]:not(.more-link) {
+  color:var(--ink)!important;
+  text-decoration-color:var(--coral)!important
+}
+a[target="_blank"]:not(.more-link):hover {
+  color:var(--ink)!important
+}
+/* Information detail pages: restore full-width content and avoid narrow grid columns */
+#info-detail-content {
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important
+}
+#info-detail-content .info-card,
+#info-detail-content .care-card,
+#info-detail-content .foerderverein-card,
+#info-detail-content .schedule-card {
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  padding:18px!important;
+  margin:0 0 14px!important;
+  background:transparent!important;
+  color:var(--ink)!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important
+}
+#info-detail-content .care-feature {
+  display:block!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  padding:20px!important;
+  margin:0 0 14px!important;
+  background:var(--lila)!important;
+  color:var(--ink)!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important
+}
+#info-detail-content .care-feature:nth-of-type(3n+2) {
+  background:var(--coral)!important
+}
+#info-detail-content .care-feature:nth-of-type(3n) {
+  background:var(--yellow)!important
+}
+#info-detail-content .care-feature>.care-icon {
+  display:none!important
+}
+#info-detail-content .care-feature>div:not(.care-icon) {
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important
+}
+#info-detail-content .care-feature h3 {
+  margin:0 0 10px!important;
+  font:700 25px/1.05 Fredoka,sans-serif!important;
+  color:var(--ink)!important
+}
+#info-detail-content .care-feature p,
+#info-detail-content .care-feature .care-time,
+#info-detail-content .care-feature .care-time-list,
+#info-detail-content .care-feature .care-time-list span {
+  width:100%!important;
+  max-width:none!important;
+  color:var(--ink)!important
+}
+#info-detail-content .care-feature p {
+  font:16px/1.5 Inter,sans-serif!important
+}
+#info-detail-content .care-time-list {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important
+}
+#info-detail-content .care-time-list>span {
+  display:flex!important;
+  flex-direction:column!important;
+  gap:4px!important;
+  padding:12px!important;
+  background:rgba(251, 248, 241, .72)!important;
+  color:var(--ink)!important
+}
+#info-detail-content .care-time-list b,
+#info-detail-content .care-time-list strong,
+#info-detail-content .care-time-list small {
+  color:var(--ink)!important
+}
+#info-detail-content .care-paid {
+  display:inline-block!important;
+  margin-top:8px!important;
+  background:var(--yellow)!important;
+  color:var(--ink)!important
+}
+#info-detail-content .care-contact,
+#info-detail-content .care-hours,
+#info-detail-content .care-holiday,
+#info-detail-content .fv-fee-panel,
+#info-detail-content .fv-contact {
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  padding:18px!important;
+  margin:0 0 14px!important;
+  background:var(--paper)!important;
+  color:var(--ink)!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important
+}
+#info-detail-content .care-contact h3,
+#info-detail-content .care-hours h3,
+#info-detail-content .care-holiday h3,
+#info-detail-content .fv-contact strong {
+  color:var(--ink)!important;
+  font:700 22px/1.1 Fredoka,sans-serif!important
+}
+#info-detail-content .care-contact p,
+#info-detail-content .care-hours span,
+#info-detail-content .care-holiday p {
+  color:var(--ink)!important
+}
+#info-detail-content .week-grid,
+#info-detail-content .day-grid {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  width:100%!important
+}
+#info-detail-content .day-card {
+  width:100%!important;
+  min-width:0!important;
+  padding:14px!important
+}
+#info-detail-content .fv-activities-list {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  width:100%!important
+}
+#info-detail-content .fv-activities-list>div {
+  width:100%!important;
+  min-width:0!important;
+  padding:14px!important;
+  background:var(--lila)!important;
+  color:var(--ink)!important
+}
+#info-detail-content .fv-activities-list>div:nth-child(3n+2) {
+  background:var(--coral)!important
+}
+#info-detail-content .fv-activities-list>div:nth-child(3n) {
+  background:var(--yellow)!important
+}
+#info-detail-content .fv-activities-list p,
+#info-detail-content .fv-activities-list b {
+  color:var(--ink)!important
+}
+#info-detail-content .document-item {
+  min-width:0!important
+}
+#info-detail-content .document-item summary {
+  color:var(--ink)!important
+}
+#info-detail-content .document-open a,
+#info-detail-content .info-call,
+#info-detail-content .care-phone {
+  color:var(--ink)!important;
+  background:var(--yellow)!important
+}
+#info-detail-content .info-card p,
+#info-detail-content .info-card li,
+#info-detail-content .info-note,
+#info-detail-content .source-sync-status {
+  color:var(--ink)!important
+}
+@media(max-width:600px) {
+  #info-detail-content .info-card {
+    padding:10px 0!important
+  }
+  #info-detail-content .care-feature {
+    padding:17px!important
+  }
+  #info-detail-content .care-feature h3 {
+    font-size:22px!important
+  }
+  #info-detail-content .care-feature p {
+    font-size:15px!important
+  }
+  #info-detail-content .care-time-list,
+ #info-detail-content .week-grid,
+ #info-detail-content .day-grid,
+ #info-detail-content .fv-activities-list {
+    grid-template-columns:1fr!important
+  }
+  #info-detail-content .care-contact,
+ #info-detail-content .care-hours,
+ #info-detail-content .care-holiday {
+    padding:16px!important
+  }
+}
+/* Build 105 — original Pflicht/Spaß welcome artwork */
+.welcome {
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:684/200!important;
+  padding:0!important;
+  display:block!important;
+  overflow:hidden!important;
+  background:#FFE35C!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important
+}
+.welcome-copy,.welcome-signet {
+  display:none!important
+}
+.welcome:before {
+  background:#FFE35C url("./pflicht-spass-banner-original.webp?v=64") center/contain no-repeat!important
+}
+@media(min-width:760px) {
+  .welcome {
+    min-height:0!important
+  }
+}
+@media(max-width:600px) {
+  main .welcome {
+    padding:0!important
+  }
+}
+/* Build 105 — Forms page: stable, readable document list */
+#info-detail-content [data-dynamic-source="forms"] {
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  color:var(--ink)!important
+}
+#info-detail-content [data-dynamic-source="forms"]>p:first-child {
+  margin:0 0 18px!important;
+  padding:0!important;
+  color:var(--ink)!important;
+  font:16px/1.5 Inter,sans-serif!important
+}
+#info-detail-content .document-link-list {
+  display:flex!important;
+  flex-direction:column!important;
+  gap:12px!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important
+}
+#info-detail-content .document-item {
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:var(--lila)!important;
+  color:var(--ink)!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important
+}
+#info-detail-content .document-item:nth-child(3n+1) {
+  background:var(--coral)!important
+}
+#info-detail-content .document-item:nth-child(3n+2) {
+  background:var(--lila)!important
+}
+#info-detail-content .document-item:nth-child(3n) {
+  background:var(--yellow)!important
+}
+#info-detail-content .document-item>summary {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  width:100%!important;
+  min-height:78px!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  list-style:none!important;
+  color:var(--ink)!important;
+  background:transparent!important;
+  border:0!important;
+  font:700 21px/1.15 Fredoka,sans-serif!important;
+  cursor:pointer!important
+}
