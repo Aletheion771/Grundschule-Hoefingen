@@ -1738,3 +1738,70 @@ body.favorites-open main {
     height:38px;
   }
 }
+
+
+/* Build 119 – Favoriten im CI-Schriftsystem und Startseiten-Link im Kartenraster */
+.home-favorites-strip {
+  width:auto!important;
+  max-width:none;
+  margin:22px 16px 34px!important;
+  padding:clamp(15px,3vw,22px)!important;
+  background:#F0705A!important;
+  color:#141414!important;
+}
+.home-favorites-strip .home-favorites-link {
+  justify-content:flex-start!important;
+  margin:0!important;
+  gap:14px!important;
+}
+.home-favorites-copy strong {
+  font:700 17px/1.2 Inter,Arial,sans-serif!important;
+  text-transform:none!important;
+}
+.home-favorites-copy small {
+  font:400 14px/1.35 "Hoefingen Hand",sans-serif!important;
+}
+.home-favorites-arrow {
+  font-family:Inter,Arial,sans-serif!important;
+}
+.favorites-section .section-head h2 {
+  font-family:"Hoefingen Bubble",sans-serif!important;
+  font-size:clamp(30px,7vw,46px)!important;
+  line-height:.98!important;
+  text-transform:uppercase!important;
+  letter-spacing:0!important;
+}
+.favorites-section .section-kicker,
+.favorites-section .favorite-kind {
+  font-family:"Hoefingen Hand",sans-serif!important;
+  font-weight:400!important;
+  letter-spacing:.04em!important;
+}
+.favorites-section .favorites-intro {
+  font-family:Inter,Arial,sans-serif!important;
+  font-size:16px!important;
+  line-height:1.55!important;
+}
+.favorites-section .favorites-filters button,
+.favorites-section .favorite-open,
+.favorites-section .section-link {
+  font-family:Inter,Arial,sans-serif!important;
+}
+.favorites-section .favorite-card b {
+  font-family:"Hoefingen Bubble",sans-serif!important;
+  text-transform:uppercase!important;
+}
+.favorites-section .favorite-card small {
+  font-family:"Hoefingen Hand",sans-serif!important;
+  font-size:14px!important;
+  line-height:1.35!important;
+}
+body.favorites-open main {
+  display:none!important;
+}
+@media(max-width:600px) {
+  .home-favorites-strip {
+    margin:18px 16px 28px!important;
+    padding:16px!important;
+  }
+}
