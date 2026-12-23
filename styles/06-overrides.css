@@ -1224,3 +1224,5 @@ body :is(a,a:link,a:visited,a:hover,a:active){
 @keyframes memory-confetti-fall{to{transform:translate(var(--drift),110vh) rotate(760deg);opacity:.85}}
 @media(max-width:600px){.memory-section{padding:14px}.memory-heading-mascot{width:66px;height:66px}.memory-config{grid-template-columns:1fr;padding:13px}.memory-primary{grid-column:auto}.memory-board{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.memory-card-front{padding:6px}.memory-stats{gap:5px}.memory-stats>div{padding:8px}.memory-stats small{font-size:11px}.memory-stats strong{font-size:14px}.memory-status{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.memory-card-inner{transition:none}.memory-confetti i{animation-duration:.01ms}}
+
+.memory-card[data-key="wortmarke-hell-auf-dunkel"] .memory-card-front{background:#141414}
