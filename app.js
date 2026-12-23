@@ -979,14 +979,24 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  function closeGame(){stop();playing=false;section.hidden=true;openMore()}
  backButton.addEventListener('click',closeGame);
  window.openPacmanGame=function(){
-  showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();closeMore();
-  const memory=document.querySelector('#memory-game');if(memory)memory.hidden=true;
-  section.hidden=false;reset();playing=false;startButton.disabled=false;startButton.textContent='Spiel starten';pauseButton.disabled=true;
+  try{if(typeof showHomeContent==='function')showHomeContent(false)}catch(e){console.warn(e)}
+  try{if(typeof closeNewsDetail==='function')closeNewsDetail(false)}catch(e){console.warn(e)}
+  try{if(typeof closeCalendar==='function')closeCalendar()}catch(e){}
+  try{if(typeof closeInfoViews==='function')closeInfoViews()}catch(e){}
+  try{if(typeof closeMore==='function')closeMore()}catch(e){}
+  ['.welcome','#news','#home-dashboard','.home-favorites-strip','#all-news-view','#news-detail-view','#calendar','#info-dashboard','#info-detail-view','#more','#memory-game','#favorites'].forEach(selector=>{const el=document.querySelector(selector);if(el)el.hidden=true});
+  stop();playing=false;paused=false;
+  section.hidden=false;section.removeAttribute('hidden');section.style.setProperty('display','block','important');section.style.visibility='visible';
+  reset();startButton.disabled=false;startButton.textContent='Spiel starten';pauseButton.disabled=true;pauseButton.textContent='Pause';
   statusNode.textContent='Tippe auf Start und sammle alle Sterne!';
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));
+  window.scrollTo({top:0,behavior:'instant'});
   requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}));
  };
- document.querySelector('[data-open-pacman]')?.addEventListener('click',e=>{e.preventDefault();window.openPacmanGame()});
+ document.addEventListener('click',event=>{
+  const trigger=event.target.closest('[data-open-pacman]');if(!trigger)return;
+  event.preventDefault();event.stopPropagation();window.openPacmanGame();
+ },true);
  document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(!section.hidden){stop();playing=false;section.hidden=true}}));
  reset();
 })();
