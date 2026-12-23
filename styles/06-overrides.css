@@ -2645,3 +2645,19 @@ body #memory-game.memory-section[hidden]{
 @media(max-width:600px){
   .home-favorites-strip .home-favorites-copy strong {font-size:clamp(23px,4vw,31px)!important}
 }
+
+/* Build 138 – Ö-Pacman im Soft-CI-Stil */
+.pacman-section[hidden],#pacman-game[hidden]{display:none!important}
+.pacman-section{width:min(100% - 28px,620px);margin:10px auto 30px;padding:0 0 24px;color:#292536}
+.pacman-heading{display:grid;grid-template-columns:minmax(0,1fr) 76px;align-items:center;gap:12px;padding:17px 16px;margin-bottom:12px;background:#F6F0E3}
+.pacman-heading h2{margin:4px 0 5px;font:400 clamp(25px,5vw,34px)/1.05 "Hoefingen Bubble",sans-serif;letter-spacing:0;text-transform:uppercase}
+.pacman-heading p{margin:0;font:400 14px/1.45 Inter,Arial,sans-serif;color:#514B5B}.pacman-heading img{width:72px;height:72px;object-fit:contain}
+.pacman-scorebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 10px}.pacman-scorebar>div{display:flex;flex-direction:column;gap:3px;padding:9px 10px;background:#EEE7F8;text-align:center}
+.pacman-scorebar small{font:600 10px/1.2 Inter,Arial,sans-serif;letter-spacing:.07em;color:#655A75}.pacman-scorebar strong{font:600 16px/1.25 Inter,Arial,sans-serif;color:#30283D;white-space:nowrap}
+.pacman-board-wrap{padding:9px;background:#EEE7F8}#pacman-board{display:block;width:100%;height:auto;max-width:450px;margin:0 auto;touch-action:none}
+.pacman-status{min-height:22px;margin:12px 0;text-align:center;font:500 14px/1.4 Inter,Arial,sans-serif;color:#51466A}.pacman-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pacman-actions button,.pacman-back{min-height:42px;padding:9px 15px;border:0;border-radius:0;font:600 13px/1.2 Inter,Arial,sans-serif;cursor:pointer}.pacman-primary{background:#B79CF2;color:#292536}.pacman-secondary,.pacman-back{background:#EEE7F8;color:#393047}.pacman-actions button:disabled{opacity:.45;cursor:default}
+.pacman-controls{display:flex;flex-direction:column;align-items:center;gap:6px;margin:15px auto 8px}.pacman-controls>div{display:flex;gap:6px}.pacman-controls button{width:48px;height:43px;border:0;border-radius:0;background:#B79CF2;color:#292536;font:600 21px/1 Inter,Arial,sans-serif;touch-action:manipulation}.pacman-controls button:active{background:#F0705A}
+.pacman-help{margin:10px auto 16px;max-width:420px;text-align:center;font:400 12px/1.5 Inter,Arial,sans-serif;color:#6A6470}.pacman-back{display:block;margin:0 auto}
+.pacman-launch-symbol{position:relative}.pacman-launch-symbol img{position:absolute;width:29px;height:29px;object-fit:contain}.pacman-launch-symbol img:first-child{left:5px;top:3px}.pacman-launch-symbol img:nth-child(2){right:3px;top:0;width:17px;height:17px}.pacman-launch-symbol img:nth-child(3){right:2px;bottom:2px;width:23px;height:23px}
+@media(max-width:600px){.pacman-section{width:calc(100% - 24px);margin:6px auto 22px}.pacman-heading{grid-template-columns:minmax(0,1fr) 58px;padding:13px 12px;gap:8px}.pacman-heading img{width:56px;height:56px}.pacman-scorebar>div{padding:8px 4px}.pacman-scorebar strong{font-size:14px}.pacman-board-wrap{padding:5px}.pacman-controls button{width:52px;height:46px}}
