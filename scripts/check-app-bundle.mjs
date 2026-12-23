@@ -14,7 +14,8 @@ const sources = [
   'app/07-app-state.js',
   'app/08-school-info.js',
   'app/09-analytics.js',
-  'app/10-search.js'
+  'app/10-search.js',
+  'app/11-memory.js'
 ];
 const [bundle, ...parts] = await Promise.all([
   readFile(path.join(root, 'app.js'), 'utf8'),
