@@ -1670,3 +1670,71 @@ body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search
   color:#141414!important;
 }
 .home-favorites-link :is(span){color:#141414!important}
+
+
+/* Build 118 – Favoriten als eigenständige Ansicht und CI-roter Startseitenstreifen */
+.home-favorites-strip {
+  display:block;
+  width:100vw;
+  margin:22px calc(50% - 50vw) 34px;
+  padding:18px max(24px,calc((100vw - 640px)/2));
+  background:#F0705A;
+  color:#141414;
+}
+.home-favorites-strip .home-favorites-link {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  width:100%;
+  min-height:58px;
+  color:#141414!important;
+  text-decoration:none!important;
+}
+.home-favorites-link>img {
+  display:block;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+.home-favorites-copy {
+  display:flex;
+  flex:1 1 auto;
+  min-width:0;
+  flex-direction:column;
+  gap:3px;
+}
+.home-favorites-copy strong {
+  font-size:1.12rem;
+  line-height:1.2;
+  font-weight:800;
+}
+.home-favorites-copy small {
+  font-size:.78rem;
+  line-height:1.35;
+  font-weight:500;
+}
+.home-favorites-arrow {
+  flex:0 0 auto;
+  font-size:1.65rem;
+  line-height:1;
+}
+.favorites-section {
+  position:relative;
+  z-index:1;
+}
+body.favorites-open main {
+  display:none;
+}
+@media(max-width:600px) {
+  .home-favorites-strip {
+    margin-top:18px;
+    margin-bottom:28px;
+    padding:16px 24px;
+  }
+  .home-favorites-link>img {
+    flex-basis:38px;
+    width:38px;
+    height:38px;
+  }
+}
