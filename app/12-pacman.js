@@ -7,7 +7,7 @@
  const rows=['###############','#.............#','#.###.###.###.#','#o#...#...#...#','#.#.#.#.#.#.#.#','#...#...#...#.#','###.###.###.###','#...#...#...#.#','#.#.#.#.#.#.#.#','#...#...#...#o#','#.###.###.###.#','#.............#','###############'];
  const cols=15,rowCount=13,tile=30,stepMs=145,dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},BEST_KEY='fv-oepacman-best-v1';
  const load=src=>{const img=new Image();img.src=src;return img};
- const playerImg=load('./assets/ci/oe-jubel.svg'),enemyImgs=['oe-aufgeregt','oe-staunen','oe-verlegen','oe-rentier'].map(x=>load('./assets/ci/'+x+'.svg')),sparkle=load('./assets/ci/funkel.svg');
+ const enemyImgs=['oe-aufgeregt','oe-staunen','oe-verlegen','oe-rentier'].map(x=>load('./assets/ci/'+x+'.svg')),sparkle=load('./assets/ci/funkel.svg');
  let maze=[],dots=0,score=0,lives=3,timer=null,tick=0,playing=false,paused=false;
  let player={x:1,y:1,dir:'right',next:'right'},enemies=[];
  function best(){try{return Number(localStorage.getItem(BEST_KEY)||0)}catch(_){return 0}}
@@ -60,6 +60,14 @@
   else{paused=true;stop();pauseButton.textContent='Weiter';statusNode.textContent='Spiel pausiert.'}
   draw();
  }
+ function drawPacman(){
+  const cx=player.x*tile+tile/2,cy=player.y*tile+tile/2,r=11.5;
+  const angle={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2}[player.dir]||0;
+  const mouth=.16+Math.abs(Math.sin(tick*.55))*.34;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,angle+mouth,angle+Math.PI*2-mouth);ctx.closePath();
+  ctx.fillStyle='#FFE35C';ctx.fill();ctx.lineWidth=2.2;ctx.strokeStyle='#141414';ctx.stroke();
+  ctx.beginPath();ctx.arc(cx+Math.cos(angle-.85)*5,cy+Math.sin(angle-.85)*5,1.35,0,Math.PI*2);ctx.fillStyle='#141414';ctx.fill();
+ }
  function draw(){
   const w=cols*tile,h=rowCount*tile;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   ctx.clearRect(0,0,w,h);ctx.fillStyle='#F6F0E3';ctx.fillRect(0,0,w,h);
@@ -70,23 +78,28 @@
    else if(c==='o'){if(sparkle.complete&&sparkle.naturalWidth)ctx.drawImage(sparkle,px+5,py+5,20,20);else{ctx.beginPath();ctx.fillStyle='#FFE35C';ctx.arc(px+15,py+15,7,0,Math.PI*2);ctx.fill()}}
   }
   function sprite(img,x,y,color){const px=x*tile+3,py=y*tile+3;if(img.complete&&img.naturalWidth)ctx.drawImage(img,px,py,24,24);else{ctx.beginPath();ctx.fillStyle=color;ctx.arc(px+12,py+12,10,0,Math.PI*2);ctx.fill()}}
-  sprite(playerImg,player.x,player.y,'#F0705A');enemies.forEach((e,i)=>sprite(enemyImgs[e.image],e.x,e.y,['#B79CF2','#11705F','#F0705A','#E8B94F'][i]));
+  drawPacman();enemies.forEach((e,i)=>sprite(enemyImgs[e.image],e.x,e.y,['#B79CF2','#11705F','#F0705A','#E8B94F'][i]));
   if(paused){ctx.fillStyle='rgba(246,240,227,.78)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#51466A';ctx.font='bold 25px Inter,Arial';ctx.textAlign='center';ctx.fillText('PAUSE',w/2,h/2)}
  }
  function direction(d){if(dirs[d])player.next=d}
- section.querySelectorAll('[data-pacman-dir]').forEach(b=>b.addEventListener('click',()=>direction(b.dataset.pacmanDir)));
  let touch=null;
- canvas.addEventListener('pointerdown',e=>{touch={x:e.clientX,y:e.clientY}});
+ canvas.addEventListener('pointerdown',e=>{
+  touch={x:e.clientX,y:e.clientY};
+  try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+  e.preventDefault();
+ },{passive:false});
  canvas.addEventListener('pointerup',e=>{
   if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;
-  if(Math.max(Math.abs(dx),Math.abs(dy))>12)direction(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));touch=null;
- });
+  if(Math.max(Math.abs(dx),Math.abs(dy))>12)direction(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+  touch=null;e.preventDefault();
+ },{passive:false});
+ canvas.addEventListener('pointercancel',()=>{touch=null});
  window.addEventListener('keydown',e=>{
   if(section.hidden)return;const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
   if(map[e.key]){e.preventDefault();direction(map[e.key])}if(e.key===' '&&playing){e.preventDefault();pause()}
  });
  startButton.addEventListener('click',start);restartButton.addEventListener('click',start);pauseButton.addEventListener('click',pause);
- function closeGame(){stop();playing=false;section.hidden=true;openMore()}
+ function closeGame(){stop();playing=false;section.hidden=true;document.body.classList.remove('pacman-open');openMore()}
  backButton.addEventListener('click',closeGame);
  window.openPacmanGame=function(){
   try{if(typeof showHomeContent==='function')showHomeContent(false)}catch(e){console.warn(e)}
@@ -96,6 +109,7 @@
   try{if(typeof closeMore==='function')closeMore()}catch(e){}
   ['.welcome','#news','#home-dashboard','.home-favorites-strip','#all-news-view','#news-detail-view','#calendar','#info-dashboard','#info-detail-view','#more','#memory-game','#favorites'].forEach(selector=>{const el=document.querySelector(selector);if(el)el.hidden=true});
   stop();playing=false;paused=false;
+  document.body.classList.add('pacman-open');
   section.hidden=false;section.removeAttribute('hidden');section.style.setProperty('display','block','important');section.style.visibility='visible';
   reset();startButton.disabled=false;startButton.textContent='Spiel starten';pauseButton.disabled=true;pauseButton.textContent='Pause';
   statusNode.textContent='Tippe auf Start und sammle alle Sterne!';
@@ -107,6 +121,6 @@
   const trigger=event.target.closest('[data-open-pacman]');if(!trigger)return;
   event.preventDefault();event.stopPropagation();window.openPacmanGame();
  },true);
- document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(!section.hidden){stop();playing=false;section.hidden=true}}));
+ document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(!section.hidden){stop();playing=false;section.hidden=true;document.body.classList.remove('pacman-open')}}));
  reset();
 })();
