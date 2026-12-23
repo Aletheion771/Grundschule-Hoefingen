@@ -48,6 +48,7 @@ window.fvCiAsset = function ciAsset(name) {
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply,{once:true});
   else apply();
 })();
+
 /* Persönliche Favoriten: lokal auf diesem Gerät gespeichert */
 /* ==========================================================
  * 1. Favoriten und lokale Gerätespeicherung
@@ -82,6 +83,7 @@ document.querySelector('#news-back')?.addEventListener('click',e=>{if(returnToFa
 document.querySelector('#info-back')?.addEventListener('click',e=>{if(returnToFavorites()){e.preventDefault();e.stopImmediatePropagation()}},true);
 document.querySelector('[data-favorites-back]')?.addEventListener('click',()=>{favoritesReturnActive=false;document.querySelector('#favorites').hidden=true;document.querySelector('#more').hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));window.scrollTo({top:0,behavior:'smooth'})});
 document.querySelectorAll('[data-fav-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-fav-filter]').forEach(x=>x.classList.toggle('active',x===b));renderFavorites(b.dataset.favFilter)}));
+
 /* ==========================================================
  * 2. WordPress-Datenzugriff und gemeinsamer Cache
  * ========================================================== */
@@ -227,6 +229,7 @@ async function loadNews(force=false){
  }catch(e){status.textContent=navigator.onLine?'Nachrichten konnten gerade nicht automatisch geladen werden.':'Keine Internetverbindung – die Neuigkeiten können gerade nicht geladen werden.';list.replaceChildren()}
 }
 document.querySelector('#refresh').addEventListener('click',()=>{loadNews(true);loadSchoolCalendar(true)});loadNews();
+
 /* ==========================================================
  * 4. Schulkalender: Termine, Ferien und Kalenderexport
  * ========================================================== */
@@ -361,7 +364,7 @@ function renderCalendar(){
  const upcoming=calendarState.events.filter(e=>e.end>=new Date(new Date().setHours(0,0,0,0))).sort((a,b)=>a.start-b.start)[0],spotlight=document.querySelector('#next-event');
  if(spotlight)spotlight.textContent=upcoming?upcoming.start.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long'})+(upcoming.end>upcoming.start?' – '+upcoming.end.toLocaleDateString('de-DE',{day:'2-digit',month:'long'}):'')+' · '+upcoming.title:'Alle aktuellen Termine findest du im Schulkalender.';
  if(!items.length){const p=document.createElement('p');p.className='calendar-empty';p.textContent=calendarState.loaded?(calendarState.view==='list'?'Aktuell sind keine zukünftigen Termine hinterlegt.':'Für diesen Monat sind keine Termine hinterlegt.'):'Termine werden geladen …';agenda.append(p)}
- for(const e of items){const row=document.createElement('div'),dateBox=document.createElement('div'),body=document.createElement('div'),num=document.createElement('b'),mon=document.createElement('small'),title=document.createElement('strong'),desc=document.createElement('p');row.className='agenda-item';if(e.category==='Ferien')row.classList.add('holiday-item');if(e.category==='Förderverein')row.classList.add('association-item');if(e.category==='Betreuung')row.classList.add('care-item');if(e.category==='Schließtag')row.classList.add('closed-item');dateBox.className='agenda-date';if(e.category==='Ferien')dateBox.classList.add('holiday-date');if(e.category==='Förderverein')dateBox.classList.add('association-date');num.textContent=e.start.getDate()+(dayKey(e.end)!==dayKey(e.start)?'–'+e.end.getDate():'');mon.textContent=months[e.start.getMonth()].slice(0,3);dateBox.append(num,mon);title.textContent=e.title;desc.textContent=e.start.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long'})+(dayKey(e.end)!==dayKey(e.start)?' – '+e.end.toLocaleDateString('de-DE',{day:'2-digit',month:'long'}):'');if(e.category){const cat=document.createElement('span');cat.className='event-category'+(e.category==='Ferien'?' holiday-category':e.category==='Förderverein'?' association-category':e.category==='Betreuung'?' care-category':'');cat.textContent=e.category;body.append(title,cat,desc)}else body.append(title,desc);const addWrap=document.createElement('div');addWrap.className='event-calendar-actions';const addBtn=document.createElement('button');addBtn.type='button';addBtn.className='add-calendar-button';addBtn.textContent='＋ Zum Kalender hinzufügen';addBtn.setAttribute('aria-expanded','false');const addOptions=document.createElement('div');addOptions.className='event-calendar-options';addOptions.hidden=true;const icsLink=document.createElement('button');icsLink.type='button';icsLink.textContent='Apple Kalender / Outlook';icsLink.addEventListener('click',()=>downloadEventIcs(e));const googleLink=document.createElement('a');googleLink.href=googleCalendarUrl(e);googleLink.target='_blank';googleLink.rel='noopener';googleLink.textContent='Google Kalender';addOptions.append(icsLink,googleLink);addBtn.addEventListener('click',()=>{const open=addOptions.hidden;addOptions.hidden=!open;addBtn.setAttribute('aria-expanded',String(open));addBtn.textContent=open?'− Kalenderoptionen schließen':'＋ Zum Kalender hinzufügen'});addWrap.append(addBtn,addOptions);body.append(addWrap);const doodle=document.createElement('span');doodle.className='agenda-doodle';doodle.setAttribute('aria-hidden','true');doodle.innerHTML=e.category==='Ferien'?'<svg viewBox="0 0 64 64"><path d="M32 5l2 9m15-3-5 8m14 7-10 2m9 15-10-2m-5 16-4-9m-17 9 3-10M6 43l10-4M5 25l10 3m1-16 6 8" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="15" fill="#F1705A" stroke="#141414" stroke-width="3.5"/></svg>':e.category==='Förderverein'?'<svg viewBox="0 0 64 64"><path d="M32 54Q26 48 16 39Q6 28 15 18Q24 9 32 22Q41 9 50 18Q59 29 47 40Z" fill="#F1705A" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/></svg>':e.category==='Betreuung'?'<svg viewBox="0 0 64 64"><path d="M32 54Q26 48 16 39Q6 28 15 18Q24 9 32 22Q41 9 50 18Q59 29 47 40Z" fill="#B89CF1" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 64 64"><path d="M38 10Q40 7 44 8L44 43Q44 51 35 54Q26 57 25 49Q24 41 34 38Q38 37 40 39L40 20L56 16L56 36Q56 44 47 47Q39 49 38 43Z" fill="#F6F0E2" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/><path d="M39 21l16-4" stroke="#B89CF1" stroke-width="4" stroke-linecap="round"/></svg>';row.append(dateBox,body,doodle);row.append(favoriteButton({type:'event',id:dayKey(e.start)+'|'+dayKey(e.end)+'|'+e.title,title:e.title,subtitle:e.start.toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'})+(e.category?' · '+e.category:''),dateKey:dayKey(e.start)}));agenda.append(row)}
+ for(const e of items){const row=document.createElement('div'),dateBox=document.createElement('div'),body=document.createElement('div'),num=document.createElement('b'),mon=document.createElement('small'),title=document.createElement('strong'),desc=document.createElement('p');row.className='agenda-item';if(e.category==='Ferien')row.classList.add('holiday-item');if(e.category==='Förderverein')row.classList.add('association-item');if(e.category==='Betreuung')row.classList.add('care-item');if(e.category==='Schließtag')row.classList.add('closed-item');dateBox.className='agenda-date';if(e.category==='Ferien')dateBox.classList.add('holiday-date');if(e.category==='Förderverein')dateBox.classList.add('association-date');num.textContent=e.start.getDate()+(dayKey(e.end)!==dayKey(e.start)?'–'+e.end.getDate():'');mon.textContent=months[e.start.getMonth()].slice(0,3);dateBox.append(num,mon);title.textContent=e.title;desc.textContent=e.start.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long'})+(dayKey(e.end)!==dayKey(e.start)?' – '+e.end.toLocaleDateString('de-DE',{day:'2-digit',month:'long'}):'');if(e.category){const cat=document.createElement('span');cat.className='event-category'+(e.category==='Ferien'?' holiday-category':e.category==='Förderverein'?' association-category':e.category==='Betreuung'?' care-category':'');cat.textContent=e.category;body.append(title,cat,desc)}else body.append(title,desc);const addWrap=document.createElement('div');addWrap.className='event-calendar-actions';const addBtn=document.createElement('button');addBtn.type='button';addBtn.className='add-calendar-button';addBtn.textContent='＋ Zum Kalender hinzufügen';addBtn.setAttribute('aria-expanded','false');const addOptions=document.createElement('div');addOptions.className='event-calendar-options';addOptions.hidden=true;const icsLink=document.createElement('button');icsLink.type='button';icsLink.textContent='Apple Kalender / Outlook';icsLink.addEventListener('click',()=>downloadEventIcs(e));const googleLink=document.createElement('a');googleLink.href=googleCalendarUrl(e);googleLink.target='_blank';googleLink.rel='noopener';googleLink.textContent='Google Kalender';addOptions.append(icsLink,googleLink);addBtn.addEventListener('click',()=>{const open=addOptions.hidden;addOptions.hidden=!open;addBtn.setAttribute('aria-expanded',String(open));addBtn.textContent=open?'− Kalenderoptionen schließen':'＋ Zum Kalender hinzufügen'});addWrap.append(addBtn,addOptions);body.append(addWrap);const doodle=document.createElement('span');doodle.className='agenda-doodle';doodle.setAttribute('aria-hidden','true');const iconPath=e.category==='Ferien'?'sonne.svg':e.category==='Förderverein'?'blume.svg':e.category==='Betreuung'?'herz.svg':e.category==='Schließtag'?'schirm.svg':'kalender.svg';const icon=document.createElement('img');icon.src='./assets/ci/'+iconPath;icon.alt='';icon.loading='lazy';icon.decoding='async';doodle.append(icon);row.append(dateBox,body,doodle);row.append(favoriteButton({type:'event',id:dayKey(e.start)+'|'+dayKey(e.end)+'|'+e.title,title:e.title,subtitle:e.start.toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'})+(e.category?' · '+e.category:''),dateKey:dayKey(e.start)}));agenda.append(row)}
 }
 
 function renderHomeUpcoming(){
@@ -400,6 +403,7 @@ document.querySelector('#month-next')?.addEventListener('click',()=>{calendarSta
 renderCalendar();
 renderHomeUpcoming();
 loadSchoolCalendar();
+
 /* ==========================================================
  * 5. Ansichten und Hauptnavigation
  * ========================================================== */
@@ -429,6 +433,7 @@ document.querySelectorAll('[data-home-info]').forEach(button=>{
  button.addEventListener('click',()=>{const id=button.dataset.homeInfo;const titles={krankmeldung:'Krankmeldung & Beurlaubung','betreuung-info':'Schulkindbetreuung','formulare-info':'Formulare'};openInfoDetail(id,titles[id]||'Schulinformation')});
 });
 document.querySelectorAll('[data-home-calendar]').forEach(button=>button.addEventListener('click',openCalendar));
+
 /* ==========================================================
  * 6. Mehr-Bereich, Übersetzungen und Erscheinungsbild
  * ========================================================== */
@@ -512,7 +517,6 @@ document.querySelectorAll('.quick-link[href^="#"]').forEach(link=>{
   requestAnimationFrame(()=>target.scrollIntoView({behavior:'smooth',block:'start'}));
  });
 });
-
 
 /* ==========================================================
  * 8. Förderverein und dynamische Schulinformationen
@@ -677,7 +681,6 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  document.querySelectorAll('a[href="#calendar"]').forEach(a=>a.addEventListener('click',()=>countEvent('calendar')));
 })();
 
-
 /* ==========================================================
  * 10. Globale Suche und Spracheingabe
  * ========================================================== */
@@ -794,6 +797,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  });
 
 })();
+
 /* ==========================================================
  * Memory-Spiel – Förderverein-CI
  * Ausschließlich Originaldateien aus assets/ci/
