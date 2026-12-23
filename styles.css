@@ -7017,3 +7017,29 @@ header.top>.top-actions>.secure-menu>summary {
  .fv-ci-logo{width:min(82%,320px);max-height:82px}
  .fv-ci-sun,.fv-ci-heart{font-size:42px}
 }
+
+
+/* Build 80: alte, per !important erzwungene Pflicht/Spaß-Pseudografik abschalten */
+main .welcome{
+  aspect-ratio:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  display:block!important;
+  overflow:visible!important;
+  background:#B79CF2!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+main .welcome:before,
+main .welcome:after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+main .welcome .welcome-frame{
+  display:flex!important;
+  min-height:260px!important;
+  height:auto!important;
+}
