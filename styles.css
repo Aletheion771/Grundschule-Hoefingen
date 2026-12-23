@@ -36,14 +36,9 @@ h1,h2,h3,h4,h5,h6,[class*="title"],.section-head h2,.welcome h1,.calendar-toolba
   box-sizing:border-box
 }
 html {
-  scroll-behavior:smooth;
   scroll-padding-top:92px
 }
 body {
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font:17px/1.55 'Inter',sans-serif;
   padding-bottom:104px;
   -webkit-font-smoothing:antialiased
 }
@@ -51,22 +46,10 @@ body {
   display:none!important
 }
 .top {
-  height:82px;
-  position:sticky;
-  top:0;
-  z-index:20;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 max(22px,calc((100vw - 1000px)/2));
-  background:rgba(251, 248, 241, .92);
   backdrop-filter:blur(20px);
   border-bottom:1px solid var(--line)
 }
 .brand {
-  display:flex;
-  align-items:center;
-  gap:13px;
   color:inherit;
   text-decoration:none
 }
@@ -102,7 +85,6 @@ body {
   color:var(--muted)
 }
 .top button {
-  width:44px;
   height:44px;
   border:0;
   border-radius:14px;
@@ -117,19 +99,9 @@ main {
   padding:0 28px
 }
 .welcome {
-  position:relative;
-  display:block;
-  min-height:310px;
-  margin:28px 0 20px;
-  overflow:hidden;
-  border-radius:28px;
-  background:#11705F;
-  color:#FBF8F1;
   box-shadow:var(--shadow)
 }
 .welcome-copy {
-  position:relative;
-  z-index:2;
   padding:43px 46px 39px
 }
 .eyebrow,.section-kicker {
@@ -142,18 +114,12 @@ main {
   color:var(--lime)
 }
 .welcome h1 {
-  margin:18px 0 14px;
-  font:800 clamp(48px,7vw,70px)/.98 Inter,sans-serif;
   letter-spacing:-3px
 }
 .welcome h1 em {
-  color:var(--lime);
   font-style:normal
 }
 .welcome p {
-  max-width:460px;
-  margin:0;
-  color:#F6F0E3;
   font-size:18px
 }
 .text-action {
@@ -261,10 +227,6 @@ section {
   margin:0 0 54px
 }
 .section-head {
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  gap:14px;
   margin:0 0 21px
 }
 .section-head h2 {
@@ -274,10 +236,8 @@ section {
   letter-spacing:-1.2px
 }
 .section-link {
-  color:var(--blue);
   font-size:14px;
   font-weight:800;
-  text-decoration:none;
   white-space:nowrap
 }
 #status,.calendar-empty,.calendar-loading {
@@ -290,24 +250,16 @@ section {
   font-size:15px
 }
 .news-feed {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:16px
 }
 .news-feed article {
   margin:0;
-  min-width:0;
-  padding:23px 24px 22px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  background:#FBF8F1;
   box-shadow:var(--shadow)
 }
 .news-feed article:before {
   display:none
 }
 .news-feed article .meta {
-  font-size:12px;
   color:#B79CF2
 }
 .news-feed article h3 {
@@ -341,19 +293,12 @@ section {
   padding-top:3px
 }
 .quick-list {
-  display:block;
   border-top:1px solid var(--line)
 }
 .quick-link {
   min-width:0;
-  display:flex;
   align-items:center;
-  gap:18px;
-  padding:18px 8px;
-  background:transparent;
-  border:0;
   border-bottom:1px solid var(--line);
-  border-radius:0;
   color:var(--ink);
   text-decoration:none;
   transition:background .15s
@@ -363,8 +308,6 @@ section {
   background:#F6F0E3
 }
 .quick-icon {
-  width:48px;
-  height:48px;
   flex:0 0 48px;
   display:grid;
   place-items:center;
@@ -483,9 +426,6 @@ nav small {
   font-weight:700
 }
 footer {
-  padding:0 18px 22px;
-  text-align:center;
-  color:#B79CF2;
   font-size:12px;
   line-height:1.7
 }
@@ -494,36 +434,21 @@ footer a {
   font-weight:800
 }
 .calendar-card {
-  padding:22px;
-  border:1px solid var(--line);
-  border-radius:20px;
-  background:#FBF8F1;
   box-shadow:var(--shadow)
 }
 .calendar-toolbar {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
   margin-bottom:17px
 }
 .calendar-toolbar h3 {
-  margin:0;
   font:800 21px Inter,sans-serif;
   color:var(--navy)
 }
 .calendar-toolbar button {
-  width:42px;
-  height:42px;
-  border:0;
-  border-radius:13px;
-  background:#F6F0E3;
   color:var(--blue);
   font-size:27px;
   cursor:pointer
 }
 .calendar-weekdays,.calendar-days {
-  display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
   gap:6px
 }
 .calendar-weekdays span {
@@ -533,13 +458,7 @@ footer a {
   font-weight:800
 }
 .calendar-day {
-  position:relative;
-  min-height:48px;
-  border:0;
-  border-radius:12px;
-  background:#FBF8F1;
   color:#11705F;
-  font:700 15px 'Inter';
   cursor:pointer
 }
 .calendar-day.outside {
@@ -547,7 +466,6 @@ footer a {
   color:#B79CF2
 }
 .calendar-day.today {
-  outline:2px solid var(--blue);
   outline-offset:-2px
 }
 .calendar-day.selected {
@@ -568,20 +486,14 @@ footer a {
   background:#FBF8F1
 }
 .calendar-legend {
-  display:flex;
   justify-content:space-between;
-  margin-top:15px;
   color:#B79CF2;
   font-size:13px
 }
 .calendar-legend span {
-  display:flex;
-  align-items:center;
   gap:7px
 }
 .calendar-legend i {
-  width:7px;
-  height:7px;
   background:#FFE35C;
   border-radius:50%
 }
@@ -592,24 +504,16 @@ footer a {
   margin-bottom:12px
 }
 .agenda-heading h3 {
-  margin:0;
   font:800 20px Inter;
   color:var(--navy)
 }
 .agenda-item {
-  display:flex;
-  gap:15px;
   margin:10px 0;
-  padding:16px;
-  background:#FBF8F1;
-  border:1px solid var(--line);
   border-radius:15px
 }
 .agenda-date {
   flex:0 0 52px;
   padding:8px 3px;
-  border-radius:11px;
-  background:#F6F0E3;
   color:#11705F;
   text-align:center
 }
@@ -625,15 +529,9 @@ footer a {
   font-size:16px
 }
 .agenda-item p {
-  margin:4px 0 0;
-  color:var(--muted);
   font-size:14px
 }
 .event-category {
-  display:inline-block;
-  margin:4px 0 2px;
-  padding:4px 9px;
-  background:#F6F0E3;
   color:#11705F;
   font-size:12px;
   font-weight:800;
@@ -658,7 +556,6 @@ footer a {
     padding:0 18px
   }
   .top {
-    height:74px;
     padding:0 18px
   }
   .brand-mark {
@@ -669,7 +566,6 @@ footer a {
     font-size:16px
   }
   .welcome {
-    min-height:270px;
     margin:18px 0 15px;
     border-radius:22px
   }
@@ -681,7 +577,6 @@ footer a {
     opacity:.65
   }
   .welcome h1 {
-    font-size:48px;
     letter-spacing:-2px
   }
   .welcome p {
@@ -711,8 +606,6 @@ footer a {
     font-size:13px
   }
   .quick-icon {
-    width:44px;
-    height:44px;
     flex-basis:44px
   }
   .upcoming {
@@ -735,7 +628,6 @@ footer a {
     gap:4px
   }
   .calendar-day {
-    min-height:43px;
     font-size:14px
   }
   nav {
@@ -766,16 +658,10 @@ footer a {
   width:max-content
 }
 .view-choice {
-  border:0;
-  border-radius:10px;
-  padding:9px 18px;
-  background:transparent;
   color:#11705F;
-  font:700 14px 'Inter';
   cursor:pointer
 }
 .view-choice.active {
-  background:#FBF8F1;
   color:#11705F;
   box-shadow:0 2px 8px rgba(20, 20, 20, .08)
 }
@@ -792,7 +678,6 @@ footer a {
   min-width:0
 }
 .agenda-item strong {
-  display:block;
   font-size:17px;
   line-height:1.3
 }
@@ -808,16 +693,10 @@ footer a {
   align-items:stretch
 }
 .news-feed article {
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
   padding:0;
   gap:0
 }
 .news-feed article .news-image {
-  display:block;
-  width:100%;
-  height:190px;
   object-fit:cover;
   background:#F6F0E3
 }
@@ -854,12 +733,7 @@ footer a {
   margin-top:auto
 }
 .news-state {
-  display:inline-flex;
   align-items:center;
-  padding:4px 8px;
-  border-radius:20px;
-  background:#F6F0E3;
-  color:#11705F;
   font-size:10px;
   font-weight:800;
   letter-spacing:.6px
@@ -869,12 +743,9 @@ footer a {
   color:#11705F
 }
 .news-feed article.featured {
-  grid-column:1/-1;
-  display:grid;
   grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)
 }
 .news-feed article.featured .news-image {
-  height:100%;
   min-height:270px;
   max-height:330px
 }
@@ -898,11 +769,9 @@ footer a {
     grid-template-columns:1fr
   }
   .news-feed article.featured {
-    grid-column:auto;
     display:flex
   }
   .news-feed article.featured .news-image {
-    height:190px;
     min-height:0;
     max-height:none
   }
@@ -922,12 +791,9 @@ footer a {
   max-width:760px
 }
 .quick-link {
-  padding:13px 8px;
   gap:15px
 }
 .quick-icon {
-  width:43px;
-  height:43px;
   flex-basis:43px
 }
 .quick-link b {
@@ -946,8 +812,6 @@ footer a {
     gap:13px
   }
   .quick-icon {
-    width:41px;
-    height:41px;
     flex-basis:41px
   }
   .quick-link b {
@@ -969,11 +833,6 @@ footer a {
 }
 .install-help {
   max-width:760px;
-  margin:26px auto 18px;
-  padding:15px 18px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#FBF8F1;
   color:var(--navy)
 }
 .install-help summary {
@@ -1005,15 +864,12 @@ footer a {
   display:block
 }
 .welcome {
-  min-height:0;
   margin:20px 0 18px
 }
 .welcome-copy {
   padding:32px 38px 30px
 }
 .welcome h1 {
-  margin:0 0 12px;
-  font-size:clamp(42px,5.2vw,58px);
   letter-spacing:-2.5px
 }
 .welcome p {
@@ -1041,14 +897,12 @@ footer a {
     flex-basis:42px
   }
   .welcome {
-    min-height:0;
     margin:16px 0 15px
   }
   .welcome-copy {
     padding:26px 23px
   }
   .welcome h1 {
-    font-size:44px;
     letter-spacing:-2px
   }
   .welcome p {
@@ -1065,14 +919,9 @@ footer a {
   position:relative
 }
 .brand {
-  gap:0;
   justify-content:center
 }
 .brand .school-logo {
-  width:auto;
-  height:62px;
-  max-width:min(70vw,260px);
-  flex:0 1 auto;
   object-fit:contain
 }
 .brand span:last-child {
@@ -1086,10 +935,7 @@ footer a {
 }
 .welcome {
   margin:22px 0 18px;
-  padding:0;
-  background:transparent;
   box-shadow:none;
-  border-radius:0;
   color:var(--navy);
   overflow:visible
 }
@@ -1097,14 +943,11 @@ footer a {
   padding:0
 }
 .welcome h1 {
-  margin:0 0 5px;
   font-size:clamp(28px,4vw,36px);
   line-height:1.15;
-  letter-spacing:-1.2px;
   color:var(--navy)
 }
 .welcome h1 em {
-  color:var(--blue);
   font-style:normal
 }
 .welcome p {
@@ -1167,11 +1010,9 @@ footer a {
 }
 @media(max-width:600px) {
   .top {
-    height:76px;
     min-height:76px
   }
   .brand .school-logo {
-    height:52px;
     max-width:220px
   }
   .top button {
@@ -1247,17 +1088,10 @@ footer a {
   margin:0 0 6px
 }
 .info-card hr {
-  border:0;
   border-top:1px solid var(--line);
   margin:17px 0
 }
 .info-call {
-  display:inline-flex;
-  margin:3px 8px 9px 0;
-  padding:9px 13px;
-  border-radius:11px;
-  background:#F6F0E3;
-  color:#11705F;
   font-size:13px;
   font-weight:800;
   text-decoration:none
@@ -1321,7 +1155,6 @@ footer a {
   font-size:21px
 }
 .schedule-group {
-  padding:12px 0;
   border-top:1px solid var(--line)
 }
 .schedule-group h3 {
@@ -1382,7 +1215,6 @@ footer a {
 .document-open a {
   font-size:13px;
   font-weight:800;
-  color:var(--blue);
   text-decoration:none
 }
 .schedule-group {
@@ -1421,7 +1253,6 @@ footer a {
 }
 .info-section-item>.info-section-summary .section-head {
   margin:0;
-  min-height:76px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -1429,7 +1260,6 @@ footer a {
 }
 .info-section-item>.info-section-summary .section-head:after {
   content:'＋';
-  font-size:23px;
   color:var(--blue);
   font-weight:400;
   transition:transform .15s
@@ -1442,7 +1272,6 @@ footer a {
   border-radius:0;
   box-shadow:none;
   border-top:1px solid var(--line);
-  margin:0 18px 18px;
   padding:18px 4px 2px
 }
 .info-section-item {
@@ -1536,12 +1365,9 @@ footer a {
   margin:0 0 12px
 }
 .schedule-card .schedule-item {
-  margin:9px 0;
-  background:#FBF8F1;
   border-color:#F6F0E3
 }
 .schedule-card .schedule-item summary {
-  padding:15px 16px;
   font-size:16px
 }
 .schedule-card .schedule-content {
@@ -1610,9 +1436,6 @@ footer a {
 }
 .foerderverein-card {
   padding:20px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  background:#FBF8F1;
   box-shadow:0 3px 14px rgba(20, 20, 20, .04)
 }
 .fv-intro p {
@@ -1693,7 +1516,6 @@ footer a {
   margin:16px 0;
   padding:14px 15px;
   border-radius:13px;
-  background:#FBF8F1;
   border-left:4px solid #B79CF2
 }
 .fv-join strong {
@@ -1707,9 +1529,6 @@ footer a {
   line-height:1.5
 }
 .fv-film {
-  display:flex;
-  align-items:center;
-  gap:12px;
   padding:13px 14px;
   margin:0 0 18px;
   border-radius:13px;
@@ -1787,8 +1606,6 @@ footer a {
   padding:15px 1px 1px
 }
 .foerderverein-card {
-  box-shadow:none;
-  border:0;
   border-radius:0;
   background:transparent
 }
@@ -1881,7 +1698,6 @@ footer a {
   text-align:center
 }
 .fv-activities-list {
-  display:grid;
   gap:8px
 }
 .fv-activities-list>div {
@@ -2008,24 +1824,9 @@ footer a {
   background:#F6F0E3
 }
 .secure-menu>summary svg {
-  width:22px;
-  height:22px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.8;
-  stroke-linecap:round;
   stroke-linejoin:round
 }
 .secure-panel {
-  position:absolute;
-  right:0;
-  top:54px;
-  width:min(285px,calc(100vw - 32px));
-  padding:15px;
-  background:#FBF8F1;
-  border:1px solid var(--line);
-  border-radius:16px;
-  box-shadow:0 14px 38px rgba(20, 20, 20, .16);
   z-index:50
 }
 .secure-panel>strong {
@@ -2062,13 +1863,6 @@ footer a {
   justify-content:center
 }
 .top-actions {
-  position:absolute;
-  right:max(18px,calc((100vw - 1000px)/2));
-  top:50%;
-  transform:translateY(-50%);
-  display:flex;
-  align-items:center;
-  gap:9px;
   z-index:2
 }
 .top-actions>.secure-menu {
@@ -2076,7 +1870,6 @@ footer a {
   position:relative
 }
 .top-actions>.secure-menu>summary {
-  width:42px;
   height:42px
 }
 .top-actions>button#refresh {
@@ -2105,14 +1898,9 @@ footer a {
   line-height:1.5
 }
 .schedule-card .schedule-item {
-  background:#FBF8F1;
-  border:1px solid #F6F0E3;
-  border-radius:15px;
-  margin:10px 0;
   overflow:hidden
 }
 .schedule-card .schedule-item summary {
-  padding:16px 17px;
   font-size:16px;
   min-height:54px
 }
@@ -2172,11 +1960,6 @@ footer a {
   background:#FBF8F1
 }
 .schedule-card .schedule-source {
-  display:inline-flex;
-  margin:13px 0 3px;
-  padding:10px 13px;
-  border-radius:10px;
-  background:#F6F0E3;
   text-decoration:none
 }
 @media(max-width:380px) {
@@ -2458,18 +2241,10 @@ footer a {
   scroll-margin-top:95px
 }
 .more-links {
-  display:grid;
   gap:9px;
   margin-bottom:14px
 }
 .more-link {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:14px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#FBF8F1;
   color:var(--ink);
   text-decoration:none
 }
@@ -2487,11 +2262,7 @@ footer a {
   color:var(--muted)
 }
 .more-symbol {
-  width:38px;
-  height:38px;
   border-radius:11px;
-  display:grid;
-  place-items:center;
   background:#F6F0E3;
   color:#11705F;
   font-size:20px
@@ -2501,18 +2272,13 @@ footer a {
   color:var(--muted)
 }
 .settings-card {
-  padding:17px;
-  border:1px solid var(--line);
-  border-radius:16px;
   background:#FBF8F1
 }
 .settings-card h3 {
-  margin:0 0 14px;
   font:800 18px Inter,sans-serif;
   color:var(--navy)
 }
 .setting-group {
-  padding:13px 0;
   border-top:1px solid var(--line)
 }
 .setting-group>b {
@@ -2520,23 +2286,16 @@ footer a {
   color:var(--navy)
 }
 .setting-group p {
-  margin:3px 0 10px;
   font-size:12px;
   color:var(--muted)
 }
 .setting-options {
-  display:flex;
-  flex-wrap:wrap;
   gap:7px
 }
 .setting-option {
   display:flex;
   align-items:center;
   gap:6px;
-  padding:9px 12px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#FBF8F1;
   color:var(--ink);
   font:700 12px 'Inter',sans-serif;
   cursor:pointer
@@ -2555,13 +2314,11 @@ footer a {
   line-height:1.5
 }
 :root[data-theme="dark"] {
-  color-scheme:dark;
   --ink:#F6F0E3;
   --muted:#B79CF2;
   --blue:#B79CF2;
   --navy:#F6F0E3;
   --line:#11705F;
-  --paper:#141414;
   --white:#141414;
   --shadow:0 12px 34px rgba(20, 20, 20, .25)
 }
@@ -2680,29 +2437,15 @@ footer a {
   scroll-margin-top:105px
 }
 .dashboard-subtitle {
-  margin:5px 0 0;
   color:var(--muted);
   font-size:15px
 }
 .info-tile-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:14px;
   margin:20px 0 28px
 }
 .info-tile {
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:8px;
   min-width:0;
-  min-height:174px;
-  padding:19px 17px 17px;
-  border:1px solid transparent;
-  border-radius:23px;
-  text-align:left;
-  cursor:pointer;
   overflow:hidden;
   transition:transform .18s ease,box-shadow .18s ease
 }
@@ -2779,10 +2522,6 @@ footer a {
   display:inline-flex;
   align-items:center;
   gap:8px;
-  padding:10px 14px;
-  border:1px solid var(--line);
-  border-radius:13px;
-  background:var(--white);
   color:var(--navy);
   font:700 14px 'Inter',sans-serif;
   cursor:pointer;
@@ -2874,16 +2613,9 @@ footer a {
   min-width:0
 }
 .brand .school-logo {
-  display:block;
-  width:clamp(132px,22vw,174px);
-  height:66px;
-  object-fit:contain;
-  object-position:left center;
   filter:drop-shadow(0 2px 2px rgba(20, 20, 20, .08))
 }
 .top-actions {
-  display:flex;
-  align-items:center;
   gap:9px
 }
 .top-actions>button,.secure-menu>summary {
@@ -3048,31 +2780,25 @@ footer a {
   gap:8px
 }
 .brand {
-  flex:0 0 auto;
   min-width:0
 }
 .beta-label {
-  flex:0 0 auto;
   margin-left:auto;
   margin-right:0
 }
 .top-actions {
-  flex:0 0 auto;
   gap:6px
 }
 @media(max-width:600px) {
   .top {
-    padding-left:12px;
     padding-right:12px
   }
   .beta-label {
-    font-size:10px;
     padding:4px 7px
   }
 }
 @media(max-width:380px) {
   .top {
-    padding-left:8px;
     padding-right:8px;
     gap:5px
   }
@@ -3089,7 +2815,6 @@ footer a {
     height:36px
   }
   .beta-label {
-    font-size:9px;
     padding:3px 5px;
     letter-spacing:0
   }
@@ -3104,20 +2829,15 @@ footer a {
   padding-right:12px!important
 }
 .brand {
-  flex:0 1 auto!important;
   min-width:0!important;
   justify-content:flex-start!important
 }
 .brand .school-logo {
-  width:clamp(108px,34vw,150px)!important;
-  max-width:100%!important;
-  height:66px!important;
   flex:0 1 auto!important;
   object-fit:contain!important
 }
 .beta-label {
   flex:0 0 auto!important;
-  margin:0 auto!important;
   font-size:10px!important;
   padding:4px 7px!important
 }
@@ -3130,7 +2850,6 @@ footer a {
   gap:5px!important
 }
 .top-actions>button,.top-actions>.secure-menu>summary {
-  width:40px!important;
   height:40px!important
 }
 @media(max-width:380px) {
@@ -3249,63 +2968,34 @@ button {
   color:inherit
 }
 .top {
-  height:76px;
-  min-height:76px;
   position:sticky;
   top:0;
   z-index:30;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 max(16px,calc((100vw - 1060px)/2));
-  background:var(--paper);
-  border-bottom:2px solid var(--ink);
   box-shadow:none
 }
 .brand {
-  display:flex;
-  align-items:center;
   text-decoration:none
 }
 .brand .school-logo {
-  display:block;
-  width:auto;
-  height:56px;
-  max-width:145px;
   object-fit:contain
 }
 .beta-label {
-  position:absolute;
-  left:50%;
-  transform:translateX(-50%);
   white-space:nowrap;
-  padding:5px 10px;
-  border:1px solid var(--ink);
-  border-radius:999px;
-  background:var(--yellow);
-  color:var(--ink);
   font:600 11px/1.2 Inter
 }
 .top-actions {
-  display:flex;
-  align-items:center;
-  gap:8px;
   margin-left:auto
 }
 .top-actions>button,.top-actions>.secure-menu>summary {
-  width:42px;
-  height:42px;
   display:grid;
   place-items:center;
-  border:2px solid var(--ink);
-  border-radius:50%;
-  background:var(--yellow);
   color:var(--ink);
-  box-shadow:none;
   cursor:pointer
 }
 .top-actions svg,.secure-menu summary svg {
-  width:25px;
   height:25px;
   fill:none;
   stroke:var(--ink);
@@ -3330,8 +3020,6 @@ button {
   width:220px;
   padding:14px;
   background:var(--paper);
-  border:1.5px solid var(--ink);
-  border-radius:0;
   box-shadow:4px 4px 0 var(--ink);
   display:grid;
   gap:10px
@@ -3469,7 +3157,6 @@ main {
   display:inline-block;
   padding:4px 9px;
   border-radius:0;
-  background:var(--yellow);
   color:var(--ink);
   font:700 11px Inter
 }
@@ -3493,9 +3180,6 @@ main {
   opacity:.82
 }
 .install-help {
-  margin:18px 0;
-  padding:12px 0;
-  border-top:1px solid var(--ink);
   border-bottom:1px solid var(--ink)
 }
 .install-help summary {
@@ -3835,19 +3519,10 @@ main {
   font:700 29px/1.05 Fredoka
 }
 #agenda-list {
-  display:grid;
   gap:12px
 }
 .agenda-item {
   position:relative;
-  display:grid;
-  grid-template-columns:76px minmax(0,1fr) 64px;
-  align-items:center;
-  gap:14px;
-  padding:15px;
-  background:var(--coral);
-  border:0;
-  border-radius:0;
   box-shadow:none
 }
 .agenda-item.holiday-item {
@@ -3872,11 +3547,9 @@ main {
   font:700 29px/1 Fredoka
 }
 .agenda-date small {
-  font:600 13px Inter;
   text-transform:uppercase
 }
 .agenda-item strong {
-  display:block;
   margin-bottom:6px;
   font:700 22px/1.08 Fredoka
 }
@@ -3896,18 +3569,12 @@ main {
   background:var(--lila)
 }
 .agenda-item p {
-  margin:0;
   font:14px/1.35 Inter
 }
 .agenda-doodle {
-  width:58px;
-  height:58px;
-  display:block;
   align-self:center
 }
 .agenda-doodle svg {
-  width:100%;
-  height:100%;
   overflow:visible
 }
 .calendar-empty,.calendar-loading {
@@ -4119,23 +3786,18 @@ footer a {
     padding-bottom:92px
   }
   .top {
-    height:72px;
-    min-height:72px;
     padding:0 10px
   }
   .brand .school-logo {
-    height:50px;
     max-width:110px
   }
   .beta-label {
-    font-size:9px;
     padding:4px 7px
   }
   .top-actions {
     gap:5px
   }
   .top-actions>button,.top-actions>.secure-menu>summary {
-    width:36px;
     height:36px
   }
   main {
@@ -4227,8 +3889,6 @@ footer a {
     font-size:13px
   }
   .agenda-item {
-    grid-template-columns:58px minmax(0,1fr) 42px;
-    gap:9px;
     padding:10px
   }
   .agenda-date {
@@ -4244,7 +3904,6 @@ footer a {
     font-size:12px
   }
   .agenda-doodle {
-    width:40px;
     height:40px
   }
   nav[aria-label="Hauptnavigation"] a {
@@ -4286,30 +3945,17 @@ footer a {
   box-shadow:none!important
 }
 .brand {
-  height:100%;
   display:flex!important;
   align-items:center!important;
   flex:0 0 auto!important
 }
 .brand .school-logo {
-  width:112px!important;
-  height:68px!important;
-  max-width:112px!important;
-  object-fit:contain!important;
-  object-position:left center!important;
   filter:none!important
 }
 .beta-label {
   display:flex!important;
   align-items:center!important;
   gap:7px!important;
-  margin:0 auto!important;
-  padding:6px 10px!important;
-  border:1.5px solid var(--ink)!important;
-  border-radius:999px!important;
-  background:var(--yellow)!important;
-  color:var(--ink)!important;
-  font:600 11px/1 Inter,sans-serif!important;
   letter-spacing:0!important;
   white-space:nowrap!important
 }
@@ -4326,23 +3972,15 @@ footer a {
 .top-actions {
   display:flex!important;
   align-items:center!important;
-  gap:8px!important;
   margin-left:auto!important
 }
 .top-actions>button,.top-actions>.secure-menu>summary {
-  width:42px!important;
-  height:42px!important;
-  border:2px solid var(--ink)!important;
-  border-radius:50%!important;
-  background:var(--yellow)!important;
   box-shadow:none!important
 }
 .top-actions svg,.secure-menu summary svg {
-  width:25px;
   height:25px
 }
 .secure-panel {
-  border:1.5px solid var(--ink)!important;
   border-radius:0!important;
   box-shadow:4px 4px 0 var(--ink)!important
 }
@@ -4469,14 +4107,9 @@ footer a {
 }
 @media(max-width:600px) {
   .top {
-    height:78px!important;
-    min-height:78px!important;
-    padding:7px 10px!important;
     gap:7px!important
   }
   .brand .school-logo {
-    width:94px!important;
-    height:62px!important;
     max-width:94px!important
   }
   .beta-label {
@@ -4491,11 +4124,9 @@ footer a {
     gap:5px!important
   }
   .top-actions>button,.top-actions>.secure-menu>summary {
-    width:38px!important;
     height:38px!important
   }
   .top-actions svg,.secure-menu summary svg {
-    width:23px;
     height:23px
   }
   .agenda-item {
@@ -4527,7 +4158,6 @@ footer a {
   }
   .top {
     gap:5px!important;
-    padding-left:8px!important;
     padding-right:8px!important
   }
   .beta-label {
@@ -4550,32 +4180,15 @@ footer a {
   border-bottom:2px solid var(--ink)
 }
 .top .brand {
-  height:68px;
-  width:min(54vw,250px);
-  display:flex;
-  align-items:center;
   flex:0 1 auto
 }
 .top .brand .school-logo {
-  display:block;
-  width:100%;
-  height:auto;
-  max-height:68px;
-  max-width:250px;
-  object-fit:contain;
   object-position:left center
 }
 .top .beta-label {
   top:auto;
   bottom:7px;
   left:50%;
-  transform:translateX(-50%);
-  padding:3px 8px;
-  background:var(--yellow);
-  border:1.5px solid var(--ink);
-  border-radius:999px;
-  color:var(--ink);
-  font:600 9px/1.1 Inter;
   z-index:1
 }
 .top .top-actions {
@@ -4584,13 +4197,10 @@ footer a {
 }
 @media(max-width:600px) {
   .top {
-    height:82px;
-    min-height:82px;
     padding:6px 9px 7px
   }
   .top .brand {
     width:calc(100% - 95px);
-    height:60px;
     max-width:220px
   }
   .top .brand .school-logo {
@@ -4599,7 +4209,6 @@ footer a {
   }
   .top .beta-label {
     bottom:4px;
-    font-size:8px;
     padding:2px 7px
   }
   .top .top-actions {
@@ -4607,7 +4216,6 @@ footer a {
     gap:5px
   }
   .top .top-actions>button,.top .top-actions>.secure-menu>summary {
-    width:34px;
     height:34px
   }
 }
@@ -4730,9 +4338,6 @@ footer a {
 }
 @media(max-width:600px) {
   .top {
-    height:78px!important;
-    min-height:78px!important;
-    padding:6px 9px!important;
     gap:4px!important
   }
   .brand .school-logo {
@@ -4776,9 +4381,6 @@ footer a {
   box-shadow:none!important;
 }
 .top .brand {
-  grid-column:1!important;
-  grid-row:1!important;
-  justify-self:start!important;
   width:auto!important;
   max-width:100%!important;
   height:64px!important;
@@ -4800,12 +4402,7 @@ footer a {
   box-shadow:none!important
 }
 .top .beta-label {
-  grid-column:2!important;
-  grid-row:1!important;
-  position:static!important;
-  justify-self:center!important;
   align-self:center!important;
-  transform:none!important;
   display:inline-flex!important;
   align-items:center!important;
   gap:5px!important;
@@ -4824,33 +4421,19 @@ footer a {
   color:var(--ink)!important
 }
 .top .top-actions {
-  grid-column:3!important;
-  grid-row:1!important;
-  justify-self:end!important;
-  display:flex!important;
-  align-items:center!important;
-  gap:6px!important;
   margin:0!important
 }
 .top .top-actions>button,.top .top-actions>.secure-menu>summary {
-  width:36px!important;
-  height:36px!important;
-  padding:0!important;
-  border:0!important;
   border-radius:50%!important;
   background:var(--yellow)!important;
   box-shadow:none!important;
   outline:0!important
 }
 .top .top-actions svg,.top .secure-menu summary svg {
-  width:23px!important;
   height:23px!important
 }
 @media(max-width:600px) {
   .top {
-    height:82px!important;
-    min-height:82px!important;
-    padding:6px 9px!important;
     column-gap:5px!important
   }
   .top .brand {
@@ -4858,7 +4441,6 @@ footer a {
     width:auto!important
   }
   .top .brand .school-logo {
-    width:min(190px,100%)!important;
     height:56px!important;
     max-height:56px!important
   }
@@ -4874,11 +4456,9 @@ footer a {
     gap:4px!important
   }
   .top .top-actions>button,.top .top-actions>.secure-menu>summary {
-    width:34px!important;
     height:34px!important
   }
   .top .top-actions svg,.top .secure-menu summary svg {
-    width:21px!important;
     height:21px!important
   }
 }
@@ -5079,8 +4659,6 @@ a[target="_blank"]:not(.more-link):hover {
   color:var(--ink)!important
 }
 #info-detail-content .document-item {
-  display:block!important;
-  width:100%!important;
   min-width:0!important
 }
 #info-detail-content .document-item summary {
@@ -5140,10 +4718,6 @@ a[target="_blank"]:not(.more-link):hover {
   display:none!important
 }
 .welcome:before {
-  content:"";
-  display:block;
-  width:100%;
-  height:100%;
   background:#FFE35C url("./pflicht-spass-banner-original.webp?v=64") center/contain no-repeat!important
 }
 @media(min-width:760px) {
@@ -5153,8 +4727,6 @@ a[target="_blank"]:not(.more-link):hover {
 }
 @media(max-width:600px) {
   main .welcome {
-    min-height:0!important;
-    aspect-ratio:684/200!important;
     padding:0!important
   }
 }
@@ -5720,8 +5292,6 @@ a[target="_blank"]:not(.more-link):hover {
   cursor:pointer
 }
 .search-input-wrap {
-  display:flex;
-  align-items:center;
   gap:10px;
   background:#FBF8F1;
   border:2px solid rgba(20, 20, 20, .18);
@@ -5872,23 +5442,12 @@ a[target="_blank"]:not(.more-link):hover {
   min-width:0!important
 }
 .top .top-actions>button,.top .top-actions>.secure-menu>summary {
-  width:38px!important;
-  height:38px!important;
-  min-width:38px!important;
-  max-width:38px!important;
-  flex:0 0 38px!important;
-  padding:6px!important;
-  margin:0!important;
-  border:0!important;
 }
 .top .top-actions>.secure-menu {
-  width:38px!important;
   height:38px!important;
-  min-width:38px!important;
   flex:0 0 38px!important
 }
 .top .top-actions svg,.top .secure-menu summary svg {
-  width:24px!important;
   height:24px!important
 }
 @media(max-width:600px) {
@@ -5933,7 +5492,6 @@ a[target="_blank"]:not(.more-link):hover {
   pointer-events:auto!important
 }
 .search-input-wrap {
-  display:flex!important;
   touch-action:manipulation!important
 }
 .search-input-wrap input {
@@ -6099,32 +5657,16 @@ header.top {
   overflow:visible!important;
 }
 header.top>.brand {
-  display:flex!important;
   grid-column:1!important;
-  min-width:0!important;
   width:100%!important;
   max-width:none!important
 }
 header.top>.brand .school-logo {
-  display:block!important;
-  width:auto!important;
-  max-width:100%!important;
-  height:52px!important;
   object-fit:contain!important
 }
 header.top>.top-actions {
   grid-column:2!important;
-  display:grid!important;
   grid-template-columns:repeat(3,32px)!important;
-  justify-content:end!important;
-  align-items:center!important;
-  gap:6px!important;
-  width:108px!important;
-  min-width:108px!important;
-  max-width:108px!important;
-  margin:0!important;
-  padding:0!important;
-  flex:none!important;
 }
 header.top>.top-actions>button,header.top>.top-actions>.secure-menu>summary {
   box-sizing:border-box!important;
@@ -6250,10 +5792,7 @@ header.top>.brand .school-logo {
   object-fit:contain!important
 }
 header.top>.top-actions {
-  display:flex!important;
   flex:0 0 auto!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
   gap:8px!important;
   width:auto!important;
   min-width:0!important;
@@ -6267,23 +5806,11 @@ header.top>.top-actions>button {
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
-  flex:0 0 42px!important;
-  width:42px!important;
-  min-width:42px!important;
-  max-width:42px!important;
-  height:42px!important;
-  min-height:42px!important;
   margin:0!important;
   padding:0!important;
   border:0!important;
 }
 header.top>.top-actions>.secure-menu>summary {
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:42px!important;
-  height:42px!important;
-  min-width:42px!important;
   margin:0!important;
   padding:7px!important;
 }
@@ -6309,14 +5836,9 @@ header.top>.beta-label {
   }
   header.top>.top-actions>.secure-menu,header.top>.top-actions>button {
     flex-basis:38px!important;
-    width:38px!important;
-    min-width:38px!important;
-    max-width:38px!important;
-    height:38px!important;
     min-height:38px!important
   }
   header.top>.top-actions>.secure-menu>summary {
-    width:38px!important;
     height:38px!important;
     min-width:38px!important
   }
@@ -6330,7 +5852,6 @@ header.top>.beta-label {
   z-index:99999!important;
   top:0!important;
   right:0!important;
-  bottom:0!important;
   left:0!important;
   width:100vw!important;
   height:100dvh!important;
@@ -6349,35 +5870,19 @@ header.top>.beta-label {
   margin:0 auto!important
 }
 #app-search .search-input-wrap {
-  display:flex!important;
-  align-items:center!important;
   width:100%!important;
-  min-height:60px!important;
   box-sizing:border-box!important;
-  background:#FBF8F1!important;
-  border:2px solid rgba(20, 20, 20, .2)!important;
   padding:8px 14px!important;
   gap:12px!important
 }
 #app-search .search-editable {
-  display:block!important;
-  flex:1 1 auto!important;
   width:auto!important;
-  min-width:0!important;
-  min-height:42px!important;
-  max-height:120px!important;
-  overflow-y:auto!important;
   padding:6px 2px!important;
   margin:0!important;
   box-sizing:border-box!important;
-  color:#141414!important;
-  background:transparent!important;
   font:500 18px/28px Inter,sans-serif!important;
   white-space:pre-wrap!important;
   overflow-wrap:anywhere!important;
-  outline:none!important;
-  pointer-events:auto!important;
-  -webkit-user-select:text!important;
   user-select:text!important;
   touch-action:manipulation!important
 }
@@ -6463,8 +5968,6 @@ header.top>.top-actions>.secure-menu>summary {
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
-  width:40px!important;
-  height:40px!important;
   padding:6px!important
 }
 /* native iOS search input */
@@ -6550,9 +6053,6 @@ header.top>.top-actions>.secure-menu>summary {
   line-height:1.55
 }
 .foerderverein-card img {
-  display:block;
-  max-width:100%;
-  height:auto;
   object-fit:contain
 }
 .foerderverein-card a {
@@ -7005,34 +6505,15 @@ header.top>.top-actions>.secure-menu>summary {
   align-items:flex-start
 }
 .add-calendar-button {
-  appearance:none;
-  border:1.5px solid #141414;
-  background:#FFE35C;
-  color:#141414;
-  padding:7px 10px;
-  font:700 12px/1.2 Inter,Arial,sans-serif;
   cursor:pointer
 }
 .event-calendar-options {
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  width:100%;
   padding:7px 0 2px
 }
 .event-calendar-options[hidden] {
   display:none!important
 }
 .event-calendar-options button,.event-calendar-options a {
-  appearance:none;
-  display:inline-flex;
-  align-items:center;
-  border:1px solid #141414;
-  background:#F6F0E3;
-  color:#141414;
-  text-decoration:none;
-  padding:7px 9px;
-  font:600 11px/1.25 Inter,Arial,sans-serif;
   cursor:pointer
 }
 .agenda-item>div:nth-child(2) {
@@ -7106,36 +6587,23 @@ header.top>.top-actions>.secure-menu>summary {
   color:#F0705A
 }
 .favorite-toggle:focus-visible {
-  outline:2px solid #141414;
   outline-offset:2px
 }
 .favorites-filters {
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
   margin:14px 0
 }
 .favorites-filters button {
-  border:1px solid #141414;
-  background:transparent;
   color:#141414;
-  padding:7px 12px;
   font:600 12px Inter,Arial,sans-serif
 }
 .favorites-filters button.active {
   background:#FFE35C
 }
 .favorites-list {
-  display:grid;
   gap:9px
 }
 .favorite-card {
   position:relative;
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:5px 12px;
-  padding:13px;
-  background:#F6F0E3;
   border-left:5px solid #B79CF2;
   color:#141414
 }
@@ -7158,8 +6626,6 @@ header.top>.top-actions>.secure-menu>summary {
   font-size:12px
 }
 .favorite-card>.favorite-toggle {
-  grid-column:2;
-  grid-row:1 / span 3;
   align-self:center
 }
 .favorites-empty,.favorites-intro {
@@ -7203,7 +6669,6 @@ header.top>.top-actions>.secure-menu>summary {
   position:relative
 }
 .agenda-item>.favorite-toggle {
-  margin-left:auto;
   align-self:start
 }
 .favorites-filters {
@@ -7294,11 +6759,6 @@ header.top>.top-actions>.secure-menu>summary {
 }
 .news-feed article>.favorite-toggle,.info-tile>.favorite-toggle {
   position:absolute!important;
-  right:8px!important;
-  top:8px!important;
-  width:28px!important;
-  height:28px!important;
-  min-width:28px!important;
   z-index:3;
 }
 .agenda-item>.favorite-toggle {
@@ -7311,9 +6771,6 @@ header.top>.top-actions>.secure-menu>summary {
   align-self:center
 }
 .schedule-grade-title {
-  display:flex;
-  align-items:center;
-  gap:8px;
   min-width:0
 }
 .schedule-grade-title .favorite-toggle {
