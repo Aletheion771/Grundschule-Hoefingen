@@ -5,7 +5,9 @@
  const scoreNode=section.querySelector('#pacman-score'),livesNode=section.querySelector('#pacman-lives'),bestNode=section.querySelector('#pacman-best'),statusNode=section.querySelector('#pacman-status');
  const startButton=section.querySelector('#pacman-start'),pauseButton=section.querySelector('#pacman-pause'),restartButton=section.querySelector('#pacman-restart'),backButton=section.querySelector('#pacman-back');
  const rows=['###############','#.............#','#.###.###.###.#','#o#...#...#...#','#.#.#.#.#.#.#.#','#...#...#...#.#','###.###.###.###','#...#...#...#.#','#.#.#.#.#.#.#.#','#...#...#...#o#','#.###.###.###.#','#.............#','###############'];
- const cols=15,rowCount=13,tile=30,stepMs=145,dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},BEST_KEY='fv-oepacman-best-v1';
+ const cols=15,rowCount=13,tile=30,dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},BEST_KEY='fv-oepacman-best-v1';
+ let stepMs=420;
+ const speedSelect=section.querySelector('#pacman-speed');
  const load=src=>{const img=new Image();img.src=src;return img};
  const enemyImgs=['oe-aufgeregt','oe-staunen','oe-verlegen','oe-rentier'].map(x=>load('./assets/ci/'+x+'.svg')),sparkle=load('./assets/ci/funkel.svg');
  let maze=[],dots=0,score=0,lives=3,rafId=0,lastFrame=0,accumulator=0,tick=0,playing=false,paused=false;
@@ -67,7 +69,7 @@
   if(tick%2===0)enemies.forEach(enemyMove);hit();if(!playing)return;draw();
  }
  function start(){
-  stop();reset();playing=true;paused=false;startButton.disabled=true;pauseButton.disabled=false;pauseButton.textContent='Pause';
+  stop();if(speedSelect)stepMs=Number(speedSelect.value)||420;reset();playing=true;paused=false;startButton.disabled=true;pauseButton.disabled=false;pauseButton.textContent='Pause';
   statusNode.textContent='Los geht’s! Sammle alle Sterne und weiche den Ö-Figuren aus!';lastFrame=0;accumulator=0;rafId=requestAnimationFrame(gameFrame);
  }
  function pause(){
