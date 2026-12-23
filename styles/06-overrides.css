@@ -1300,3 +1300,14 @@ body :is(a,a:link,a:visited,a:hover,a:active){
  .favorite-open{grid-column:1/-1;width:100%;text-align:center}
  .section-head-actions{width:100%;justify-content:flex-start}
 }
+
+
+/* Build 104 – CI-Schriften nach allen globalen Regeln verbindlich zuweisen */
+@font-face{font-family:"Hoefingen Bubble";src:url("../fonts/HoefingenBubble.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Hoefingen Hand";src:url("../fonts/HoefingenHand.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+html,body{font-family:"Inter",Arial,sans-serif!important}
+body :is(h1,h2,h3,h4,h5,h6,.welcome-headline,.news-detail-title,.info-detail-title,.tile-title,.section-head h2,.more-section h2,.favorites-section h2,.settings-card h3,.info-card h3,.care-feature h3,.care-contact h3,.care-hours h3,.care-holiday h3,.fv-about h3,.fv-content h3,.news-feed article h3,.news-detail-content h2,.news-detail-content h3,.news-detail-content h4,.schedule-source-content>h2,.schedule-source-content>h3,.schedule-source-content>h4,.schedule-source-content>h5,.home-event-detail strong,.agenda-heading h3){font-family:"Hoefingen Bubble",sans-serif!important}
+body :is(.welcome-subline,.dashboard-subtitle,.section-kicker,.fv-eyebrow,.care-lead,.schedule-intro,.favorites-intro,.day-card-note,.period-block small,.care-time,.care-time-list,.care-time-list b,.care-time-list small,.document-item summary,.setting-group>b){font-family:"Hoefingen Hand",sans-serif!important}
+.home-dashboard{display:block;margin:0 0 30px}
+.home-upcoming{margin:0;padding:clamp(15px,3vw,22px);background:#F6F0E3;color:#141414}
+.home-dashboard-heading h2{font-family:"Hoefingen Bubble",sans-serif!important}
