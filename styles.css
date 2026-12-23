@@ -7099,3 +7099,5 @@ main .welcome h1.welcome-headline{
 .nav-house img,.nav-calendar img,.nav-bubble img{width:100%;height:100%}
 
 .care-icon img{display:block;width:100%;height:100%;object-fit:contain}
+
+.tile-icon img,.agenda-doodle img{display:block;width:100%;height:100%;object-fit:contain}
