@@ -440,7 +440,7 @@ loadSchoolCalendar();
  * 5. Ansichten und Hauptnavigation
  * ========================================================== */
 const welcomeSection=document.querySelector('.welcome'),newsSection=document.querySelector('#news'),homeDashboard=document.querySelector('#home-dashboard');
-function showHomeContent(show){if(welcomeSection)welcomeSection.hidden=!show;if(newsSection)newsSection.hidden=!show;if(homeDashboard)homeDashboard.hidden=!show;if(show)closeAllNews()}
+function showHomeContent(show){if(welcomeSection)welcomeSection.hidden=!show;if(newsSection)newsSection.hidden=!show;if(homeDashboard)homeDashboard.hidden=!show;const favoritesStrip=document.querySelector('.home-favorites-strip');if(favoritesStrip)favoritesStrip.hidden=!show;if(show)closeAllNews()}
 const infoDashboard=document.querySelector('#info-dashboard'),infoDetailView=document.querySelector('#info-detail-view'),infoDetailContent=document.querySelector('#info-detail-content');
 function closeInfoViews(){const current=infoDetailContent?.querySelector('.info-section-item');if(current){current.open=false;document.querySelector('#info-details-source').append(current)}if(infoDashboard)infoDashboard.hidden=true;if(infoDetailView)infoDetailView.hidden=true}
 function openInfoDashboard(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=false;ensureSchoolInfoLoaded();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));requestAnimationFrame(()=>infoDashboard.scrollIntoView({behavior:'smooth',block:'start'}))}
@@ -955,7 +955,16 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   enemies.forEach((e,i)=>Object.assign(e,{x:[13,13,1,7][i],y:[1,11,11,5][i]}));
  }
  function tickGame(){
-  tick++;if(!move(player,player.next))move(player,player.dir);collect();if(!playing)return;
+  tick++;
+  if(!move(player,player.next)){
+   if(!move(player,player.dir)){
+    const reverse={up:'down',down:'up',left:'right',right:'left'}[player.dir];
+    const choices=Object.keys(dirs).filter(d=>d!==reverse&&!wall(player.x+dirs[d].x,player.y+dirs[d].y));
+    const fallback=choices.length?choices:Object.keys(dirs).filter(d=>!wall(player.x+dirs[d].x,player.y+dirs[d].y));
+    if(fallback.length){const d=fallback[0];player.next=d;move(player,d)}
+   }
+  }
+  collect();if(!playing)return;
   if(tick%2===0)enemies.forEach(enemyMove);hit();if(!playing)return;draw();
  }
  function start(){
@@ -1002,6 +1011,9 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   touch=null;e.preventDefault();
  },{passive:false});
  canvas.addEventListener('pointercancel',()=>{touch=null});
+ canvas.addEventListener('touchstart',e=>{const t=e.changedTouches[0];if(t)touch={x:t.clientX,y:t.clientY}},{passive:true});
+ canvas.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0];if(t){const dx=t.clientX-touch.x,dy=t.clientY-touch.y;if(Math.max(Math.abs(dx),Math.abs(dy))>10)direction(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))}touch=null},{passive:true});
+ canvas.addEventListener('touchcancel',()=>{touch=null},{passive:true});
  window.addEventListener('keydown',e=>{
   if(section.hidden)return;const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
   if(map[e.key]){e.preventDefault();direction(map[e.key])}if(e.key===' '&&playing){e.preventDefault();pause()}
