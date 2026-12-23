@@ -2602,3 +2602,16 @@ body #memory-game.memory-section{
 @media(min-width:601px) and (max-width:900px){
   #memory-game .memory-board{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
+
+
+/* Build 133 – hidden state must always win over the Memory layout rules.
+   The component is only visible after the explicit Memory launch action. */
+#memory-game.memory-section[hidden],
+#memory-game[hidden],
+body #memory-game.memory-section[hidden]{
+  display:none!important;
+  visibility:hidden!important;
+}
+#memory-game.memory-section:not([hidden]){
+  visibility:visible;
+}
