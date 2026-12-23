@@ -864,6 +864,8 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   startButton.addEventListener('click',startGame);restartButton.addEventListener('click',startGame);backButton.addEventListener('click',()=>{stopTimer();section.hidden=true;document.body.classList.remove('memory-open');openMore()});
   pairSelect.addEventListener('change',renderBest);difficultySelect.addEventListener('change',renderBest);
   renderBest();
+  window.closeMemoryGame=function(){stopTimer();section.hidden=true;document.body.classList.remove('memory-open')};
+  document.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>window.closeMemoryGame()));
   window.openMemoryGame=function(){document.body.classList.add('memory-open');showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();closeMore();section.hidden=false;config.hidden=false;playPanel.hidden=true;restartButton.hidden=true;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));renderBest();requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}))};
   document.querySelector('[data-open-memory]')?.addEventListener('click',event=>{event.preventDefault();window.openMemoryGame()});
 })();
