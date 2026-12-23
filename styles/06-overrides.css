@@ -2632,9 +2632,16 @@ body #memory-game.memory-section[hidden]{
 }
 
 
-/* Build 136 – Favoriten-Überschrift wie „Die nächsten Termine“ */
-.home-favorites-copy strong {
-  font:400 clamp(23px,4vw,31px)/1.08 "Hoefingen Bubble",sans-serif!important;
+/* Build 137 – Favoriten-Überschrift exakt wie „Die nächsten Termine“, auch mobil */
+.home-dashboard-heading h2,
+.home-favorites-strip .home-favorites-copy strong {
+  font-family:"Hoefingen Bubble",sans-serif!important;
+  font-size:clamp(23px,4vw,31px)!important;
+  font-weight:400!important;
+  line-height:1.08!important;
   text-transform:uppercase!important;
   letter-spacing:0!important;
+}
+@media(max-width:600px){
+  .home-favorites-strip .home-favorites-copy strong {font-size:clamp(23px,4vw,31px)!important}
 }
