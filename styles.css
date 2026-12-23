@@ -7066,3 +7066,12 @@ main .welcome .welcome-frame{
 @media(max-width:600px){
  .welcome-frame{border-radius:10px!important;box-shadow:none!important}
 }
+
+
+/* Build 84: h1-Regel mit höherer Spezifität überschreibt die Bubble-Schrift nicht mehr */
+main .welcome h1.welcome-headline{
+  font-family:"Hoefingen Bubble",sans-serif!important;
+  font-style:normal!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+}
