@@ -1,0 +1,36 @@
+name: App build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check push-entry.js
+      - name: Build web app
+        run: npm run build
+      - name: Verify build output
+        run: |
+          test -s www/index.html
+          test -s www/app.js
+          test -s www/push.js
+          test ! -d www/app
