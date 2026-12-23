@@ -2864,3 +2864,21 @@ body.pacman-open #pacman-game .pacman-shield-card.is-active{background:#E4D9F7!i
  #foerderverein .fv-about-links>a{grid-template-columns:40px minmax(0,1fr)!important;padding:13px!important}
  #foerderverein .fv-about-links>a .fv-link-icon{width:38px!important;height:38px!important}
 }
+
+
+/* Build 153 – Informationskacheln in allen Gruppen einheitlich hoch */
+#info-dashboard .info-tile-grid{align-items:stretch!important}
+#info-dashboard .info-tile{
+ box-sizing:border-box!important;
+ height:250px!important;
+ min-height:250px!important;
+ max-height:250px!important;
+}
+#info-dashboard .info-tile .tile-icon{flex:0 0 72px!important}
+#info-dashboard .info-tile .tile-title{width:100%;margin-top:auto!important}
+@media(max-width:600px){
+ #info-dashboard .info-tile{height:210px!important;min-height:210px!important;max-height:210px!important;padding:14px 10px!important}
+}
+@media(max-width:380px){
+ #info-dashboard .info-tile{height:190px!important;min-height:190px!important;max-height:190px!important}
+}
