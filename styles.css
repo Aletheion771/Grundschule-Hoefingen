@@ -7092,3 +7092,8 @@ main .welcome h1.welcome-headline{
 .news-feed article .news-content h3{
   font-family:Fredoka,Inter,sans-serif!important;
 }
+
+
+/* Build 86 – Original-CI-Icons aus den Uploads */
+.nav-doodle img{display:block;width:100%;height:100%;object-fit:contain}
+.nav-house img,.nav-calendar img,.nav-bubble img{width:100%;height:100%}
