@@ -6964,7 +6964,7 @@ header.top>.top-actions>.secure-menu>summary {
   font-size:clamp(20px,3vw,30px)!important;
   line-height:1.15!important;
 }
-.welcome-sun,.welcome-heart{position:absolute;width:72px;height:72px;object-fit:contain;pointer-events:none}
+.welcome-sun,.welcome-heart{position:absolute;width:72px;height:72px;display:grid;place-items:center;pointer-events:none;font-family:"Hoefingen Hand",sans-serif;font-size:66px;line-height:1;color:#141414;text-shadow:3px 3px 0 #FFE35C}
 .welcome-sun{right:12px;top:-18px}
 .welcome-heart{left:-12px;bottom:-14px}
 @media(max-width:600px){
