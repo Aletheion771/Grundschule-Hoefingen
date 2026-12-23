@@ -18,7 +18,8 @@ const appSources = [
   'app/07-app-state.js',
   'app/08-school-info.js',
   'app/09-analytics.js',
-  'app/10-search.js'
+  'app/10-search.js',
+  'app/11-memory.js'
 ];
 const appBundle = (await Promise.all(appSources.map(file => readFile(path.join(root, file), 'utf8')))).join('');
 await writeFile(path.join(root, 'app.js'), appBundle, 'utf8');
