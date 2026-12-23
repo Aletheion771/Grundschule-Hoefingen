@@ -7043,3 +7043,26 @@ main .welcome .welcome-frame{
   min-height:260px!important;
   height:auto!important;
 }
+
+
+/* Build 81 – CI-Korrektur: keine Emoji-Ersatzgrafiken oder Schatten */
+.welcome-frame{
+  border:5px solid #141414!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+  background:#F6F0E3!important;
+}
+.welcome-sun,.welcome-heart{display:none!important}
+.welcome-headline{
+  font-family:"Hoefingen Bubble",sans-serif!important;
+  color:#141414!important;
+  text-shadow:4px 4px 0 #FFE35C!important;
+  letter-spacing:0!important;
+}
+.welcome-subline{
+  font-family:"Hoefingen Hand",sans-serif!important;
+  color:#141414!important;
+}
+@media(max-width:600px){
+ .welcome-frame{border-radius:10px!important;box-shadow:none!important}
+}
