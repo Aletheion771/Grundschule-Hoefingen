@@ -2615,3 +2615,18 @@ body #memory-game.memory-section[hidden]{
 #memory-game.memory-section:not([hidden]){
   visibility:visible;
 }
+
+
+/* Build 134 – dedicated, standalone news archive view */
+.all-news-view{padding:0 0 28px!important}
+.all-news-view .news-back{margin:0 0 22px}
+.all-news-view .section-head{margin-bottom:18px}
+.all-news-view .dashboard-subtitle{margin-top:8px}
+.all-news-view .news-feed{grid-template-columns:repeat(2,minmax(0,1fr))}
+.all-news-view .news-feed article.featured{grid-column:span 2}
+.all-news-view[hidden]{display:none!important}
+@media(max-width:600px){
+  .all-news-view .news-feed{grid-template-columns:1fr}
+  .all-news-view .news-feed article.featured{grid-column:auto;display:flex}
+  .all-news-view .news-feed article.featured .news-image{height:170px;min-height:0}
+}
