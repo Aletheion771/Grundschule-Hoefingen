@@ -58,10 +58,17 @@ async function fetchFullPost(post,force=false){
 }
 const newsDetailView=document.querySelector('#news-detail-view');
 const newsDetailContent=document.querySelector('#news-detail-content');
-async function openNewsDetail(post){
+const allNewsView=document.querySelector('#all-news-view');
+const allNewsList=document.querySelector('#all-newslist');
+const allNewsStatus=document.querySelector('#all-news-status');
+let newsReturnView='home';
+async function openNewsDetail(post,fromAllNews=false){
+ newsReturnView=fromAllNews?'all':'home';
  const title=plain(post.title?.rendered)||'Beitrag';
- showHomeContent(false);closeCalendar();closeMore();closeInfoViews();
+ showHomeContent(false);closeAllNews();closeCalendar();closeMore();closeInfoViews();
  newsDetailView.hidden=false;
+ const back=document.querySelector('#news-back');
+ if(back)back.textContent=fromAllNews?'← Zurück zu allen Meldungen':'← Zurück zur Startseite';
  document.querySelector('#news-detail-title').textContent=title;
  document.querySelector('#news-detail-date').textContent=date(post.date);
  newsDetailContent.innerHTML='<p class="article-loading">Beitrag wird geladen …</p>';
@@ -81,31 +88,60 @@ async function openNewsDetail(post){
   newsDetailContent.innerHTML='<p class="article-loading">Der vollständige Beitrag konnte gerade nicht geladen werden. Bitte versuchen Sie es später erneut.</p>';
  }
 }
-function closeNewsDetail(restoreHome=true){if(newsDetailView)newsDetailView.hidden=true;if(restoreHome)showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})}
+function closeNewsDetail(restoreHome=true){
+ if(newsDetailView)newsDetailView.hidden=true;
+ if(restoreHome&&newsReturnView==='all'&&allNewsView){showHomeContent(false);allNewsView.hidden=false}
+ else if(restoreHome){closeAllNews();showHomeContent(true)}
+ newsReturnView='home';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeAllNews(){if(allNewsView)allNewsView.hidden=true}
+function openAllNews(){
+ if(!allNewsView)return;
+ closeNewsDetail(false);showHomeContent(false);closeCalendar();closeMore();closeInfoViews();
+ allNewsView.hidden=false;
+ document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 document.querySelector('#news-back')?.addEventListener('click',()=>closeNewsDetail(true));
+document.querySelector('#all-news-back')?.addEventListener('click',()=>{closeAllNews();showHomeContent(true);window.scrollTo({top:0,behavior:'smooth'})});
+document.querySelector('[data-open-all-news]')?.addEventListener('click',event=>{event.preventDefault();openAllNews()});
+function createNewsCard(p,index,fromAllNews){
+ const title=plain(p.title?.rendered),excerpt=plain(p.excerpt?.rendered),event=eventDate(title),past=Boolean(event&&event<new Date());
+ const published=new Date(p.date),ageDays=(Date.now()-published.getTime())/86400000,isNew=ageDays>=0&&ageDays<=14;
+ const card=document.createElement('article'),meta=document.createElement('div'),content=document.createElement('div'),h=document.createElement('h3'),x=document.createElement('p'),link=document.createElement('button');
+ card.dataset.postId=String(p.id);
+ const media=p._appMedia||null,sizes=media?.media_details?.sizes||{},imageUrl=sizes.medium_large?.source_url||sizes.large?.source_url||sizes.full?.source_url||media?.source_url;
+ card.append(favoriteButton({type:'news',id:p.id,title,subtitle:date(p.date)}));
+ if(index===0)card.classList.add('featured');if(past)card.classList.add('past');
+ meta.className='meta';meta.textContent=date(p.date);
+ if(isNew){const tag=document.createElement('span');tag.className='news-state news-new';tag.textContent='NEU';meta.append(tag)}
+ if(past){const tag=document.createElement('span');tag.className='news-state';tag.textContent='VERGANGEN';meta.append(tag)}
+ if(imageUrl){const image=document.createElement('img');image.className='news-image';image.src=imageUrl;image.alt=plain(media?.alt_text)||title;image.loading=index<2?'eager':'lazy';image.decoding='async';image.addEventListener('error',()=>image.remove(),{once:true});card.append(image)}
+ content.className='news-content';h.textContent=title;x.textContent=excerpt;
+ link.type='button';link.className='news-open';link.setAttribute('aria-label','Beitrag vollständig lesen');link.innerHTML='<span>Beitrag vollständig lesen</span><svg class="news-open-arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 24 Q10 18 17 12 L23 7 M13 7 L24 6 L24 17" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10l-2-3 M8 6L7 2" fill="none" stroke="#F1705A" stroke-width="2.2" stroke-linecap="round"/></svg>';
+ link.addEventListener('click',()=>openNewsDetail(p,fromAllNews));
+ content.append(meta,h,x,link);card.append(content);return card;
+}
 async function loadNews(force=false){
  status.hidden=false;status.textContent='Neuigkeiten werden geladen …';
+ if(allNewsStatus){allNewsStatus.hidden=false;allNewsStatus.textContent='Meldungen werden geladen …'}
  try{
-  const feed=await getSchoolJson(appFeedUrl,'app-feed',force);const posts=feed?.posts;if(!Array.isArray(posts)||!posts.length)throw Error('Keine Beiträge im App-Feed');
-  list.replaceChildren();posts.sort((a,b)=>new Date(b.date)-new Date(a.date));
-  // Keep startup lightweight: the app feed already contains titles and excerpts.
-  // Fetch full post bodies and missing media only when a reader opens an article.
+  const feed=await getSchoolJson(appFeedUrl,'app-feed',force);const posts=feed?.posts;
+  if(!Array.isArray(posts)||!posts.length)throw Error('Keine Beiträge im App-Feed');
+  posts.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  // Homepage: exactly the newest post. The separate archive receives the full feed.
   const mediaResults=posts.map(p=>p._embedded?.['wp:featuredmedia']?.[0]||null);
-  posts.forEach((p,index)=>{
-   const title=plain(p.title?.rendered),excerpt=plain(p.excerpt?.rendered),event=eventDate(title),past=Boolean(event&&event<new Date());
-   const published=new Date(p.date),ageDays=(Date.now()-published.getTime())/86400000,isNew=ageDays>=0&&ageDays<=14;
-   const card=document.createElement('article'),meta=document.createElement('div'),content=document.createElement('div'),h=document.createElement('h3'),x=document.createElement('p'),link=document.createElement('button');
-   card.dataset.postId=String(p.id);const media=mediaResults[index],sizes=media?.media_details?.sizes||{},imageUrl=sizes.medium_large?.source_url||sizes.large?.source_url||sizes.full?.source_url||media?.source_url;p._appMedia=media;card.append(favoriteButton({type:'news',id:p.id,title,subtitle:date(p.date)}));
-   if(index===0)card.classList.add('featured');if(past)card.classList.add('past');
-   meta.className='meta';meta.textContent=date(p.date);
-   if(isNew){const tag=document.createElement('span');tag.className='news-state news-new';tag.textContent='NEU';meta.append(tag)}
-   if(past){const tag=document.createElement('span');tag.className='news-state';tag.textContent='VERGANGEN';meta.append(tag)}
-   if(imageUrl){const image=document.createElement('img');image.className='news-image';image.src=imageUrl;image.alt=plain(media?.alt_text)||title;image.loading=index<2?'eager':'lazy';image.decoding='async';image.addEventListener('error',()=>image.remove(),{once:true});card.append(image)}
-   content.className='news-content';h.textContent=title;x.textContent=excerpt;
-   link.type='button';link.className='news-open';link.setAttribute('aria-label','Beitrag vollständig lesen');link.innerHTML='<span>Beitrag vollständig lesen</span><svg class="news-open-arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 24 Q10 18 17 12 L23 7 M13 7 L24 6 L24 17" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10l-2-3 M8 6L7 2" fill="none" stroke="#F1705A" stroke-width="2.2" stroke-linecap="round"/></svg>';link.addEventListener('click',()=>openNewsDetail(p));
-   content.append(meta,h,x,link);card.append(content);list.append(card);
-  });
-  status.hidden=true;
- }catch(e){status.textContent=navigator.onLine?'Nachrichten konnten gerade nicht automatisch geladen werden.':'Keine Internetverbindung – die Neuigkeiten können gerade nicht geladen werden.';list.replaceChildren()}
+  posts.forEach((p,index)=>{p._appMedia=mediaResults[index]});
+  list.replaceChildren();allNewsList?.replaceChildren();
+  list.append(createNewsCard(posts[0],0,false));
+  posts.forEach((p,index)=>allNewsList?.append(createNewsCard(p,index,true)));
+  status.hidden=true;if(allNewsStatus)allNewsStatus.hidden=true;
+ }catch(e){
+  const message=navigator.onLine?'Nachrichten konnten gerade nicht automatisch geladen werden.':'Keine Internetverbindung – die Neuigkeiten können gerade nicht geladen werden.';
+  status.textContent=message;list.replaceChildren();
+  if(allNewsStatus){allNewsStatus.textContent=message;allNewsStatus.hidden=false}
+  allNewsList?.replaceChildren();
+ }
 }
 document.querySelector('#refresh').addEventListener('click',()=>{loadNews(true);loadSchoolCalendar(true)});loadNews();
