@@ -1272,3 +1272,12 @@ body :is(a,a:link,a:visited,a:hover,a:active){
 .search-result{position:relative;padding-right:54px}
 .search-result>.favorite-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:#FFE35C;color:#141414;font-size:23px;line-height:1;cursor:pointer}
 .search-result>.favorite-toggle.is-favorite{background:#B79CF2}
+
+/* Build 102 – Suchtreffer als eigenständige Zeilen mit Favoritenaktion */
+.search-result{display:flex;align-items:stretch;gap:8px;padding:0!important}
+.search-result-open{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border:0;background:transparent;color:#141414;text-align:left;cursor:pointer}
+.search-result-open .search-result-kind{font:700 10px/1.2 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#11705F}
+.search-result-open strong{font:400 16px/1.25 "Hoefingen Bubble",sans-serif!important;text-transform:uppercase}
+.search-result-open small{font:12px/1.4 Inter,Arial,sans-serif;color:#414141}
+.search-result>.favorite-toggle{position:static;align-self:center;flex:0 0 38px;transform:none;width:38px;height:38px;margin-right:10px;border:0;background:#FFE35C;color:#141414;font-size:23px;line-height:1;cursor:pointer}
+.search-result>.favorite-toggle.is-favorite{background:#B79CF2}
