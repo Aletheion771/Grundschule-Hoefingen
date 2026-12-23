@@ -998,7 +998,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
    }
   }
   collect();if(!playing)return;
-  const enemyEvery=[4,3,2,2,1][level-1];if(tick%enemyEvery===0)enemies.forEach(enemyMove);hit();if(!playing)return;draw();
+  const enemyEvery=[4,3,2,1,1][level-1];if(tick%enemyEvery===0)enemies.forEach(enemyMove);hit();if(!playing)return;draw();
  }
  function start(){
   stop();if(speedSelect)stepMs=Number(speedSelect.value)||420;reset();playing=true;paused=false;startButton.disabled=true;pauseButton.disabled=false;pauseButton.textContent='Pause';
