@@ -2787,3 +2787,14 @@ body.pacman-open #pacman-game #pacman-speed{
 .fv-impact-grid article,.fv-participate-grid article{border-color:#141414}
 .fv-homepage-link{border-radius:0!important}
 @media(max-width:600px){.fv-redesign .fv-ci-hero{min-height:270px}.fv-section-nav{margin-bottom:18px}.fv-menu-links{grid-template-columns:1fr}.fv-accordion>summary{flex-wrap:wrap}.fv-accordion>summary .fv-eyebrow{flex-basis:100%}}
+
+
+/* Build 151 – Power-up-Schutz und Levelanzeige */
+body.pacman-open #pacman-game .pacman-scorebar{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+body.pacman-open #pacman-game .pacman-scorebar>div{min-width:0!important}
+body.pacman-open #pacman-game .pacman-scorebar small{font-size:clamp(7px,2vw,9px)!important}
+body.pacman-open #pacman-game .pacman-scorebar strong{font-size:clamp(11px,3vw,14px)!important}
+body.pacman-open #pacman-game .pacman-shield-card.is-active{background:#E4D9F7!important;outline:2px solid #6B35B5!important}
+.pacman-launch-symbol{position:relative!important}
+.pacman-launch-symbol .pacman-launch-icon{width:82%!important;height:82%!important;object-fit:contain!important}
+.pacman-launch-symbol::after{content:"";position:absolute;right:5px;bottom:5px;width:18px;height:18px;border-radius:50%;background:#FFE35C;border:2px solid #141414;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,48% 50%);transform:rotate(-35deg)}
