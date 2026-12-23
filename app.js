@@ -916,7 +916,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  const cols=15,rowCount=13,tile=30,stepMs=145,dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},BEST_KEY='fv-oepacman-best-v1';
  const load=src=>{const img=new Image();img.src=src;return img};
  const enemyImgs=['oe-aufgeregt','oe-staunen','oe-verlegen','oe-rentier'].map(x=>load('./assets/ci/'+x+'.svg')),sparkle=load('./assets/ci/funkel.svg');
- let maze=[],dots=0,score=0,lives=3,timer=null,tick=0,playing=false,paused=false;
+ let maze=[],dots=0,score=0,lives=3,rafId=0,lastFrame=0,accumulator=0,tick=0,playing=false,paused=false;
  let player={x:1,y:1,dir:'right',next:'right'},enemies=[];
  function best(){try{return Number(localStorage.getItem(BEST_KEY)||0)}catch(_){return 0}}
  function hud(){scoreNode.textContent=score;livesNode.textContent='♥ '.repeat(lives).trim()||'–';bestNode.textContent=best()}
@@ -936,7 +936,14 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
    return Math.abs(e.x+da.x-player.x)+Math.abs(e.y+da.y-player.y)-Math.abs(e.x+db.x-player.x)-Math.abs(e.y+db.y-player.y)
   })[0]:pool[Math.floor(Math.random()*pool.length)];move(e,dir);
  }
- function stop(){if(timer){clearInterval(timer);timer=null}}
+ function stop(){if(rafId){cancelAnimationFrame(rafId);rafId=0}lastFrame=0;accumulator=0}
+ function gameFrame(timestamp){
+  if(!playing||paused){rafId=0;return}
+  if(!lastFrame)lastFrame=timestamp;
+  accumulator+=Math.min(timestamp-lastFrame,250);lastFrame=timestamp;
+  while(accumulator>=stepMs&&playing&&!paused){tickGame();accumulator-=stepMs}
+  if(playing&&!paused)rafId=requestAnimationFrame(gameFrame);else rafId=0;
+ }
  function finish(win){
   stop();playing=false;paused=false;pauseButton.disabled=true;startButton.disabled=false;startButton.textContent='Noch einmal spielen';
   statusNode.textContent=win?'Juhu! Alle Funkelsterne gesammelt – du hast gewonnen!':'Oh je! Keine Leben mehr. Versuch es gleich noch einmal!';draw();
@@ -969,11 +976,11 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  }
  function start(){
   stop();reset();playing=true;paused=false;startButton.disabled=true;pauseButton.disabled=false;pauseButton.textContent='Pause';
-  statusNode.textContent='Los geht’s! Sammle alle Sterne und weiche den Ö-Figuren aus!';timer=setInterval(tickGame,stepMs);
+  statusNode.textContent='Los geht’s! Sammle alle Sterne und weiche den Ö-Figuren aus!';lastFrame=0;accumulator=0;rafId=requestAnimationFrame(gameFrame);
  }
  function pause(){
   if(!playing)return;
-  if(paused){paused=false;timer=setInterval(tickGame,stepMs);pauseButton.textContent='Pause';statusNode.textContent='Weiter geht’s!'}
+  if(paused){paused=false;lastFrame=0;accumulator=0;pauseButton.textContent='Pause';statusNode.textContent='Weiter geht’s!';rafId=requestAnimationFrame(gameFrame)}
   else{paused=true;stop();pauseButton.textContent='Weiter';statusNode.textContent='Spiel pausiert.'}
   draw();
  }
