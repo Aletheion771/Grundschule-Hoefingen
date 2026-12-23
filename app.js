@@ -910,7 +910,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
 (function(){
  const section=document.querySelector('#pacman-game');if(!section)return;
  const canvas=section.querySelector('#pacman-board'),ctx=canvas.getContext('2d');
- const scoreNode=section.querySelector('#pacman-score'),livesNode=section.querySelector('#pacman-lives'),bestNode=section.querySelector('#pacman-best'),statusNode=section.querySelector('#pacman-status');
+ const scoreNode=section.querySelector('#pacman-score'),livesNode=section.querySelector('#pacman-lives'),bestNode=section.querySelector('#pacman-best'),statusNode=section.querySelector('#pacman-status'),levelNode=section.querySelector('#pacman-level'),shieldNode=section.querySelector('#pacman-shield');
  const startButton=section.querySelector('#pacman-start'),pauseButton=section.querySelector('#pacman-pause'),restartButton=section.querySelector('#pacman-restart'),backButton=section.querySelector('#pacman-back');
  const rows=['###############','#.............#','#.###.###.###.#','#o#...#...#...#','#.#.#.#.#.#.#.#','#...#...#...#.#','###.###.###.###','#...#...#...#.#','#.#.#.#.#.#.#.#','#...#...#...#o#','#.###.###.###.#','#.............#','###############'];
  const cols=15,rowCount=13,tile=30,dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},BEST_KEY='fv-oepacman-best-v1';
@@ -918,14 +918,29 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  const speedSelect=section.querySelector('#pacman-speed');
  const load=src=>{const img=new Image();img.src=src;return img};
  const enemyImgs=['oe-aufgeregt','oe-staunen','oe-verlegen','oe-rentier'].map(x=>load('./assets/ci/'+x+'.svg')),sparkle=load('./assets/ci/funkel.svg');
- let maze=[],dots=0,score=0,lives=3,rafId=0,lastFrame=0,accumulator=0,tick=0,playing=false,paused=false;
+ let maze=[],dots=0,score=0,lives=3,level=1,invulnerableUntil=0,rafId=0,lastFrame=0,accumulator=0,tick=0,playing=false,paused=false;
  let player={x:1,y:1,dir:'right',next:'right'},enemies=[];
  function best(){try{return Number(localStorage.getItem(BEST_KEY)||0)}catch(_){return 0}}
- function hud(){scoreNode.textContent=score;livesNode.textContent='♥ '.repeat(lives).trim()||'–';bestNode.textContent=best()}
- function reset(){
+ function hud(){
+  scoreNode.textContent=score;livesNode.textContent='♥ '.repeat(lives).trim()||'–';bestNode.textContent=best();
+  if(levelNode)levelNode.textContent=level+' / 5';
+  updateShieldHud();
+ }
+ function updateShieldHud(){
+  if(!shieldNode)return;
+  const seconds=Math.max(0,Math.ceil((invulnerableUntil-performance.now())/1000));
+  shieldNode.textContent=seconds>0?seconds+' s':'–';
+  shieldNode.classList.toggle('is-active',seconds>0);
+ }
+ function loadLevel(){
   maze=rows.map(r=>r.split(''));dots=maze.reduce((n,r)=>n+r.filter(c=>c==='.'||c==='o').length,0);
-  score=0;lives=3;tick=0;player={x:1,y:1,dir:'right',next:'right'};
-  enemies=[{x:13,y:1,dir:'left',image:0},{x:13,y:11,dir:'up',image:1},{x:1,y:11,dir:'right',image:2},{x:7,y:5,dir:'down',image:3}];hud();draw();
+  tick=0;player={x:1,y:1,dir:'right',next:'right'};
+  const pool=[{x:13,y:1,dir:'left',image:0},{x:13,y:11,dir:'up',image:1},{x:1,y:11,dir:'right',image:2},{x:7,y:5,dir:'down',image:3}];
+  const count=[2,2,3,3,4][level-1];enemies=pool.slice(0,count);
+  hud();draw();
+ }
+ function reset(){
+  score=0;lives=3;level=1;invulnerableUntil=0;loadLevel();
  }
  function wall(x,y){return y<0||y>=rowCount||x<0||x>=cols||maze[y][x]==='#'}
  function move(o,dir){const d=dirs[dir];if(!d||wall(o.x+d.x,o.y+d.y))return false;o.x+=d.x;o.y+=d.y;o.dir=dir;return true}
@@ -944,19 +959,28 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   if(!lastFrame)lastFrame=timestamp;
   accumulator+=Math.min(timestamp-lastFrame,250);lastFrame=timestamp;
   while(accumulator>=stepMs&&playing&&!paused){tickGame();accumulator-=stepMs}
+  updateShieldHud();
   if(playing&&!paused)rafId=requestAnimationFrame(gameFrame);else rafId=0;
  }
  function finish(win){
   stop();playing=false;paused=false;pauseButton.disabled=true;startButton.disabled=false;startButton.textContent='Noch einmal spielen';
-  statusNode.textContent=win?'Juhu! Alle Funkelsterne gesammelt – du hast gewonnen!':'Oh je! Keine Leben mehr. Versuch es gleich noch einmal!';draw();
+  statusNode.textContent=win?'Fantastisch! Alle 5 Level geschafft!':'Oh je! Keine Leben mehr. Versuch es gleich noch einmal!';
+  draw();
+ }
+ function completeLevel(){
+  if(level>=5){finish(true);return}
+  level++;invulnerableUntil=performance.now()+3000;loadLevel();
+  statusNode.textContent='Level '+level+' von 5! Die Ö-Figuren werden schneller.';
  }
  function collect(){
   const c=maze[player.y][player.x];if(c!=='.'&&c!=='o')return;
   maze[player.y][player.x]=' ';dots--;score+=c==='o'?50:10;
+  if(c==='o'){invulnerableUntil=performance.now()+7000;statusNode.textContent='Funkelschutz! Du bist 7 Sekunden unverwundbar.'}
   if(score>best())try{localStorage.setItem(BEST_KEY,String(score))}catch(_){}
-  hud();if(dots<=0)finish(true);
+  hud();if(dots<=0)completeLevel();
  }
  function hit(){
+  if(performance.now()<invulnerableUntil)return;
   if(!enemies.some(e=>e.x===player.x&&e.y===player.y))return;
   lives--;hud();if(lives<=0){finish(false);return}
   statusNode.textContent='Huch! Ein Ö hat dich erwischt. Weiter geht’s!';
@@ -974,7 +998,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
    }
   }
   collect();if(!playing)return;
-  if(tick%2===0)enemies.forEach(enemyMove);hit();if(!playing)return;draw();
+  const enemyEvery=[4,3,2,2,1][level-1];if(tick%enemyEvery===0)enemies.forEach(enemyMove);hit();if(!playing)return;draw();
  }
  function start(){
   stop();if(speedSelect)stepMs=Number(speedSelect.value)||420;reset();playing=true;paused=false;startButton.disabled=true;pauseButton.disabled=false;pauseButton.textContent='Pause';
@@ -988,6 +1012,8 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  }
  function drawPacman(){
   const cx=player.x*tile+tile/2,cy=player.y*tile+tile/2,r=11.5;
+  const shielded=performance.now()<invulnerableUntil;
+  if(shielded){ctx.beginPath();ctx.arc(cx,cy,14.2,0,Math.PI*2);ctx.fillStyle='rgba(183,156,242,.28)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#6B35B5';ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,17,0,Math.PI*2);ctx.setLineDash([3,3]);ctx.lineWidth=1.5;ctx.strokeStyle='#FFE35C';ctx.stroke();ctx.setLineDash([])}
   const angle={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2}[player.dir]||0;
   const mouth=.16+Math.abs(Math.sin(tick*.55))*.34;
   ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,angle+mouth,angle+Math.PI*2-mouth);ctx.closePath();
