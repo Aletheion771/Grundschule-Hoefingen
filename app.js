@@ -1038,8 +1038,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   stop();playing=false;paused=false;
   document.body.classList.add('pacman-open');
   section.hidden=false;section.removeAttribute('hidden');section.style.setProperty('display','block','important');section.style.visibility='visible';
-  reset();startButton.disabled=false;startButton.textContent='Spiel starten';pauseButton.disabled=true;pauseButton.textContent='Pause';
-  statusNode.textContent='Tippe auf Start und sammle alle Sterne!';
+  start();
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));
   window.scrollTo({top:0,behavior:'instant'});
   requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}));
