@@ -2798,3 +2798,69 @@ body.pacman-open #pacman-game .pacman-shield-card.is-active{background:#E4D9F7!i
 .pacman-launch-symbol{position:relative!important}
 .pacman-launch-symbol .pacman-launch-icon{width:82%!important;height:82%!important;object-fit:contain!important}
 .pacman-launch-symbol::after{content:"";position:absolute;right:5px;bottom:5px;width:18px;height:18px;border-radius:50%;background:#FFE35C;border:2px solid #141414;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,48% 50%);transform:rotate(-35deg)}
+
+
+/* Build 152 – Förderverein-Navigation lesbar und Akkordeons im CI-Stil */
+#foerderverein .fv-section-nav{
+ display:block!important;position:relative!important;width:100%!important;
+ max-width:none!important;min-width:0!important;box-sizing:border-box!important;
+ align-self:stretch!important;justify-self:stretch!important;
+}
+#foerderverein .fv-menu-toggle{
+ position:relative!important;z-index:2!important;min-height:48px!important;
+ justify-content:flex-start!important;text-align:left!important;
+}
+#foerderverein .fv-menu-links{
+ display:grid!important;width:100%!important;max-width:none!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px!important;margin:12px 0 0!important;padding:12px!important;
+ box-sizing:border-box!important;background:#B79CF2!important;
+ border:0!important;
+}
+#foerderverein .fv-menu-links[hidden]{display:none!important}
+#foerderverein .fv-menu-links a{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ min-width:0!important;min-height:48px!important;padding:12px 14px!important;
+ box-sizing:border-box!important;background:#FFE35C!important;color:#141414!important;
+ border:0!important;text-align:left!important;text-decoration:none!important;
+ font:800 15px/1.25 Inter,sans-serif!important;overflow-wrap:anywhere!important;
+}
+#foerderverein .fv-menu-links a:active{background:#F0705A!important}
+#foerderverein .fv-menu-links a:focus-visible{outline:3px solid #141414!important;outline-offset:2px!important}
+#foerderverein .fv-accordion>summary strong,
+#foerderverein .fv-people>h3,
+#foerderverein .fv-about>h3{
+ font-family:"Hoefingen Bubble",sans-serif!important;
+ font-weight:400!important;letter-spacing:0!important;
+}
+#foerderverein .fv-accordion>summary strong{
+ font-size:clamp(25px,4.5vw,34px)!important;line-height:1.05!important;
+}
+#foerderverein .fv-about{
+ background:#B79CF2!important;color:#141414!important;
+ padding:28px 24px!important;margin:0!important;
+ border:0!important;box-shadow:none!important;
+}
+#foerderverein .fv-about>h3{
+ color:#141414!important;font-size:clamp(27px,5vw,36px)!important;
+}
+#foerderverein .fv-about>p{color:#141414!important;max-width:680px;line-height:1.55}
+#foerderverein .fv-about-links{
+ display:grid!important;grid-template-columns:1fr!important;gap:10px!important;
+ margin-top:22px!important;
+}
+#foerderverein .fv-about-links>a{
+ display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;
+ align-items:center!important;gap:4px 14px!important;
+ min-height:82px!important;padding:16px!important;
+ background:#FFE35C!important;color:#141414!important;border:0!important;
+ text-decoration:none!important;box-sizing:border-box!important;
+}
+#foerderverein .fv-about-links>a .fv-link-icon{grid-row:1 / span 2;width:44px!important;height:44px!important}
+#foerderverein .fv-about-links>a small{display:block!important;color:#141414!important;font-weight:500!important;overflow-wrap:anywhere}
+@media(max-width:600px){
+ #foerderverein .fv-menu-links{grid-template-columns:1fr!important;padding:10px!important}
+ #foerderverein .fv-about{padding:22px 16px!important}
+ #foerderverein .fv-about-links>a{grid-template-columns:40px minmax(0,1fr)!important;padding:13px!important}
+ #foerderverein .fv-about-links>a .fv-link-icon{width:38px!important;height:38px!important}
+}
