@@ -2729,3 +2729,16 @@ body.pacman-open #pacman-game .pacman-board-wrap{
  body.pacman-open #pacman-game .pacman-status{bottom:calc(env(safe-area-inset-bottom) + 56px)!important}
  body.pacman-open #pacman-game .pacman-board-wrap{max-height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}
 }
+
+/* Förderverein: Inhalte zu Förderprojekten, Mitmachen und Kontakt – Build 148 */
+.fv-impact,.fv-participate,.fv-contact{margin:34px 0;padding:26px 0;border-top:2px solid #141414}
+.fv-impact h3,.fv-participate h3,.fv-contact h3{margin:7px 0 12px;font-family:"Hoefingen Bubble",Inter,sans-serif;font-size:clamp(25px,5vw,34px);line-height:1.08;text-transform:uppercase}
+.fv-impact>p,.fv-participate>p,.fv-contact>p{max-width:680px;line-height:1.55}
+.fv-impact-grid,.fv-participate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:18px}
+.fv-impact-grid article,.fv-participate-grid article{padding:16px 14px 16px 0;border-top:1px solid #141414;display:flex;flex-direction:column;gap:7px}
+.fv-impact-grid article:nth-child(odd),.fv-participate-grid article:nth-child(odd){padding-right:18px}
+.fv-impact-grid b,.fv-participate-grid b{font-weight:800;text-transform:uppercase}
+.fv-impact-grid span,.fv-participate-grid p{margin:0;line-height:1.45}
+.fv-contact a{color:#141414;font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+.fv-homepage-link{display:inline-block;margin-top:12px;padding:13px 18px;background:#FFE35C;color:#141414!important;text-decoration:none!important;font-weight:800!important;text-transform:uppercase}
+@media(max-width:560px){.fv-impact-grid,.fv-participate-grid{grid-template-columns:1fr}.fv-impact-grid article,.fv-participate-grid article{padding:13px 0}.fv-impact,.fv-participate,.fv-contact{margin:26px 0;padding:22px 0}}
