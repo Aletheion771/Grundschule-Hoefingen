@@ -182,7 +182,7 @@ main {
   box-shadow:var(--shadow)
 }
 .upcoming .section-kicker {
-  color:#11705F
+  color:#141414
 }
 .upcoming-inner {
   display:flex;
@@ -197,7 +197,7 @@ main {
   place-items:center;
   border-radius:16px;
   background:#F6F0E3;
-  color:#11705F;
+  color:#141414;
   font-size:27px
 }
 .upcoming-copy {
@@ -273,7 +273,7 @@ section {
 }
 .news-feed article p {
   margin:0 0 17px;
-  color:#11705F;
+  color:#141414;
   font-size:15px;
   line-height:1.6
 }
@@ -316,7 +316,7 @@ section {
   place-items:center;
   border-radius:15px;
   background:#F6F0E3;
-  color:#11705F
+  color:#141414
 }
 .quick-icon svg {
   width:25px;
@@ -329,7 +329,7 @@ section {
 }
 .q-holiday .quick-icon,.q-forms .quick-icon,.q-time .quick-icon,.q-absence .quick-icon,.q-food .quick-icon,.q-care .quick-icon,.q-social .quick-icon {
   background:#F6F0E3;
-  color:#11705F
+  color:#141414
 }
 .quick-link span:nth-child(2) {
   display:grid;
@@ -382,7 +382,7 @@ section {
 }
 .contact p {
   margin:0;
-  color:#11705F;
+  color:#141414;
   font-size:14px
 }
 nav {
@@ -461,7 +461,7 @@ footer a {
   font-weight:800
 }
 .calendar-day {
-  color:#11705F;
+  color:#141414;
   cursor:pointer
 }
 .calendar-day.outside {
@@ -517,7 +517,7 @@ footer a {
 .agenda-date {
   flex:0 0 52px;
   padding:8px 3px;
-  color:#11705F;
+  color:#141414;
   text-align:center
 }
 .agenda-date b {
@@ -535,7 +535,7 @@ footer a {
   font-size:14px
 }
 .event-category {
-  color:#11705F;
+  color:#141414;
   font-size:12px;
   font-weight:800;
   border-radius:20px
@@ -661,11 +661,11 @@ footer a {
   width:max-content
 }
 .view-choice {
-  color:#11705F;
+  color:#141414;
   cursor:pointer
 }
 .view-choice.active {
-  color:#11705F;
+  color:#141414;
   box-shadow:0 2px 8px rgba(20, 20, 20, .08)
 }
 #calendar-month-view[hidden] {
@@ -743,7 +743,7 @@ footer a {
 }
 .news-state.news-new {
   background:#F6F0E3;
-  color:#11705F
+  color:#141414
 }
 .news-feed article.featured {
   grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)
@@ -807,7 +807,7 @@ footer a {
 }
 .q-support .quick-icon {
   background:#F6F0E3;
-  color:#11705F
+  color:#141414
 }
 @media(max-width:600px) {
   .quick-link {
@@ -830,7 +830,7 @@ footer a {
   padding:12px 15px;
   border-radius:12px;
   background:#F6F0E3;
-  color:#11705F;
+  color:#141414;
   font-size:13px;
   line-height:1.5
 }
@@ -1078,7 +1078,7 @@ footer a {
 .info-card p,.info-card li {
   font-size:14px;
   line-height:1.6;
-  color:#11705F
+  color:#141414
 }
 .info-card p {
   margin:0 0 10px
@@ -1101,7 +1101,7 @@ footer a {
 }
 .info-call.secondary {
   background:#FBF8F1;
-  color:#11705F
+  color:#141414
 }
 .info-note {
   font-size:12px!important;
