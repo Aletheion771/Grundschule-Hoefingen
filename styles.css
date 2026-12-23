@@ -511,7 +511,6 @@ footer{padding:0 18px 22px;text-align:center;color:#B79CF2;font-size:12px;line-h
    CI Dezember 2026 | eine einzige Stylesheet-Quelle
    ========================================================= */
 /* NAIV & DIGITAL — ein geschlossenes Designsystem nach dem Original-Moodboard */
-500;600;700&family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap');
 :root{
  --coral:#F0705A;--yellow:#FFE35C;--lila:#B79CF2;--paper:#F6F0E3;--ink:#141414;
  --line:rgba(20, 20, 20, .22);color-scheme:light
@@ -533,13 +532,13 @@ a{color:inherit}button{font:inherit;color:inherit}
 main{width:min(100% - 40px,980px);margin:24px auto 0}
 .welcome{min-height:270px;position:relative;display:flex;align-items:center;overflow:hidden;padding:34px 38px;background:var(--yellow);border:0;border-radius:0;box-shadow:none}
 .welcome-copy{position:relative;z-index:2;width:66%;max-width:620px}
-.welcome h1{margin:0;color:var(--ink);font:700 clamp(38px,6.1vw,68px)/.93 Hoefingen Bubble,sans-serif;letter-spacing:-1.8px;text-transform:uppercase;text-shadow:-3px 3px 0 var(--coral)}
+.welcome h1{margin:0;color:var(--ink);font:700 clamp(38px,6.1vw,68px)/.93 Fredoka,sans-serif;letter-spacing:-1.8px;text-transform:uppercase;text-shadow:-3px 3px 0 var(--coral)}
 .welcome h1 em{color:var(--ink);font-style:normal}
 .welcome-signet{position:absolute;z-index:1;right:5%;top:5%;height:90%;width:35%;overflow:visible}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 0 16px}
 .section-kicker{display:block;margin-bottom:4px;color:var(--ink);font:700 12px/1.2 Inter;letter-spacing:1.5px;text-transform:uppercase}
-.section-head h2,.info-detail-title,.more-section h2{margin:0;color:var(--ink);font:700 clamp(30px,5vw,42px)/1 Hoefingen Bubble,sans-serif;letter-spacing:-.7px}
-.section-link{display:inline-block;padding-bottom:3px;border-bottom:3px solid var(--coral);color:var(--ink);font:700 15px/1.2 Hoefingen Bubble;text-decoration:none;white-space:nowrap}
+.section-head h2,.info-detail-title,.more-section h2{margin:0;color:var(--ink);font:700 clamp(30px,5vw,42px)/1 Fredoka,sans-serif;letter-spacing:-.7px}
+.section-link{display:inline-block;padding-bottom:3px;border-bottom:3px solid var(--coral);color:var(--ink);font:700 15px/1.2 Fredoka;text-decoration:none;white-space:nowrap}
 #status,.connection-hint{padding:10px 0;color:var(--ink);font:16px Inter}
 .news-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .news-feed article{min-width:0;display:flex;flex-direction:column;overflow:hidden;background:var(--lila);border:0;border-radius:0;box-shadow:none}
@@ -548,9 +547,9 @@ main{width:min(100% - 40px,980px);margin:24px auto 0}
 .news-feed article .news-image{display:block;width:100%;height:170px;object-fit:cover}.news-feed article.featured .news-image{height:100%;min-height:220px}
 .news-content{padding:16px}.news-feed .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font:600 13px Inter}
 .news-state{display:inline-block;padding:4px 9px;border-radius:0;background:var(--yellow);color:var(--ink);font:700 11px Inter}
-.news-content h3{margin:0 0 8px;font:700 25px/1.05 Hoefingen Bubble;color:var(--ink)}.news-content p{margin:0 0 12px;font:15px/1.4 Inter;color:var(--ink)}
-.news-content a{align-self:flex-start;border-bottom:2px solid var(--ink);font:700 14px Hoefingen Bubble;text-decoration:none}.news-feed article.past{opacity:.82}
-.install-help{margin:18px 0;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}.install-help summary{font:600 15px Hoefingen Bubble;cursor:pointer}.install-help>div{font:14px Inter}
+.news-content h3{margin:0 0 8px;font:700 25px/1.05 Fredoka;color:var(--ink)}.news-content p{margin:0 0 12px;font:15px/1.4 Inter;color:var(--ink)}
+.news-content a{align-self:flex-start;border-bottom:2px solid var(--ink);font:700 14px Fredoka;text-decoration:none}.news-feed article.past{opacity:.82}
+.install-help{margin:18px 0;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}.install-help summary{font:600 15px Fredoka;cursor:pointer}.install-help>div{font:14px Inter}
 .info-dashboard,.info-detail-view,.more-section,.calendar-section{padding:0 0 22px}
 .dashboard-subtitle{margin:7px 0 0;font:16px Inter}
 .info-tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -561,30 +560,30 @@ main{width:min(100% - 40px,980px);margin:24px auto 0}
 .info-tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .info-tile .tile-icon{width:68px;height:72px;display:grid;place-items:center;flex:0 0 auto}
 .info-tile .tile-icon svg{width:100%;height:100%;overflow:visible}
-.info-tile .tile-title{color:var(--ink);font:700 clamp(15px,2.1vw,21px)/1.02 Hoefingen Bubble,sans-serif;letter-spacing:0;text-transform:uppercase;overflow-wrap:anywhere}
+.info-tile .tile-title{color:var(--ink);font:700 clamp(15px,2.1vw,21px)/1.02 Fredoka,sans-serif;letter-spacing:0;text-transform:uppercase;overflow-wrap:anywhere}
 .info-tile .tile-subtitle,.info-tile .tile-arrow{display:none!important}
-.info-detail-view{padding-top:16px}.info-back{margin:0 0 18px;padding:7px 12px;border:0;border-radius:0;background:var(--yellow);font:600 14px Hoefingen Bubble}
+.info-detail-view{padding-top:16px}.info-back{margin:0 0 18px;padding:7px 12px;border:0;border-radius:0;background:var(--yellow);font:600 14px Fredoka}
 .info-detail-title{margin-bottom:18px}
 #info-detail-content .info-card,#info-detail-content .foerderverein-card,#info-detail-content .schedule-card,#info-detail-content .schedule-item,#info-detail-content .document-item{margin:0 0 12px;padding:18px;background:var(--paper);border:0;border-radius:0;box-shadow:none}
 #info-detail-content .document-item:nth-child(3n+1){background:var(--coral)}#info-detail-content .document-item:nth-child(3n+2){background:var(--yellow)}#info-detail-content .document-item:nth-child(3n){background:var(--lila)}
-#info-detail-content h3{font:700 23px/1.1 Hoefingen Bubble}#info-detail-content p,#info-detail-content li{font:15px/1.5 Inter}
-.info-call{display:inline-block;margin:7px 8px 7px 0;padding:9px 13px;border:0;border-radius:0;background:var(--yellow);color:var(--ink);font:700 14px Hoefingen Bubble;text-decoration:none}
+#info-detail-content h3{font:700 23px/1.1 Fredoka}#info-detail-content p,#info-detail-content li{font:15px/1.5 Inter}
+.info-call{display:inline-block;margin:7px 8px 7px 0;padding:9px 13px;border:0;border-radius:0;background:var(--yellow);color:var(--ink);font:700 14px Fredoka;text-decoration:none}
 .more-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .more-link{display:flex;align-items:center;gap:12px;padding:16px;background:var(--lila);border:0;border-radius:0;text-decoration:none}
 .more-link:nth-child(2n){background:var(--coral)}
 .more-symbol{width:52px;height:52px;display:grid;place-items:center;flex:0 0 auto}
-.more-symbol svg{width:100%;height:100%}.more-link b{display:block;font:700 19px Hoefingen Bubble}.more-link small{display:block;font:13px Inter}.more-arrow{margin-left:auto;font:700 24px Hoefingen Bubble}
-.settings-card{margin-top:18px;padding:18px;background:var(--paper);border:1px solid var(--ink);border-radius:0;box-shadow:none}.settings-card h3{margin:0 0 12px;font:700 23px Hoefingen Bubble}
+.more-symbol svg{width:100%;height:100%}.more-link b{display:block;font:700 19px Fredoka}.more-link small{display:block;font:13px Inter}.more-arrow{margin-left:auto;font:700 24px Fredoka}
+.settings-card{margin-top:18px;padding:18px;background:var(--paper);border:1px solid var(--ink);border-radius:0;box-shadow:none}.settings-card h3{margin:0 0 12px;font:700 23px Fredoka}
 .setting-group{padding:12px 0;border-top:1px solid var(--line)}.setting-group p{margin:4px 0 10px;font:14px Inter}.setting-options{display:flex;flex-wrap:wrap;gap:8px}
-.setting-option{padding:8px 12px;background:var(--yellow);border:0;border-radius:0;font:600 13px Hoefingen Bubble}.setting-option.active{background:var(--lila)}
-.setting-doodle{font:700 17px Hoefingen Bubble;color:var(--ink)}
+.setting-option{padding:8px 12px;background:var(--yellow);border:0;border-radius:0;font:600 13px Fredoka}.setting-option.active{background:var(--lila)}
+.setting-doodle{font:700 17px Fredoka;color:var(--ink)}
 .calendar-view-switch{width:max-content;display:flex;gap:5px;margin:12px 0 22px;padding:5px;background:var(--paper);border:1.5px solid var(--ink);border-radius:999px}
-.view-choice{min-width:112px;padding:10px 18px;border:0;border-radius:999px;background:transparent;font:600 17px Hoefingen Bubble;cursor:pointer}
+.view-choice{min-width:112px;padding:10px 18px;border:0;border-radius:999px;background:transparent;font:600 17px Fredoka;cursor:pointer}
 .view-choice.active{background:var(--lila);color:var(--ink)}
 .calendar-card{padding:18px;background:var(--paper);border:0;border-radius:0;box-shadow:none}
 .calendar-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.calendar-toolbar h3{margin:0;font:700 24px Hoefingen Bubble}
-.calendar-toolbar button{width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--yellow);font:700 25px Hoefingen Bubble}.calendar-toolbar button svg{width:30px;height:30px;display:block}
+.calendar-toolbar h3{margin:0;font:700 24px Fredoka}
+.calendar-toolbar button{width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--yellow);font:700 25px Fredoka}.calendar-toolbar button svg{width:30px;height:30px;display:block}
 .calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .calendar-weekdays{margin-bottom:7px;text-align:center;font:700 12px Inter}
 .calendar-day{position:relative;min-height:40px;padding:5px 0;border:0;border-radius:0;background:var(--paper);font:600 14px Inter;cursor:pointer}
@@ -596,14 +595,14 @@ main{width:min(100% - 40px,980px);margin:24px auto 0}
 .calendar-legend i{width:12px;height:12px;display:inline-block;border-radius:50%;background:var(--coral)}
 .calendar-legend .holiday-legend i{background:var(--yellow)}.calendar-legend .association-legend i{background:var(--lila)}
 .calendar-legend small{margin-left:auto;font:12px Inter}
-.calendar-agenda{margin-top:22px}.agenda-heading h3{margin:0 0 14px;font:700 29px/1.05 Hoefingen Bubble}
+.calendar-agenda{margin-top:22px}.agenda-heading h3{margin:0 0 14px;font:700 29px/1.05 Fredoka}
 #agenda-list{display:grid;gap:12px}
 .agenda-item{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) 64px;align-items:center;gap:14px;padding:15px;background:var(--coral);border:0;border-radius:0;box-shadow:none}
 .agenda-item.holiday-item{background:var(--yellow)}.agenda-item.association-item{background:var(--lila)}
 .agenda-date{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:var(--paper);border:0;border-radius:0;color:var(--ink)}
-.agenda-date b{font:700 29px/1 Hoefingen Bubble}.agenda-date small{font:600 13px Inter;text-transform:uppercase}
-.agenda-item strong{display:block;margin-bottom:6px;font:700 22px/1.08 Hoefingen Bubble}
-.event-category{display:inline-block;margin:0 0 6px;padding:4px 9px;background:var(--paper);border:0;border-radius:0;font:600 12px Hoefingen Bubble}
+.agenda-date b{font:700 29px/1 Fredoka}.agenda-date small{font:600 13px Inter;text-transform:uppercase}
+.agenda-item strong{display:block;margin-bottom:6px;font:700 22px/1.08 Fredoka}
+.event-category{display:inline-block;margin:0 0 6px;padding:4px 9px;background:var(--paper);border:0;border-radius:0;font:600 12px Fredoka}
 .event-category.holiday-category{background:var(--yellow)}.event-category.association-category{background:var(--lila)}
 .agenda-item p{margin:0;font:14px/1.35 Inter}
 .agenda-doodle{width:58px;height:58px;display:block;align-self:center}
@@ -614,7 +613,7 @@ nav[aria-label="Hauptnavigation"] a{min-height:70px;display:flex;flex-direction:
 nav[aria-label="Hauptnavigation"] a.active{background:var(--yellow)}
 .nav-doodle{width:42px;height:42px;display:grid;place-items:center}
 .nav-doodle svg{width:100%;height:100%;overflow:visible}
-nav[aria-label="Hauptnavigation"] small{font:700 14px Hoefingen Bubble;color:var(--ink)}
+nav[aria-label="Hauptnavigation"] small{font:700 14px Fredoka;color:var(--ink)}
 footer{padding:24px 18px 20px;text-align:center;color:var(--ink);font:12px/1.5 Inter}
 footer a{border-bottom:2px solid var(--coral);text-decoration:none}
 :root[data-theme="dark"]{color-scheme:light;--coral:#F0705A;--yellow:#FFE35C;--lila:#B79CF2;--paper:#F6F0E3;--ink:#141414}:root[data-theme="dark"] .info-tile,:root[data-theme="dark"] .agenda-item,:root[data-theme="dark"] .calendar-day{filter:none!important;color:var(--ink)!important}:root[data-theme="dark"] .agenda-item.holiday-item{background:var(--yellow)!important}:root[data-theme="dark"] .agenda-item.association-item,.agenda-item.care-item{background:var(--lila)!important}.agenda-item.closed-item{background:var(--coral)!important}:root[data-theme="dark"] .agenda-item:not(.holiday-item):not(.association-item){background:var(--coral)!important}
@@ -622,10 +621,10 @@ footer a{border-bottom:2px solid var(--coral);text-decoration:none}
 .care-feature:nth-of-type(3n+1),.fv-activities-list>div:nth-child(3n+1),.day-card:nth-child(3n+1){background:var(--lila)!important}
 .care-feature:nth-of-type(3n+2),.fv-activities-list>div:nth-child(3n+2),.day-card:nth-child(3n+2){background:var(--coral)!important}
 .care-feature:nth-of-type(3n),.fv-activities-list>div:nth-child(3n),.day-card:nth-child(3n){background:var(--yellow)!important}
-.care-feature h3,.care-contact h3,.care-hours h3,.care-holiday h3,.fv-activities-list b,.fv-fee-panel strong,.fv-contact strong,.schedule-item summary,.day-card h4{font:700 20px/1.1 Hoefingen Bubble,sans-serif!important;color:var(--ink)!important}
+.care-feature h3,.care-contact h3,.care-hours h3,.care-holiday h3,.fv-activities-list b,.fv-fee-panel strong,.fv-contact strong,.schedule-item summary,.day-card h4{font:700 20px/1.1 Fredoka,sans-serif!important;color:var(--ink)!important}
 .care-feature p,.care-contact p,.care-hours span,.care-holiday p,.fv-activities-list p,.schedule-notice p,.day-card-note{color:var(--ink)!important;font:14px/1.45 Inter,sans-serif!important}
-.care-icon{display:none!important}.care-time,.care-time-list,.period-block strong{color:var(--ink)!important;font-family:Hoefingen Bubble,sans-serif!important}
-.care-paid,.care-phone,.schedule-source,.fv-homepage-link,.fv-fee-panel a{display:inline-block;padding:7px 12px;border:0;border-radius:0;background:var(--yellow)!important;color:var(--ink)!important;font:700 13px Hoefingen Bubble,sans-serif!important;text-decoration:none}
+.care-icon{display:none!important}.care-time,.care-time-list,.period-block strong{color:var(--ink)!important;font-family:Fredoka,sans-serif!important}
+.care-paid,.care-phone,.schedule-source,.fv-homepage-link,.fv-fee-panel a{display:inline-block;padding:7px 12px;border:0;border-radius:0;background:var(--yellow)!important;color:var(--ink)!important;font:700 13px Fredoka,sans-serif!important;text-decoration:none}
 .care-phone.secondary{background:var(--lila)!important}.care-holiday,.fv-fee-panel{background:var(--yellow)!important}
 .fv-activities-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fv-activities-list>div{padding:12px!important}.fv-brand img{max-width:72px;object-fit:contain}
 .schedule-item{overflow:hidden}.schedule-item>summary{padding:13px 15px;background:var(--lila);cursor:pointer}.schedule-item:nth-of-type(even)>summary{background:var(--yellow)}
@@ -634,8 +633,8 @@ footer a{border-bottom:2px solid var(--coral);text-decoration:none}
 .info-note,.source-sync-status,.fv-sync-status,.translation-note{color:var(--ink)!important;font:13px/1.4 Inter,sans-serif!important}
 .info-card hr{border:0;border-top:1px solid var(--ink)}
 .info-card a:not(.info-call),.fv-contact a{color:var(--ink)!important;text-decoration-thickness:2px;text-decoration-color:var(--coral)}
-.document-item summary{font-family:Hoefingen Bubble,sans-serif!important;color:var(--ink)!important}
-.document-open a{display:inline-block;padding:8px 11px;background:var(--yellow);border-radius:0;color:var(--ink)!important;font:700 13px Hoefingen Bubble,sans-serif!important}
+.document-item summary{font-family:Fredoka,sans-serif!important;color:var(--ink)!important}
+.document-open a{display:inline-block;padding:8px 11px;background:var(--yellow);border-radius:0;color:var(--ink)!important;font:700 13px Fredoka,sans-serif!important}
 @media(min-width:760px){.news-feed{grid-template-columns:repeat(3,minmax(0,1fr))}.news-feed article.featured{grid-column:span 2}.welcome{min-height:310px}}
 @media(max-width:600px){
  body{padding-bottom:92px}.top{height:72px;min-height:72px;padding:0 10px}.brand .school-logo{height:50px;max-width:110px}
@@ -674,12 +673,12 @@ footer a{border-bottom:2px solid var(--coral);text-decoration:none}
 .agenda-item.association-item,.agenda-item.care-item{background:var(--lila)!important}
 .agenda-item:has(.event-category:not(.holiday-category):not(.association-category):not(.care-category)){background:var(--coral)!important}
 .agenda-date,.agenda-date.holiday-date,.agenda-date.association-date,.agenda-date:not(.holiday-date){min-height:76px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:8px 4px!important;background:rgba(251, 248, 241, .52)!important;border:0!important;border-radius:0!important;color:var(--ink)!important;text-align:center!important}
-.agenda-date b{font:700 29px/1 Hoefingen Bubble,sans-serif!important;color:var(--ink)!important}
+.agenda-date b{font:700 29px/1 Fredoka,sans-serif!important;color:var(--ink)!important}
 .agenda-date small{font:700 13px/1 Inter,sans-serif!important;color:var(--ink)!important;text-transform:uppercase}
 .agenda-item>div:nth-child(2){min-width:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
-.agenda-item strong{display:block!important;margin:0!important;color:var(--ink)!important;font:700 22px/1.08 Hoefingen Bubble,sans-serif!important;overflow-wrap:anywhere}
+.agenda-item strong{display:block!important;margin:0!important;color:var(--ink)!important;font:700 22px/1.08 Fredoka,sans-serif!important;overflow-wrap:anywhere}
 .agenda-item p{margin:0!important;color:var(--ink)!important;font:14px/1.35 Inter,sans-serif!important;opacity:.82}
-.event-category,.event-category.holiday-category,.event-category.association-category,.event-category:not(.holiday-category){display:inline-block!important;margin:0!important;padding:5px 9px!important;background:rgba(251, 248, 241, .58)!important;border:0!important;border-radius:0!important;color:var(--ink)!important;font:700 12px/1.2 Hoefingen Bubble,sans-serif!important}
+.event-category,.event-category.holiday-category,.event-category.association-category,.event-category:not(.holiday-category){display:inline-block!important;margin:0!important;padding:5px 9px!important;background:rgba(251, 248, 241, .58)!important;border:0!important;border-radius:0!important;color:var(--ink)!important;font:700 12px/1.2 Fredoka,sans-serif!important}
 .agenda-doodle{width:54px!important;height:54px!important;display:grid!important;place-items:center!important;align-self:center!important;justify-self:center!important}
 .agenda-doodle svg{width:100%!important;height:100%!important;overflow:visible}
 .calendar-day.has-event,.calendar-day.has-school-event{background:var(--coral)!important;color:var(--ink)!important}
@@ -881,7 +880,7 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 #info-detail-content .care-feature>div:not(.care-icon){
  display:block!important;width:100%!important;max-width:none!important;min-width:0!important
 }
-#info-detail-content .care-feature h3{margin:0 0 10px!important;font:700 25px/1.05 Hoefingen Bubble,sans-serif!important;color:var(--ink)!important}
+#info-detail-content .care-feature h3{margin:0 0 10px!important;font:700 25px/1.05 Fredoka,sans-serif!important;color:var(--ink)!important}
 #info-detail-content .care-feature p,
 #info-detail-content .care-feature .care-time,
 #info-detail-content .care-feature .care-time-list,
@@ -910,7 +909,7 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 #info-detail-content .care-contact h3,
 #info-detail-content .care-hours h3,
 #info-detail-content .care-holiday h3,
-#info-detail-content .fv-contact strong{color:var(--ink)!important;font:700 22px/1.1 Hoefingen Bubble,sans-serif!important}
+#info-detail-content .fv-contact strong{color:var(--ink)!important;font:700 22px/1.1 Fredoka,sans-serif!important}
 #info-detail-content .care-contact p,
 #info-detail-content .care-hours span,
 #info-detail-content .care-holiday p{color:var(--ink)!important}
@@ -961,16 +960,16 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 #info-detail-content .document-item:nth-child(3n+1){background:var(--coral)!important}
 #info-detail-content .document-item:nth-child(3n+2){background:var(--lila)!important}
 #info-detail-content .document-item:nth-child(3n){background:var(--yellow)!important}
-#info-detail-content .document-item>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:78px!important;margin:0!important;padding:17px 18px!important;list-style:none!important;color:var(--ink)!important;background:transparent!important;border:0!important;font:700 21px/1.15 Hoefingen Bubble,sans-serif!important;cursor:pointer!important}
+#info-detail-content .document-item>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:78px!important;margin:0!important;padding:17px 18px!important;list-style:none!important;color:var(--ink)!important;background:transparent!important;border:0!important;font:700 21px/1.15 Fredoka,sans-serif!important;cursor:pointer!important}
 #info-detail-content .document-item>summary::-webkit-details-marker{display:none!important}
 #info-detail-content .document-item>summary:after{content:"";flex:0 0 30px;width:30px;height:30px;display:block;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 24 Q10 18 17 12 L23 7 M13 7 L24 6 L24 17' fill='none' stroke='%23141414' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M4 10l-2-3 M8 6L7 2' stroke='%23F1705A' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
 #info-detail-content .document-item>summary>span{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important}
-#info-detail-content .document-item>summary b{font:700 21px/1.15 Hoefingen Bubble,sans-serif!important;color:var(--ink)!important}
+#info-detail-content .document-item>summary b{font:700 21px/1.15 Fredoka,sans-serif!important;color:var(--ink)!important}
 #info-detail-content .document-item>summary small{font:14px/1.35 Inter,sans-serif!important;color:var(--ink)!important;opacity:.85!important}
 #info-detail-content .document-item>summary i{display:none!important}
 #info-detail-content .document-item[open]>summary{padding-bottom:10px!important}
 #info-detail-content .document-open{display:block!important;width:auto!important;max-width:none!important;margin:0 18px 17px!important;padding:12px 0 0!important;background:transparent!important;border-top:1.5px solid rgba(20, 20, 20, .35)!important}
-#info-detail-content .document-open a{display:inline-flex!important;align-items:center!important;gap:8px!important;width:auto!important;max-width:100%!important;padding:9px 13px!important;background:var(--paper)!important;color:var(--ink)!important;border:0!important;border-radius:0!important;text-decoration:none!important;font:700 15px/1.2 Hoefingen Bubble,sans-serif!important}
+#info-detail-content .document-open a{display:inline-flex!important;align-items:center!important;gap:8px!important;width:auto!important;max-width:100%!important;padding:9px 13px!important;background:var(--paper)!important;color:var(--ink)!important;border:0!important;border-radius:0!important;text-decoration:none!important;font:700 15px/1.2 Fredoka,sans-serif!important}
 #info-detail-content .document-open a:after{content:"";width:20px;height:20px;display:inline-block;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 24 Q10 18 17 12 L23 7 M13 7 L24 6 L24 17' fill='none' stroke='%23141414' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M4 10l-2-3 M8 6L7 2' stroke='%23F1705A' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
 #info-detail-content [data-dynamic-source="forms"]>.info-note{margin:18px 0 0!important;padding:14px!important;background:var(--paper)!important;color:var(--ink)!important;border-left:4px solid var(--coral)!important;font:14px/1.45 Inter,sans-serif!important}
 @media(max-width:600px){#info-detail-content .document-item>summary{min-height:70px!important;padding:15px!important;font-size:19px!important}#info-detail-content .document-item>summary b{font-size:19px!important}#info-detail-content .document-item>summary:after{width:26px;height:26px;flex-basis:26px}#info-detail-content .document-open{margin:0 15px 15px!important}}
@@ -995,12 +994,12 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 
 /* Full article reading view inside the app */
 .news-detail-view{padding:10px 0 34px;max-width:900px;margin:0 auto}
-.news-back{display:inline-block;margin:0 0 22px;padding:10px 15px;border:0;background:var(--yellow);color:var(--ink);font:700 16px Hoefingen Bubble;cursor:pointer}
+.news-back{display:inline-block;margin:0 0 22px;padding:10px 15px;border:0;background:var(--yellow);color:var(--ink);font:700 16px Fredoka;cursor:pointer}
 .news-detail-meta{margin:0 0 10px;color:var(--ink);font:600 14px Inter}
-.news-detail-title{margin:0 0 22px;color:var(--ink);font:700 clamp(30px,5vw,44px)/1.04 Hoefingen Bubble,sans-serif;letter-spacing:-.6px}
+.news-detail-title{margin:0 0 22px;color:var(--ink);font:700 clamp(30px,5vw,44px)/1.04 Fredoka,sans-serif;letter-spacing:-.6px}
 .news-detail-content{padding:clamp(16px,3vw,28px);background:var(--paper);color:var(--ink);font:17px/1.65 Inter,sans-serif;overflow-wrap:anywhere}
-.news-detail-content p{margin:0 0 1.15em}.news-detail-content h2,.news-detail-content h3,.news-detail-content h4{margin:1.35em 0 .55em;font-family:Hoefingen Bubble,sans-serif;line-height:1.12}.news-detail-content h2{font-size:30px}.news-detail-content h3{font-size:25px}.news-detail-content ul,.news-detail-content ol{padding-left:1.35em;margin:0 0 1.2em}.news-detail-content li{margin:.35em 0}.news-detail-content a{color:var(--ink);font-weight:700;text-decoration-color:var(--coral);text-decoration-thickness:2px}.news-detail-content figure{margin:1.2em 0;max-width:100%}.news-detail-content img,.news-detail-content picture{display:block;max-width:100%;height:auto;margin:1.1em auto}.news-detail-content .wp-block-image img,.news-detail-content figure img{width:auto;max-width:100%;object-fit:contain}.news-detail-content figcaption{font-size:14px;color:var(--muted);text-align:center}.news-detail-content blockquote{margin:1.2em 0;padding:12px 18px;border-left:5px solid var(--coral);background:rgba(251, 248, 241, .55)}.news-detail-content table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.news-detail-content th,.news-detail-content td{padding:8px;border:1px solid var(--line);text-align:left}.article-featured-image{width:100%;max-height:420px;object-fit:cover;margin:0 0 20px!important}.article-loading{padding:18px 0;font:16px Inter;color:var(--ink)}
-.news-open{align-self:flex-start;border:0;border-bottom:2px solid var(--ink);padding:0 0 3px;background:transparent;color:var(--ink);font:700 15px Hoefingen Bubble;cursor:pointer}
+.news-detail-content p{margin:0 0 1.15em}.news-detail-content h2,.news-detail-content h3,.news-detail-content h4{margin:1.35em 0 .55em;font-family:Fredoka,sans-serif;line-height:1.12}.news-detail-content h2{font-size:30px}.news-detail-content h3{font-size:25px}.news-detail-content ul,.news-detail-content ol{padding-left:1.35em;margin:0 0 1.2em}.news-detail-content li{margin:.35em 0}.news-detail-content a{color:var(--ink);font-weight:700;text-decoration-color:var(--coral);text-decoration-thickness:2px}.news-detail-content figure{margin:1.2em 0;max-width:100%}.news-detail-content img,.news-detail-content picture{display:block;max-width:100%;height:auto;margin:1.1em auto}.news-detail-content .wp-block-image img,.news-detail-content figure img{width:auto;max-width:100%;object-fit:contain}.news-detail-content figcaption{font-size:14px;color:var(--muted);text-align:center}.news-detail-content blockquote{margin:1.2em 0;padding:12px 18px;border-left:5px solid var(--coral);background:rgba(251, 248, 241, .55)}.news-detail-content table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.news-detail-content th,.news-detail-content td{padding:8px;border:1px solid var(--line);text-align:left}.article-featured-image{width:100%;max-height:420px;object-fit:cover;margin:0 0 20px!important}.article-loading{padding:18px 0;font:16px Inter;color:var(--ink)}
+.news-open{align-self:flex-start;border:0;border-bottom:2px solid var(--ink);padding:0 0 3px;background:transparent;color:var(--ink);font:700 15px Fredoka;cursor:pointer}
 @media(max-width:600px){.news-detail-view{padding-top:4px}.news-detail-content{padding:16px;font-size:16px}.news-detail-title{font-size:32px}}
 
 /* News-card external arrow matches the Moodboard hand-drawn link icon */
@@ -1010,7 +1009,7 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 
 /* Build 30: clean, readable layout for live school timetable content */
 .schedule-card.schedule-source-content{padding:10px 0!important;max-width:100%;overflow:hidden}
-.schedule-source-content>h2,.schedule-source-content>h3,.schedule-source-content>h4,.schedule-source-content>h5{font-family:Hoefingen Bubble,Inter,sans-serif!important;font-weight:700!important;font-size:clamp(20px,5vw,26px)!important;line-height:1.15!important;margin:22px 0 10px!important;color:var(--ink)!important}
+.schedule-source-content>h2,.schedule-source-content>h3,.schedule-source-content>h4,.schedule-source-content>h5{font-family:Fredoka,Inter,sans-serif!important;font-weight:700!important;font-size:clamp(20px,5vw,26px)!important;line-height:1.15!important;margin:22px 0 10px!important;color:var(--ink)!important}
 .schedule-source-content>h2:first-child,.schedule-source-content>h3:first-child{margin-top:4px!important}
 .schedule-source-content>p{font:500 16px/1.55 Inter,sans-serif!important;color:var(--ink)!important;margin:0 0 12px!important;max-width:68ch}
 .schedule-source-content>ul,.schedule-source-content>ol{padding-left:22px!important;margin:8px 0 18px!important}
@@ -1026,7 +1025,7 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 .schedule-grade{background:var(--paper,#F6F0E3);padding:14px 14px 12px;border-left:5px solid var(--coral,#F0705A)}
 .schedule-grade:nth-of-type(3n+2){border-left-color:var(--purple,#B79CF2)}
 .schedule-grade:nth-of-type(3n){border-left-color:var(--yellow,#FFE35C)}
-.schedule-grade-title{font:700 21px/1.15 Hoefingen Bubble,Inter,sans-serif!important;color:var(--ink)!important;margin:0 0 10px!important}
+.schedule-grade-title{font:700 21px/1.15 Fredoka,Inter,sans-serif!important;color:var(--ink)!important;margin:0 0 10px!important}
 .schedule-group{margin:8px 0 4px;padding-top:8px;border-top:1px solid rgba(20, 20, 20, .16)}
 .schedule-group-title{font:700 14px/1.2 Inter,sans-serif!important;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)!important;margin:0 0 6px!important}
 .schedule-time-row{display:grid;grid-template-columns:minmax(105px,.8fr) minmax(0,1.4fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(20, 20, 20, .1)}
@@ -1044,7 +1043,7 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 .app-search[hidden]{display:none!important}
 .search-panel{background:var(--paper,#F6F0E3);padding:4px 0 18px}
 .search-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.search-panel-head h2{font:700 clamp(30px,8vw,42px)/1.05 Hoefingen Bubble,Inter,sans-serif;margin:4px 0;color:var(--ink)}
+.search-panel-head h2{font:700 clamp(30px,8vw,42px)/1.05 Fredoka,Inter,sans-serif;margin:4px 0;color:var(--ink)}
 .search-close{border:0;background:var(--yellow,#FFE35C);width:44px;height:44px;border-radius:50%;font:400 32px/1 Inter;color:var(--ink);cursor:pointer}
 .search-input-wrap{display:flex;align-items:center;gap:10px;background:#FBF8F1;border:2px solid rgba(20, 20, 20, .18);padding:10px 14px;min-height:58px}
 .search-input-wrap>span{font-size:30px;line-height:1}
@@ -1055,7 +1054,7 @@ a[target="_blank"]:not(.more-link):hover{color:var(--ink)!important}
 .search-result:nth-child(3n+2){border-left-color:var(--purple,#B79CF2)}
 .search-result:nth-child(3n){border-left-color:var(--yellow,#FFE35C)}
 .search-result-kind{font:700 10px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
-.search-result strong{font:700 17px/1.25 Hoefingen Bubble,Inter,sans-serif}
+.search-result strong{font:700 17px/1.25 Fredoka,Inter,sans-serif}
 .search-result small{font:400 12px/1.4 Inter,sans-serif;opacity:.72}
 @media(max-width:600px){.app-search{padding:0 18px;margin-top:12px}.search-open{width:44px;height:44px}}
 
