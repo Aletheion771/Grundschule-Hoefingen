@@ -1139,3 +1139,48 @@ body :where(p,li,dd,dt,label,input,textarea,select,button,a,small,time,
   font-family:var(--font-subline);
 }
 
+/* Build 98 – verbindliche CI-Typografie für sämtliche App-Bereiche
+   Inter ist die globale UI-Schrift (einschließlich wirklich aller Links).
+   Überschriften und definierte Unterzeilen erhalten danach ihre CI-Schrift. */
+:root{
+  --font-display:"Hoefingen Bubble",sans-serif;
+  --font-subline:"Hoefingen Hand",sans-serif;
+  --font-body:"Inter",Arial,sans-serif;
+}
+html,body,body *{
+  font-family:var(--font-body)!important;
+}
+body :is(a,a:link,a:visited,a:hover,a:active,
+  button,input,textarea,select,option,label,
+  p,li,dt,dd,small,strong,b,em,i,time,summary,
+  .more-link,.more-link *,
+  .setting-group,.setting-group *,
+  .setting-option,.setting-option *,
+  .favorite-card,.favorite-card *,
+  .favorites-empty,.favorites-intro,
+  .footer-build,footer,footer *,
+  .translation-note,.disclaimer){
+  font-family:var(--font-body)!important;
+}
+body :is(h1,h2,h3,h4,h5,h6,
+  .welcome-headline,.news-detail-title,.info-detail-title,.tile-title,
+  .section-head h2,.more-section h2,.favorites-section h2,
+  .settings-card h3,.info-card h3,.care-feature h3,
+  .care-contact h3,.care-hours h3,.care-holiday h3,
+  .fv-about h3,.fv-content h3,
+  .news-feed article h3,.news-detail-content h2,
+  .news-detail-content h3,.news-detail-content h4,
+  .schedule-source-content>h2,.schedule-source-content>h3,
+  .schedule-source-content>h4,.schedule-source-content>h5){
+  font-family:var(--font-display)!important;
+}
+body :is(.welcome-subline,.dashboard-subtitle,.section-kicker,
+  .fv-eyebrow,.care-lead,.schedule-intro,.day-card-note,
+  .period-block small,.care-time,.care-time-list,
+  .care-time-list b,.care-time-list small,
+  .document-item summary,.setting-group>b){
+  font-family:var(--font-subline)!important;
+}
+body :is(a,a:link,a:visited,a:hover,a:active){
+  font-family:var(--font-body)!important;
+}
