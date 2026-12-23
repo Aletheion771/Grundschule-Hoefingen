@@ -1,4 +1,7 @@
 /* Persönliche Favoriten: lokal auf diesem Gerät gespeichert */
+/* ==========================================================
+ * 1. Favoriten und lokale Gerätespeicherung
+ * ========================================================== */
 const FAVORITES_KEY='gs-hoefingen-favorites-v1';
 function readFavorites(){try{return JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]')}catch(_){return []}}
 function writeFavorites(items){try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(items))}catch(_){}}
@@ -23,6 +26,9 @@ function openFavorites(){document.querySelectorAll('main>section').forEach(s=>s.
 document.querySelector('[data-open-favorites]')?.addEventListener('click',e=>{e.preventDefault();openFavorites()});
 document.querySelector('[data-favorites-back]')?.addEventListener('click',()=>{document.querySelector('#favorites').hidden=true;document.querySelector('#more').hidden=false;window.scrollTo({top:0,behavior:'smooth'})});
 document.querySelectorAll('[data-fav-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-fav-filter]').forEach(x=>x.classList.toggle('active',x===b));renderFavorites(b.dataset.favFilter)}));
+/* ==========================================================
+ * 2. WordPress-Datenzugriff und gemeinsamer Cache
+ * ========================================================== */
 const appFeedUrl='https://grundschule-hoefingen.de/wp-json/gs-hoefingen/v1/app-feed';
 
 /* Gemeinsamer WordPress-Cache: automatische Aktualisierung höchstens alle 30 Minuten */
@@ -54,6 +60,9 @@ async function getSchoolJson(url,key,force=false){
  return request;
 }
 
+/* ==========================================================
+ * 3. Neuigkeiten: Laden, sichere Darstellung und Detailansicht
+ * ========================================================== */
 const list=document.querySelector('#newslist'),status=document.querySelector('#status');
 function plain(s){const d=document.createElement('div');d.innerHTML=s||'';return(d.textContent||'').replace(/\s+/g,' ').trim()}
 function date(s){return s?new Intl.DateTimeFormat('de-DE',{day:'2-digit',month:'long',year:'numeric'}).format(new Date(s)):''}
@@ -162,6 +171,9 @@ async function loadNews(force=false){
  }catch(e){status.textContent=navigator.onLine?'Nachrichten konnten gerade nicht automatisch geladen werden.':'Keine Internetverbindung – die Neuigkeiten können gerade nicht geladen werden.';list.replaceChildren()}
 }
 document.querySelector('#refresh').addEventListener('click',()=>{loadNews(true);loadSchoolCalendar(true)});loadNews();
+/* ==========================================================
+ * 4. Schulkalender: Termine, Ferien und Kalenderexport
+ * ========================================================== */
 const months=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const monthMap=new Map(months.map((m,i)=>[m.toLowerCase(),i]));
 const calendarState={month:new Date(new Date().getFullYear(),new Date().getMonth(),1),selected:new Date(),events:[],loaded:false,loading:false,view:'list'};
@@ -303,6 +315,9 @@ document.querySelectorAll('.view-choice').forEach(button=>button.addEventListene
 document.querySelector('#month-prev')?.addEventListener('click',()=>{calendarState.month=new Date(calendarState.month.getFullYear(),calendarState.month.getMonth()-1,1);calendarState.selected=new Date(calendarState.month);renderCalendar()});
 document.querySelector('#month-next')?.addEventListener('click',()=>{calendarState.month=new Date(calendarState.month.getFullYear(),calendarState.month.getMonth()+1,1);calendarState.selected=new Date(calendarState.month);renderCalendar()});
 renderCalendar();
+/* ==========================================================
+ * 5. Ansichten und Hauptnavigation
+ * ========================================================== */
 const welcomeSection=document.querySelector('.welcome'),newsSection=document.querySelector('#news');
 function showHomeContent(show){if(welcomeSection)welcomeSection.hidden=!show;if(newsSection)newsSection.hidden=!show}
 const infoDashboard=document.querySelector('#info-dashboard'),infoDetailView=document.querySelector('#info-detail-view'),infoDetailContent=document.querySelector('#info-detail-content');
@@ -323,6 +338,9 @@ document.querySelectorAll('a[href="#calendar"]').forEach(a=>a.addEventListener('
 document.querySelector('nav a[href="#"]').addEventListener('click',e=>{e.preventDefault();closeNewsDetail(false);showHomeContent(true);closeCalendar();closeInfoViews();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'));window.scrollTo({top:0,behavior:'smooth'})});
 
 
+/* ==========================================================
+ * 6. Mehr-Bereich, Übersetzungen und Erscheinungsbild
+ * ========================================================== */
 /* Mehr-Bereich, Farbschema und App-Sprache */
 const moreSection=document.querySelector('#more');
 function closeMore(){if(moreSection)moreSection.hidden=true}
@@ -383,6 +401,9 @@ document.querySelectorAll('[data-language-choice]').forEach(b=>b.classList.toggl
 
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=24',{updateViaCache:'none'}).catch(()=>{}));
 
+/* ==========================================================
+ * 7. App-Status, Offline-Hinweise und Info-Akkordeons
+ * ========================================================== */
 const connectionHint=document.querySelector('#connection-hint');
 function updateConnectionHint(){if(!connectionHint)return;connectionHint.hidden=navigator.onLine;connectionHint.textContent='Du bist offline. Nachrichten und aktuelle Termine benötigen eine Internetverbindung; bereits geladene App-Inhalte bleiben teilweise verfügbar.'}
 window.addEventListener('online',()=>{updateConnectionHint();loadNews();if(calendarState.loaded)loadSchoolCalendar(true)});
@@ -408,6 +429,9 @@ document.querySelectorAll('.quick-link[href^="#"]').forEach(link=>{
 });
 
 
+/* ==========================================================
+ * 8. Förderverein und dynamische Schulinformationen
+ * ========================================================== */
 /* Förderverein: aktuelle Inhalte der Fördervereinsseite aus WordPress laden */
  async function loadFoerderverein(){
   // Build 54 renders the redesigned page as native app components.
@@ -541,6 +565,9 @@ async function loadSchoolInfoPages(){
 let schoolInfoLoadPromise=null;
 function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromise=loadSchoolInfoPages();return schoolInfoLoadPromise;}
 
+/* ==========================================================
+ * 9. Anonyme Nutzungsstatistik
+ * ========================================================== */
 /* Anonyme App-Nutzungsstatistik: nur aggregierte Ereignisse, keine Nutzerkennungen */
 (function(){
  const endpoint='https://grundschule-hoefingen.de/wp-json/schulapp/v1/event';
@@ -566,6 +593,9 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
 })();
 
 
+/* ==========================================================
+ * 10. Globale Suche und Spracheingabe
+ * ========================================================== */
 /* Globale Suche: Neuigkeiten, Info-Bereiche und Kalendertermine */
 (function(){
  const overlay=document.querySelector('#app-search'),input=document.querySelector('#app-search-input'),results=document.querySelector('#search-results'),hint=document.querySelector('#search-hint');
