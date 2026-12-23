@@ -6,3 +6,20 @@
 @import url('./styles/04-calendar.css');
 @import url('./styles/05-information.css');
 @import url('./styles/06-overrides.css');
+
+/* Originale CI-Schriften – bewusst relativ zur Root-Datei styles.css */
+@font-face {
+  font-family: "Hoefingen Bubble";
+  src: url("./fonts/HoefingenBubble.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hoefingen Hand";
+  src: url("./fonts/HoefingenHand.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
