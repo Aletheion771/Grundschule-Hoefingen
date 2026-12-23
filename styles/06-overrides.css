@@ -2669,3 +2669,25 @@ body #memory-game.memory-section[hidden]{
 
 /* Build 140 – Pacman-Ansicht auch nach dem Öffnen garantiert sichtbar */
 #pacman-game:not([hidden]){display:block!important;visibility:visible!important;position:relative!important;z-index:1!important}
+
+/* Build 142 – Ö-Pacman als scrollfreie Vollbild-Spielansicht */
+body.pacman-open{overflow:hidden!important;height:100%!important;overscroll-behavior:none!important}
+body.pacman-open>header.top,body.pacman-open>nav,body.pacman-open>footer{display:none!important}
+body.pacman-open main{overflow:visible!important}
+body.pacman-open #pacman-game{position:fixed!important;inset:0!important;z-index:9999!important;display:grid!important;grid-template-rows:auto auto minmax(0,1fr) auto auto!important;align-content:stretch!important;gap:clamp(5px,1.1dvh,10px)!important;box-sizing:border-box!important;width:100%!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 8px)!important;overflow:hidden!important;overscroll-behavior:none!important;background:#F6F0E3!important;color:#292536!important}
+body.pacman-open #pacman-game .pacman-heading{grid-template-columns:minmax(0,1fr) 42px!important;gap:8px!important;min-height:0!important;margin:0!important;padding:4px 8px!important;background:transparent!important}
+body.pacman-open #pacman-game .pacman-heading .section-kicker{font-size:10px!important;line-height:1.1!important;margin:0 0 2px!important}
+body.pacman-open #pacman-game .pacman-heading h2{font-size:clamp(21px,5vw,27px)!important;margin:0!important}
+body.pacman-open #pacman-game .pacman-heading p{font-size:11px!important;line-height:1.2!important}
+body.pacman-open #pacman-game .pacman-heading img{width:38px!important;height:38px!important}
+body.pacman-open #pacman-game .pacman-scorebar{gap:5px!important;margin:0!important}
+body.pacman-open #pacman-game .pacman-scorebar>div{padding:5px 4px!important;gap:1px!important;background:#EEE7F8!important}
+body.pacman-open #pacman-game .pacman-scorebar small{font-size:9px!important}
+body.pacman-open #pacman-game .pacman-scorebar strong{font-size:14px!important}
+body.pacman-open #pacman-game .pacman-board-wrap{display:grid!important;place-items:center!important;align-self:center!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;box-sizing:border-box!important;padding:4px!important;background:#EEE7F8!important;overflow:hidden!important}
+body.pacman-open #pacman-game #pacman-board{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;aspect-ratio:15/13!important;object-fit:contain!important;touch-action:none!important;user-select:none!important;-webkit-user-select:none!important}
+body.pacman-open #pacman-game .pacman-status{min-height:0!important;margin:0!important;padding:0 4px!important;font-size:11px!important;line-height:1.25!important}
+body.pacman-open #pacman-game .pacman-actions{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:7px!important;margin:0!important}
+body.pacman-open #pacman-game .pacman-actions button,body.pacman-open #pacman-game .pacman-back{min-width:0!important;min-height:38px!important;padding:7px 12px!important;font-size:12px!important;white-space:nowrap!important}
+body.pacman-open #pacman-game .pacman-controls,body.pacman-open #pacman-game .pacman-help,body.pacman-open #pacman-game .pacman-back{display:none!important}
+@media(max-height:620px){body.pacman-open #pacman-game{gap:4px!important;padding-top:calc(env(safe-area-inset-top) + 4px)!important;padding-bottom:calc(env(safe-area-inset-bottom) + 4px)!important}body.pacman-open #pacman-game .pacman-heading p{display:none!important}body.pacman-open #pacman-game .pacman-heading img{width:30px!important;height:30px!important}body.pacman-open #pacman-game .pacman-scorebar>div{padding:3px!important}body.pacman-open #pacman-game .pacman-actions button{min-height:34px!important}}
