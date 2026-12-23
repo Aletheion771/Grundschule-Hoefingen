@@ -1511,3 +1511,19 @@ body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search
 @media(max-width:600px){
   .welcome .welcome-frame{width:calc(100% - 24px)!important;max-width:none!important;margin:12px auto!important}
 }
+
+
+/* Build 112 – use the supplied full-size hero pattern, served from the app root */
+.welcome{
+  background-image:url("/Grundschule-Hoefingen/assets/ci/Ornamente/buchstabenmuster.webp?v=2")!important;
+  background-repeat:repeat!important;
+  background-position:center center!important;
+  background-size:900px 600px!important;
+  background-color:#B79CF2!important;
+}
+.welcome .welcome-frame{max-width:1080px!important;width:calc(100% - 48px)!important}
+.welcome .welcome-subline{display:none!important}
+@media(max-width:600px){
+  .welcome{background-size:450px 300px!important}
+  .welcome .welcome-frame{width:calc(100% - 24px)!important}
+}
