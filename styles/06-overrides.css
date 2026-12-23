@@ -1527,3 +1527,21 @@ body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search
   .welcome{background-size:450px 300px!important}
   .welcome .welcome-frame{width:calc(100% - 24px)!important}
 }
+
+
+/* Build 113 – render the supplied CI letter pattern as a dedicated layer */
+.welcome{background:#B79CF2!important}
+.welcome-pattern-image{
+  position:absolute!important;inset:0!important;z-index:0!important;
+  display:block!important;pointer-events:none!important;
+  background-image:url("../assets/ci/Ornamente/buchstabenmuster.webp")!important;
+  background-repeat:repeat!important;
+  background-position:center center!important;
+  background-size:600px 400px!important;
+  opacity:1!important;
+}
+.welcome-letter-pattern{display:none!important}
+.welcome-frame{position:relative!important;z-index:1!important}
+@media(max-width:600px){
+  .welcome-pattern-image{background-size:360px 240px!important}
+}
