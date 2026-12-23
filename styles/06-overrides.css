@@ -2695,3 +2695,37 @@ body.pacman-open #pacman-game .pacman-controls,body.pacman-open #pacman-game .pa
 /* Build 144 – eigens gestaltetes Ö-Pacman-Spielsymbol im Mehr-Menü */
 .pacman-launch-symbol{display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
 .pacman-launch-symbol .pacman-launch-icon{position:static!important;display:block!important;width:100%!important;height:100%!important;max-width:76px!important;max-height:76px!important;object-fit:contain!important}
+
+
+/* Build 147 – Pacman-Aktionen dauerhaft im sichtbaren unteren Bildschirmbereich */
+body.pacman-open #pacman-game .pacman-actions{
+ position:fixed!important;left:12px!important;right:12px!important;
+ bottom:calc(env(safe-area-inset-bottom) + 10px)!important;
+ z-index:10002!important;display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:6px!important;margin:0!important;padding:8px!important;
+ border-radius:18px!important;background:#F6F0E3!important;
+ box-shadow:0 -8px 24px rgba(55,40,75,.10)!important;
+}
+body.pacman-open #pacman-game .pacman-actions button{
+ min-width:0!important;width:100%!important;min-height:42px!important;
+ padding:6px 3px!important;font-size:clamp(10px,2.7vw,12px)!important;
+ line-height:1.1!important;white-space:normal!important;
+}
+body.pacman-open #pacman-game .pacman-status{
+ position:fixed!important;left:16px!important;right:16px!important;
+ bottom:calc(env(safe-area-inset-bottom) + 72px)!important;
+ z-index:10001!important;min-height:18px!important;
+ padding:4px 8px!important;text-align:center!important;
+ background:#F6F0E3!important;border-radius:8px!important;
+}
+body.pacman-open #pacman-game .pacman-board-wrap{
+ height:auto!important;max-height:calc(100dvh - 220px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ align-self:center!important;
+}
+@media(max-height:700px){
+ body.pacman-open #pacman-game .pacman-actions{bottom:calc(env(safe-area-inset-bottom) + 4px)!important;padding:5px!important}
+ body.pacman-open #pacman-game .pacman-actions button{min-height:36px!important}
+ body.pacman-open #pacman-game .pacman-status{bottom:calc(env(safe-area-inset-bottom) + 56px)!important}
+ body.pacman-open #pacman-game .pacman-board-wrap{max-height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}
+}
