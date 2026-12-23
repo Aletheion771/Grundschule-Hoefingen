@@ -2882,3 +2882,26 @@ body.pacman-open #pacman-game .pacman-shield-card.is-active{background:#E4D9F7!i
 @media(max-width:380px){
  #info-dashboard .info-tile{height:190px!important;min-height:190px!important;max-height:190px!important}
 }
+
+
+/* Build 154 – Höfingen Hand auf allen Ansichten besser lesbar */
+:root{--font-hand-readable:clamp(17px,1.35vw,20px)}
+body :is(.welcome-subline,.dashboard-subtitle,.section-kicker,.fv-eyebrow,
+ .care-lead,.schedule-intro,.day-card-note,.period-block small,
+ .care-time,.care-time-list,.care-time-list b,.care-time-list small,
+ .document-item summary,.settings-card .setting-group>b,
+ .home-favorites-copy small,.favorites-section .section-kicker,
+ .favorites-section .favorite-kind,.memory-setting label,
+ .memory-stats small,.memory-status){
+ font-family:"Hoefingen Hand",sans-serif!important;
+ font-size:var(--font-hand-readable)!important;
+ line-height:1.35!important;
+}
+body :is(.section-kicker,.fv-eyebrow,.favorites-section .section-kicker,
+ .favorites-section .favorite-kind,.period-block small,.memory-stats small){
+ letter-spacing:.025em!important;
+}
+body :is(.welcome-subline,.fv-redesign .fv-ci-hero p){
+ font-size:clamp(20px,2.1vw,28px)!important;
+ line-height:1.3!important;
+}
