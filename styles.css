@@ -7115,3 +7115,51 @@ main .welcome h1.welcome-headline{
   .more-section [class*="title"],.more-section .section-kicker){
   font-family:var(--font-display)!important;
 }
+
+
+/* Build 92 – verbindliche Typografie der Förderverein-CI
+   Headlines: Höfingen Bubble · Unterzeilen: Höfingen Hand · Fließtext: Inter */
+:root{
+  --font-display:"Hoefingen Bubble",sans-serif;
+  --font-subline:"Hoefingen Hand",sans-serif;
+  --font-body:"Inter",Arial,sans-serif;
+}
+html,body,body *{
+  font-family:var(--font-body)!important;
+}
+h1,h2,h3,h4,h5,h6,
+.welcome-headline,
+.news-detail-title,
+.info-detail-title,
+.tile-title,
+.agenda-heading,
+.settings-card h3,
+.info-card h3,
+.care-feature h3,
+.care-contact h3,
+.care-hours h3,
+.care-holiday h3,
+.fv-about h3,
+.fv-content h3{
+  font-family:var(--font-display)!important;
+}
+.welcome-subline,
+.dashboard-subtitle,
+.section-kicker,
+.fv-eyebrow,
+.care-lead,
+.schedule-intro,
+.favorites-intro,
+.translation-note,
+.info-note,
+.source-sync-status,
+.fv-sync-status,
+.day-card-note,
+.period-block small,
+.care-time,
+.care-time-list,
+.care-time-list b,
+.care-time-list small,
+.settings-card .setting-group> b{
+  font-family:var(--font-subline)!important;
+}
