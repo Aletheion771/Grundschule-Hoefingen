@@ -1456,3 +1456,45 @@ body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search
 /* Build 109 – alle Textinhalte in Kalender und Mehr konsequent in Tintenfarbe */
 #calendar :is(p,small,strong,b,span,a,h2,h3,h4,label,button,li){color:#141414!important}
 .more-section :is(p,small,strong,b,span,a,h2,h3,h4,label,button,li){color:#141414!important}
+
+
+/* Build 110 – hochgeladenes Buchstabenmuster als durchgehender Hero-Hintergrund */
+.welcome{
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:calc(50% - 50vw)!important;
+  background-color:#B79CF2!important;
+  background-image:url("./assets/ci/Ornamente/buchstabenmuster.webp")!important;
+  background-repeat:repeat!important;
+  background-position:center center!important;
+  background-size:352px 352px!important;
+}
+.welcome-letter-pattern{display:none!important}
+.welcome-frame{
+  width:calc(100% - 36px)!important;
+  max-width:1150px!important;
+  margin:18px auto!important;
+}
+.top-actions{
+  width:clamp(190px,24vw,440px)!important;
+  max-width:46vw!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:0!important;
+}
+@media(max-width:600px){
+  .welcome{
+    background-size: min(352px,92vw) min(352px,92vw)!important;
+    min-height:250px!important;
+  }
+  .welcome-frame{
+    width:calc(100% - 24px)!important;
+    margin:12px auto!important;
+  }
+  .top-actions{
+    width:min(210px,52vw)!important;
+    max-width:52vw!important;
+  }
+}
