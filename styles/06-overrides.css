@@ -1184,3 +1184,43 @@ body :is(.welcome-subline,.dashboard-subtitle,.section-kicker,
 body :is(a,a:link,a:visited,a:hover,a:active){
   font-family:var(--font-body)!important;
 }
+
+/* Build 99 – Ö-Memory: ausschließlich CI-Farben und Original-SVGs */
+.memory-section{position:relative;margin:10px 0 34px;padding:clamp(16px,4vw,26px);background:#F6F0E3;color:#141414;overflow:hidden}
+.memory-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.memory-heading h2{margin:4px 0 8px;font-family:"Hoefingen Bubble",sans-serif!important;font-size:clamp(28px,6vw,42px);line-height:1.05}
+.memory-heading p{margin:0;max-width:560px;font-family:Inter,Arial,sans-serif!important;line-height:1.5}
+.memory-heading-mascot{width:88px;height:88px;object-fit:contain;flex:0 0 auto}
+.memory-config{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px;background:#FFE35C}
+.memory-setting{display:flex;flex-direction:column;gap:7px;min-width:0}
+.memory-setting label{font-family:"Hoefingen Hand",sans-serif!important;font-size:19px}
+.memory-setting select{width:100%;min-height:46px;padding:10px 12px;border:2px solid #141414;border-radius:0;background:#FBF8F1;color:#141414;font:600 15px Inter,Arial,sans-serif}
+.memory-setting small{font:12px/1.4 Inter,Arial,sans-serif}
+.memory-primary,.memory-secondary,.memory-back{min-height:46px;padding:11px 16px;border:0;border-radius:0;font:700 15px Inter,Arial,sans-serif;cursor:pointer}
+.memory-primary{grid-column:1/-1;background:#11705F;color:#FBF8F1}
+.memory-secondary{background:#B79CF2;color:#141414}
+.memory-back{background:#F0705A;color:#141414}
+.memory-play{margin-top:16px}
+.memory-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.memory-stats>div{display:flex;flex-direction:column;gap:4px;padding:11px;background:#FFE35C;min-width:0}
+.memory-stats small{font:13px "Hoefingen Hand",sans-serif}
+.memory-stats strong{font:700 clamp(15px,3vw,20px) Inter,Arial,sans-serif;overflow-wrap:anywhere}
+.memory-status{min-height:24px;margin:14px 0;text-align:center;font:20px "Hoefingen Hand",sans-serif}
+.memory-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.memory-card{position:relative;display:block;min-width:0;aspect-ratio:4/5;padding:0;border:0;border-radius:0;background:transparent;perspective:700px;cursor:pointer;touch-action:manipulation}
+.memory-card-inner{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.2,.7,.2,1)}
+.memory-card.is-open .memory-card-inner,.memory-card.is-matched .memory-card-inner{transform:rotateY(180deg)}
+.memory-card-back,.memory-card-front{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.memory-card-back{background:#B79CF2}
+.memory-card-back img{width:76%;height:76%;object-fit:contain}
+.memory-card-front{transform:rotateY(180deg);background:#FBF8F1;padding:9px}
+.memory-card-front img{display:block;width:100%;height:100%;object-fit:contain}
+.memory-card.is-matched .memory-card-front{background:#FFE35C}
+.memory-card:focus-visible{outline:3px solid #11705F;outline-offset:3px}
+.memory-card:disabled{cursor:default}
+.memory-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.memory-confetti{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.memory-confetti i{position:absolute;top:-18px;width:9px;height:15px;animation:memory-confetti-fall var(--fall) ease-in forwards;transform:translateX(0) rotate(0deg)}
+@keyframes memory-confetti-fall{to{transform:translate(var(--drift),110vh) rotate(760deg);opacity:.85}}
+@media(max-width:600px){.memory-section{padding:14px}.memory-heading-mascot{width:66px;height:66px}.memory-config{grid-template-columns:1fr;padding:13px}.memory-primary{grid-column:auto}.memory-board{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.memory-card-front{padding:6px}.memory-stats{gap:5px}.memory-stats>div{padding:8px}.memory-stats small{font-size:11px}.memory-stats strong{font-size:14px}.memory-status{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.memory-card-inner{transition:none}.memory-confetti i{animation-duration:.01ms}}
