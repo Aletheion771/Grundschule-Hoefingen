@@ -17,15 +17,15 @@
 }
 .agenda-date:not(.holiday-date) {
   background:#F6F0E3;
-  color:#11705F
+  color:#141414
 }
 .event-category:not(.holiday-category) {
   background:#F6F0E3;
-  color:#11705F
+  color:#141414
 }
 :root[data-theme="dark"] .agenda-item:not(.holiday-item) {
   background:#141414;
-  border-color:#11705F
+  border-color:#141414
 }
 :root[data-theme="dark"] .agenda-date:not(.holiday-date),:root[data-theme="dark"] .event-category:not(.holiday-category) {
   background:#11705F;
@@ -97,11 +97,11 @@
 }
 .tile-blue {
   background:linear-gradient(145deg,#F6F0E3,#F6F0E3);
-  color:#11705F
+  color:#141414
 }
 .tile-green {
   background:linear-gradient(145deg,#FBF8F1,#F6F0E3);
-  color:#11705F
+  color:#141414
 }
 .tile-yellow {
   background:linear-gradient(145deg,#FBF8F1,#F6F0E3);
@@ -113,7 +113,7 @@
 }
 .tile-mint {
   background:linear-gradient(145deg,#FBF8F1,#F6F0E3);
-  color:#11705F
+  color:#141414
 }
 .info-tile .tile-title {
   color:#141414
@@ -226,7 +226,7 @@
   border:0;
   border-radius:50%;
   background:#F6F0E3;
-  color:#11705F;
+  color:#141414;
   font-size:23px;
   cursor:pointer;
   box-shadow:0 3px 10px rgba(17, 112, 95, .10)
@@ -284,7 +284,7 @@
 /* Termine: grüne Tage mit Schulveranstaltungen, Ferien bleiben orange */
 .calendar-day.has-school-event {
   background:#F6F0E3;
-  color:#11705F;
+  color:#141414;
   font-weight:900
 }
 .calendar-day.has-school-event:after {
@@ -313,18 +313,18 @@
 }
 .agenda-date.association-date {
   background:#F6F0E3;
-  color:#11705F
+  color:#141414
 }
 .event-category.association-category {
   background:#F6F0E3;
-  color:#11705F
+  color:#141414
 }
 .calendar-day.has-association-event:after {
   background:#11705F
 }
 :root[data-theme="dark"] .agenda-item.association-item {
   background:#141414;
-  border-color:#11705F
+  border-color:#141414
 }
 :root[data-theme="dark"] .agenda-date.association-date,:root[data-theme="dark"] .event-category.association-category {
   background:#11705F;
@@ -333,7 +333,7 @@
 /* Blue background for calendar dates with Förderverein events */
 .calendar-day.has-association-event {
   background:#F6F0E3;
-  color:#11705F;
+  color:#141414;
   font-weight:900
 }
 .calendar-day.has-association-event:after {
@@ -362,7 +362,7 @@
   border:1px solid #FFE35C;
   border-radius:999px;
   background:#F6F0E3;
-  color:#11705F;
+  color:#141414;
   font-size:11px;
   font-weight:800;
   letter-spacing:.02em;
@@ -477,7 +477,7 @@
 /* Mehrfachkategorien: geteilte Tagesfläche statt Vorrang einer Farbe */
 .calendar-day.has-holiday.has-school-event {
   background:linear-gradient(135deg,#F6F0E3 0 50%,#F6F0E3 50% 100%);
-  color:#11705F
+  color:#141414
 }
 .calendar-day.selected.has-holiday.has-school-event {
   background:var(--blue);
