@@ -8,6 +8,7 @@ const output = path.join(root, 'www');
 // Die App-Logik liegt wartbar in Funktionsbereichen. Für Browser und Capacitor
 // wird sie in ihrer ursprünglichen Reihenfolge zu einer Datei zusammengefügt.
 const appSources = [
+  'app/00-ci-assets.js',
   'app/01-favorites.js',
   'app/02-data-cache.js',
   'app/03-news.js',
