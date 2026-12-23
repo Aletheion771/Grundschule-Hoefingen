@@ -31,7 +31,7 @@
 }
 .schedule-content p {
   margin:0;
-  color:#11705F;
+  color:#141414;
   font-size:14px;
   line-height:1.7
 }
@@ -151,13 +151,13 @@
 }
 .schedule-card .schedule-notice strong {
   display:block;
-  color:#11705F;
+  color:#141414;
   font-size:14px;
   margin-bottom:4px
 }
 .schedule-card .schedule-notice p {
   margin:0;
-  color:#11705F;
+  color:#141414;
   font-size:13px;
   line-height:1.5
 }
@@ -191,12 +191,12 @@
 }
 .day-row>b {
   font-size:13px;
-  color:#11705F
+  color:#141414
 }
 .day-row>span {
   font-size:13px;
   line-height:1.45;
-  color:#11705F;
+  color:#141414;
   font-weight:700
 }
 .day-row em {
@@ -242,7 +242,7 @@
 }
 .fv-intro p {
   margin:0 0 16px;
-  color:#11705F;
+  color:#141414;
   font-size:14px;
   line-height:1.65
 }
@@ -262,11 +262,11 @@
 }
 .fv-charity {
   background:#F6F0E3;
-  color:#11705F
+  color:#141414
 }
 .fv-fee {
   background:#F6F0E3;
-  color:#11705F
+  color:#141414
 }
 .fv-symbol {
   font-size:23px;
@@ -283,7 +283,7 @@
 .fv-highlight small {
   font-size:12px;
   line-height:1.4;
-  color:#11705F
+  color:#141414
 }
 .fv-activities h3,.fv-links h3 {
   margin:0 0 10px;
@@ -303,13 +303,13 @@
   border:1px solid #F6F0E3;
   border-radius:11px;
   background:#FBF8F1;
-  color:#11705F;
+  color:#141414;
   font-size:13px;
   line-height:1.4
 }
 .fv-activity-grid span {
   flex:0 0 18px;
-  color:#11705F;
+  color:#141414;
   font-size:16px;
   font-weight:800;
   text-align:center
@@ -321,12 +321,12 @@
   border-left:4px solid #B79CF2
 }
 .fv-join strong {
-  color:#11705F;
+  color:#141414;
   font:800 15px Inter,sans-serif
 }
 .fv-join p {
   margin:4px 0 0;
-  color:#11705F;
+  color:#141414;
   font-size:13px;
   line-height:1.5
 }
@@ -358,7 +358,7 @@
 }
 .fv-film small {
   font-size:12px;
-  color:#11705F
+  color:#141414
 }
 .fv-film i {
   font-style:normal;
@@ -424,7 +424,7 @@
   border:0;
   background:transparent;
   box-shadow:none;
-  color:#11705F
+  color:#141414
 }
 .fv-brand {
   display:flex;
@@ -457,7 +457,7 @@
   font-size:14px;
   line-height:1.65;
   margin:0 0 11px;
-  color:#11705F
+  color:#141414
 }
 .foerderverein-card h3 {
   margin:20px 0 10px;
@@ -476,16 +476,16 @@
 }
 .fv-fee-panel>strong {
   font:800 15px Inter,sans-serif;
-  color:#11705F
+  color:#141414
 }
 .fv-fee-panel>span {
   grid-column:1;
-  color:#11705F;
+  color:#141414;
   font-size:12px
 }
 .fv-fee-panel>span b {
   font:800 22px Inter,sans-serif;
-  color:#11705F
+  color:#141414
 }
 .fv-fee-panel>a {
   grid-column:2;
@@ -510,13 +510,13 @@
 }
 .fv-activities-list b {
   font:800 14px Inter,sans-serif;
-  color:#11705F
+  color:#141414
 }
 .fv-activities-list p {
   margin:3px 0 0;
   font-size:13px;
   line-height:1.5;
-  color:#11705F
+  color:#141414
 }
 .fv-contact {
   display:grid;
@@ -568,7 +568,7 @@
 .fv-dynamic-intro p {
   font-size:14px;
   line-height:1.65;
-  color:#11705F;
+  color:#141414;
   margin:0 0 11px
 }
 /* Status der dynamisch geladenen Schul-Informationsseiten */
@@ -585,7 +585,7 @@
 .info-section-item .info-card[data-dynamic-source] p,.info-section-item .info-card[data-dynamic-source] li {
   font-size:14px;
   line-height:1.6;
-  color:#11705F
+  color:#141414
 }
 .info-section-item .info-card[data-dynamic-source="forms"] a {
   display:inline-flex;
@@ -593,7 +593,7 @@
   padding:10px 12px;
   border-radius:10px;
   background:#F6F0E3;
-  color:#11705F;
+  color:#141414;
   text-decoration:none;
   font-weight:800
 }
@@ -645,7 +645,7 @@
   margin:3px 0;
   border-radius:10px;
   background:#FBF8F1;
-  color:#11705F;
+  color:#141414;
   text-decoration:none;
   font-size:14px;
   font-weight:800
@@ -725,7 +725,7 @@
 }
 .schedule-card .day-row>b {
   font-size:13px;
-  color:#11705F
+  color:#141414
 }
 .schedule-card .time-slots {
   display:flex;
@@ -740,7 +740,7 @@
   padding:7px 9px;
   border-radius:9px;
   background:#F6F0E3;
-  color:#11705F;
+  color:#141414;
   font-size:13px;
   font-weight:800;
   white-space:nowrap;
@@ -814,7 +814,7 @@
 }
 .schedule-card .day-card h4 {
   margin:0;
-  color:#11705F;
+  color:#141414;
   font-size:13px;
   font-weight:800;
   text-align:center
@@ -832,12 +832,12 @@
   font-size:9px;
   letter-spacing:.7px;
   font-weight:900;
-  color:#11705F
+  color:#141414
 }
 .schedule-card .period-block strong {
   font-size:clamp(10px,1.1vw,13px);
   font-weight:900;
-  color:#11705F;
+  color:#141414;
   white-space:nowrap;
   font-variant-numeric:tabular-nums
 }
@@ -896,7 +896,7 @@
 .care-lead {
   font-size:15px!important;
   line-height:1.6;
-  color:#11705F!important;
+  color:#141414!important;
   margin-bottom:16px!important
 }
 .care-feature {
@@ -926,7 +926,7 @@
 .care-time {
   font-size:14px!important;
   font-weight:800;
-  color:#11705F!important;
+  color:#141414!important;
   margin:0 0 8px!important
 }
 .care-feature p:not(.care-time) {
@@ -958,11 +958,11 @@
 }
 .care-time-list b {
   font-size:12px;
-  color:#11705F
+  color:#141414
 }
 .care-time-list strong {
   font-size:12px;
-  color:#11705F;
+  color:#141414;
   text-align:right
 }
 .care-time-list small {
@@ -994,7 +994,7 @@
 }
 .care-phone.secondary {
   background:#F6F0E3;
-  color:#11705F!important
+  color:#141414!important
 }
 .care-hours>div {
   display:grid;
@@ -1005,10 +1005,10 @@
   font-size:12px
 }
 .care-hours>div b {
-  color:#11705F
+  color:#141414
 }
 .care-hours>div span {
-  color:#11705F
+  color:#141414
 }
 .care-holiday {
   display:flex;
@@ -1018,7 +1018,7 @@
   background:#F6F0E3
 }
 .care-holiday h3 {
-  color:#11705F
+  color:#141414
 }
 .care-holiday a {
   flex:0 0 auto;
@@ -1066,7 +1066,7 @@
 .more-symbol {
   border-radius:11px;
   background:#F6F0E3;
-  color:#11705F;
+  color:#141414;
   font-size:20px
 }
 .more-arrow {
@@ -1103,9 +1103,9 @@
   cursor:pointer
 }
 .setting-option.active {
-  border-color:#11705F;
+  border-color:#141414;
   background:#F6F0E3;
-  color:#11705F;
+  color:#141414;
   box-shadow:inset 0 0 0 1px #11705F
 }
 .translation-note {
@@ -1194,7 +1194,7 @@
 }
 :root[data-theme="dark"] .agenda-item.holiday-item {
   background:#141414;
-  border-color:#11705F
+  border-color:#141414
 }
 :root[data-theme="dark"] .agenda-date.holiday-date,:root[data-theme="dark"] .event-category.holiday-category {
   background:#141414;

@@ -711,7 +711,7 @@
 .favorite-card small {
   grid-column:1;
   font-size:12px;
-  color:#11705F
+  color:#141414
 }
 .favorite-card .favorite-toggle {
   grid-column:2;
@@ -743,7 +743,7 @@
   border:0!important;
   border-radius:0!important;
   background:transparent!important;
-  color:#11705F!important;
+  color:#141414!important;
   font-size:17px!important;
   line-height:1!important;
   vertical-align:middle;
@@ -854,10 +854,10 @@
   display:block;
   margin-top:8px;
   line-height:1.45;
-  color:#11705F
+  color:#141414
 }
 .push-setting #push-status[data-state="success"] {
-  color:#11705F
+  color:#141414
 }
 .push-setting #push-status[data-state="warning"],.push-setting #push-status[data-state="error"] {
   color:#F0705A
@@ -1263,7 +1263,7 @@ body :is(a,a:link,a:visited,a:hover,a:active){
 .home-event-detail strong{font:400 16px/1.25 "Hoefingen Bubble",sans-serif!important;text-transform:uppercase;overflow-wrap:anywhere}
 .home-event-detail small{font:12px/1.4 Inter,Arial,sans-serif;color:#414141}
 .home-events-loading{margin:0;font:15px/1.5 Inter,Arial,sans-serif}
-.home-all-events{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:13px;padding:10px 0 0;border:0;background:transparent;color:#11705F;font:700 14px Inter,Arial,sans-serif;text-align:left;cursor:pointer}
+.home-all-events{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:13px;padding:10px 0 0;border:0;background:transparent;color:#141414;font:700 14px Inter,Arial,sans-serif;text-align:left;cursor:pointer}
 @media(min-width:760px){.home-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}.home-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.home-action{min-height:74px;flex-direction:row;justify-content:flex-start;padding:12px}.home-action img{width:30px;height:30px}.home-event{grid-template-columns:58px minmax(0,1fr) auto}}
 @media(max-width:380px){.home-dashboard{margin-left:10px;margin-right:10px}.home-actions{gap:6px}.home-action{font-size:11px;min-height:78px}.home-action img{width:29px;height:29px}.home-event{grid-template-columns:46px minmax(0,1fr) auto;gap:8px}.home-event-detail strong{font-size:14px}}
 
@@ -1276,7 +1276,7 @@ body :is(a,a:link,a:visited,a:hover,a:active){
 /* Build 102 – Suchtreffer als eigenständige Zeilen mit Favoritenaktion */
 .search-result{display:flex;align-items:stretch;gap:8px;padding:0!important}
 .search-result-open{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border:0;background:transparent;color:#141414;text-align:left;cursor:pointer}
-.search-result-open .search-result-kind{font:700 10px/1.2 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#11705F}
+.search-result-open .search-result-kind{font:700 10px/1.2 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#141414}
 .search-result-open strong{font:400 16px/1.25 "Hoefingen Bubble",sans-serif!important;text-transform:uppercase}
 .search-result-open small{font:12px/1.4 Inter,Arial,sans-serif;color:#414141}
 .search-result>.favorite-toggle{position:static;align-self:center;flex:0 0 38px;transform:none;width:38px;height:38px;margin-right:10px;border:0;background:#FFE35C;color:#141414;font-size:23px;line-height:1;cursor:pointer}
@@ -1336,7 +1336,7 @@ body :is(a,a:link,a:visited,a:hover,a:active){
 .favorite-card:nth-child(3n){border-left-color:#F0705A}
 .favorite-card-icon{grid-column:1;grid-row:1 / span 3;width:42px;height:42px;object-fit:contain;padding:5px;background:#F6F0E3}
 .favorite-card .favorite-kind,.favorite-card b,.favorite-card small{grid-column:2}
-.favorite-card .favorite-kind{grid-row:1;color:#11705F}
+.favorite-card .favorite-kind{grid-row:1;color:#141414}
 .favorite-card b{grid-row:2;font:400 17px/1.2 "Hoefingen Bubble",sans-serif!important;text-transform:uppercase}
 .favorite-card small{grid-row:3;color:#414141}
 .favorite-card .favorite-toggle{grid-column:3;grid-row:1 / span 2;align-self:center;justify-self:center;width:40px;height:40px;background:#FFE35C;border:2px solid #141414;font-size:23px}
@@ -1351,3 +1351,74 @@ body :is(a,a:link,a:visited,a:hover,a:active){
  .memory-heading{padding:13px}
  .memory-heading-mascot{width:70px;height:70px}
 }
+
+
+/* Build 107 – Hero-Buchstabenmuster nach CI-Seite 07 */
+.welcome{position:relative!important;width:100%!important;max-width:none!important;margin:16px 0 28px!important;min-height:clamp(250px,34vw,390px)!important;aspect-ratio:auto!important;overflow:hidden!important;background:#B79CF2!important}
+.welcome:before,.welcome:after{display:none!important;content:none!important}
+.welcome-letter-pattern{position:absolute;inset:0;z-index:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));align-items:center;justify-items:center;gap:0;padding:8px clamp(8px,3vw,34px);overflow:hidden;pointer-events:none}
+.welcome-letter-pattern span{display:block;color:#141414;font-family:"Hoefingen Bubble",sans-serif;font-size:clamp(42px,8vw,104px);line-height:.9;transform:rotate(-9deg);-webkit-text-stroke:.4px currentColor}
+.welcome-letter-pattern span:nth-child(5n+2){color:#FFE35C;transform:rotate(8deg)}
+.welcome-letter-pattern span:nth-child(5n+3){color:#F0705A;transform:rotate(-14deg)}
+.welcome-letter-pattern span:nth-child(5n+4){color:#F6F0E3;transform:rotate(12deg)}
+.welcome-letter-pattern span:nth-child(5n){color:#141414;transform:rotate(5deg)}
+.welcome-frame{position:relative!important;z-index:1!important;min-height:clamp(210px,30vw,340px)!important;margin:18px!important;padding:clamp(24px,5vw,52px) 20px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center;background:#F6F0E3!important;border:3px solid #141414!important;border-radius:0!important;box-shadow:7px 7px 0 #141414!important}
+.welcome-logo{width:min(54%,360px)!important;max-height:88px!important}
+.welcome-headline{font-size:clamp(28px,5.5vw,58px)!important}
+.welcome-subline{margin:0!important;font-family:"Hoefingen Hand",sans-serif!important;font-size:clamp(17px,2.4vw,25px)!important}
+@media(max-width:600px){.welcome{margin:10px 0 20px!important;min-height:250px!important}.welcome-frame{min-height:220px!important;margin:12px!important;padding:24px 12px!important;box-shadow:5px 5px 0 #141414!important}.welcome-logo{width:min(74%,300px)!important;max-height:74px!important}.welcome-letter-pattern span{font-size:clamp(40px,12vw,76px)}}
+
+/* Memory als eigenständiger Spielmodus: Navigation nicht als dauerhafte Kategorie zeigen */
+body.memory-open{overflow-x:hidden}
+body.memory-open nav[aria-label="Hauptnavigation"]{display:none!important}
+body.memory-open footer{display:none!important}
+
+/* Schulalltag: gelbe Förderverein-Kachel mit originalem lila Ö-Signet */
+.info-tile-foerderverein{background:#FFE35C!important;color:#141414!important}
+.info-tile-foerderverein .tile-icon{background:transparent!important}
+.info-tile-foerderverein .tile-icon img{width:100%;height:100%;object-fit:contain}
+.info-tile-foerderverein .tile-title{color:#141414!important}
+.info-tile .tile-title,#info-detail-title,.info-section-summary h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:normal;word-break:normal}
+.info-tile-foerderverein>.favorite-toggle{background:#F6F0E3!important}
+
+/* Kalender: kein horizontales Wischen oder seitliches Scrollen */
+#calendar{width:100%;max-width:100%;min-width:0;overflow-x:hidden!important;overscroll-behavior-x:none;touch-action:pan-y}
+#calendar .calendar-card,#calendar .calendar-days,#calendar .calendar-weekdays,#calendar .calendar-agenda,#calendar .agenda-list{width:100%;max-width:100%;min-width:0;overflow-x:hidden!important}
+#calendar .calendar-days,#calendar .calendar-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#calendar .calendar-day{min-width:0;max-width:100%}
+.calendar-section-head{align-items:flex-start!important}
+.calendar-heading-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.calendar-school-link{display:inline-block;margin-top:7px!important;white-space:normal!important}
+.calendar-section-head .section-head-actions{margin-left:auto}
+
+/* Memory: CI-Farben, saubere Kartenbegrenzung und stärkere visuelle Hierarchie */
+.memory-section{background:#F6F0E3!important;color:#141414!important;border:3px solid #141414;box-shadow:7px 7px 0 #141414;margin:14px 10px 34px!important}
+.memory-section::before{opacity:.22!important;background:url("./assets/ci/funkel.svg") right 12px top 12px/76px 76px no-repeat,url("./assets/ci/blume.svg") left 10px bottom 12px/66px 66px no-repeat!important}
+.memory-heading{background:#B79CF2!important;border:2px solid #141414;box-shadow:4px 4px 0 #141414;margin:0 4px 20px;padding:clamp(14px,3vw,24px)!important}
+.memory-heading h2,.memory-heading p{color:#141414!important}
+.memory-heading-mascot{width:104px;height:104px;padding:8px;background:#F6F0E3;box-sizing:border-box;max-width:30%;max-height:110px;border:2px solid #141414}
+.memory-config{background:#FFE35C!important;border:2px solid #141414!important;box-shadow:4px 4px 0 #141414}
+.memory-primary{background:#141414!important;color:#FFE35C!important;border:2px solid #141414!important;box-shadow:3px 3px 0 #B79CF2}
+.memory-primary:hover{background:#B79CF2!important;color:#141414!important}
+.memory-secondary{background:#B79CF2!important;color:#141414!important;border:2px solid #141414!important}
+.memory-back{background:#F0705A!important;color:#141414!important;border:2px solid #141414!important}
+.memory-stats>div{background:#FFE35C!important;border:2px solid #141414!important;box-shadow:3px 3px 0 #141414}
+.memory-stats small,.memory-stats strong,.memory-status{color:#141414!important}
+.memory-board{padding:clamp(8px,2vw,16px)!important;background:#B79CF2!important;border:2px solid #141414;box-shadow:5px 5px 0 #141414;grid-template-columns:repeat(6,minmax(0,1fr))}
+.memory-card{min-width:0;max-width:100%;overflow:hidden!important;border:2px solid #141414!important;box-shadow:3px 3px 0 #141414;background:#FFE35C!important}
+.memory-card-inner,.memory-card-back,.memory-card-front{box-sizing:border-box;min-width:0;max-width:100%}
+.memory-card-back{background:#FFE35C!important;border:0!important}
+.memory-card-back img{display:block;width:74%;height:74%;max-width:100%;max-height:100%;object-fit:contain;box-sizing:border-box}
+.memory-card-front{background:#F6F0E3!important;border:0!important;padding:clamp(4px,1vw,9px)!important;overflow:hidden!important}
+.memory-card-front img{display:block;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;object-fit:contain!important}
+.memory-card.is-matched .memory-card-front{background:#F0705A!important}
+.memory-card.is-matched{filter:drop-shadow(3px 3px 0 #141414)}
+.memory-card:focus-visible{outline:3px solid #B79CF2!important;outline-offset:3px}
+.memory-confetti i:nth-child(3n){background:#B79CF2!important}
+.memory-confetti i:nth-child(3n+1){background:#FFE35C!important}
+.memory-confetti i:nth-child(3n+2){background:#F0705A!important}
+@media(max-width:600px){.memory-section{margin:10px 8px 26px!important;padding:12px!important}.memory-board{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}.memory-card{aspect-ratio:4/4.7}.memory-heading{margin:0 2px 16px}}
+@media(min-width:601px) and (max-width:900px){.memory-board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Keine grünen Textfarben: Text bleibt in der CI-Tintenfarbe */
+body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search-result-kind,.favorite-card .favorite-kind,.memory-status){color:#141414!important}
