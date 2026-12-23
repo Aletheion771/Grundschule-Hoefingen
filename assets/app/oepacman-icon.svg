@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ö-Pacman Spielsymbol">
+<rect x="14" y="14" width="484" height="484" rx="82" fill="#F6F0E3" stroke="#432080" stroke-width="24"/>
+<path d="M36 112h110q28 0 28 28v22M36 258h70q28 0 28 28v30M36 414h126q24 0 24-24v-26M476 96H370q-28 0-28 28v30M476 254h-72q-28 0-28 28v25M476 414H352q-24 0-24-24v-28M206 476v-56q0-26 26-26h48q26 0 26 26v56" fill="none" stroke="#6B35B5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M276 173a119 119 0 1 0 0 238c54 0 100-35 115-84l-112-35 112-35c-15-49-61-84-115-84z" fill="#FFD928" stroke="#24132F" stroke-width="17" stroke-linejoin="round"/>
+<path d="M236 226c19-20 45-29 70-26" fill="none" stroke="#FFF3A3" stroke-width="13" stroke-linecap="round"/>
+<ellipse cx="293" cy="254" rx="25" ry="33" fill="#FFF" stroke="#24132F" stroke-width="9"/>
+<ellipse cx="302" cy="260" rx="11" ry="18" fill="#24132F"/>
+<circle cx="306" cy="249" r="5" fill="#FFF"/>
+<circle cx="244" cy="133" r="34" fill="#B79CF2" stroke="#24132F" stroke-width="12"/>
+<circle cx="322" cy="133" r="34" fill="#B79CF2" stroke="#24132F" stroke-width="12"/>
+<path d="M226 130h0M304 130h0" stroke="#FFF" stroke-width="8" stroke-linecap="round"/>
+<g fill="#FFE35C" stroke="#24132F" stroke-width="8" stroke-linejoin="round"><path d="m105 101 12 24 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4z"/><path d="m415 359 10 20 22 3-16 16 4 22-20-10-20 10 4-22-16-16 22-3z"/></g>
+<g fill="#FFD928"><circle cx="394" cy="222" r="12"/><circle cx="426" cy="222" r="12"/><circle cx="458" cy="222" r="12"/></g>
+<g stroke="#24132F" stroke-width="9" stroke-linejoin="round">
+<path d="M390 92q0-39 36-39t36 39v40q-18 17-36 0-18 17-36 0z" fill="#B79CF2"/>
+<ellipse cx="411" cy="92" rx="8" ry="12" fill="#FFF" stroke="none"/><ellipse cx="441" cy="92" rx="8" ry="12" fill="#FFF" stroke="none"/><circle cx="412" cy="95" r="4" fill="#24132F" stroke="none"/><circle cx="442" cy="95" r="4" fill="#24132F" stroke="none"/>
+<path d="M70 357q0-39 36-39t36 39v40q-18 17-36 0-18 17-36 0z" fill="#8CCB43"/>
+<ellipse cx="91" cy="357" rx="8" ry="12" fill="#FFF" stroke="none"/><ellipse cx="121" cy="357" rx="8" ry="12" fill="#FFF" stroke="none"/><circle cx="92" cy="360" r="4" fill="#24132F" stroke="none"/><circle cx="122" cy="360" r="4" fill="#24132F" stroke="none"/>
+<path d="M372 432q0-39 36-39t36 39v40q-18 17-36 0-18 17-36 0z" fill="#F070A6"/>
+<ellipse cx="393" cy="432" rx="8" ry="12" fill="#FFF" stroke="none"/><ellipse cx="423" cy="432" rx="8" ry="12" fill="#FFF" stroke="none"/><circle cx="394" cy="435" r="4" fill="#24132F" stroke="none"/><circle cx="424" cy="435" r="4" fill="#24132F" stroke="none"/>
+</g></svg>
