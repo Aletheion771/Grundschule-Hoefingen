@@ -17,7 +17,7 @@
   --white:#FBF8F1;
   --ink:#141414;
   --line:#F6F0E3;
-  --font-display:'Fredoka',sans-serif;
+  --font-display:'Hoefingen Bubble',sans-serif;
   --font-body:'Inter',Arial,sans-serif;
   color-scheme:light;
   --muted:#11705F;
@@ -3691,7 +3691,7 @@ footer a {
 }
 .care-time,.care-time-list,.period-block strong {
   color:var(--ink)!important;
-  font-family:Fredoka,sans-serif!important
+  font-family:'Hoefingen Hand',sans-serif!important
 }
 .care-paid,.care-phone,.schedule-source,.fv-homepage-link,.fv-fee-panel a {
   display:inline-block;
@@ -5008,7 +5008,7 @@ a[target="_blank"]:not(.more-link):hover {
 }
 .news-detail-content h2,.news-detail-content h3,.news-detail-content h4 {
   margin:1.35em 0 .55em;
-  font-family:Fredoka,sans-serif;
+  font-family:'Hoefingen Bubble',sans-serif;
   line-height:1.12
 }
 .news-detail-content h2 {
@@ -5120,7 +5120,7 @@ a[target="_blank"]:not(.more-link):hover {
   overflow:hidden
 }
 .schedule-source-content>h2,.schedule-source-content>h3,.schedule-source-content>h4,.schedule-source-content>h5 {
-  font-family:Fredoka,Inter,sans-serif!important;
+  font-family:'Hoefingen Bubble',sans-serif!important;
   font-weight:700!important;
   font-size:clamp(20px,5vw,26px)!important;
   line-height:1.15!important;
@@ -6995,7 +6995,7 @@ header.top>.top-actions>.secure-menu>summary {
 .fv-ci-hero h2{
   margin:0!important;
   color:#141414!important;
-  font-family:"Hoefingen Bubble","Fredoka",sans-serif!important;
+  font-family:"Hoefingen Bubble",sans-serif!important;
   font-size:clamp(34px,6vw,62px)!important;
   font-weight:400!important;
   line-height:1.04!important;
@@ -7090,7 +7090,7 @@ main .welcome h1.welcome-headline{
 }
 .news-feed article h3,
 .news-feed article .news-content h3{
-  font-family:Fredoka,Inter,sans-serif!important;
+  font-family:'Hoefingen Bubble',sans-serif!important;
 }
 
 
@@ -7105,61 +7105,39 @@ main .welcome h1.welcome-headline{
 .tile-icon img{display:block;width:100%;height:100%;object-fit:contain}
 
 
-/* Build 91 – Schriftfamilien für Links, Disclaimer und den gesamten Mehr-Bereich */
-:where(a,button,.section-link,.more-link,.more-link *,
-  .more-section,.more-section *,
-  .translation-note,.info-note,.source-sync-status,.fv-sync-status){
-  font-family:var(--font-body)!important;
-}
-:where(.more-section h1,.more-section h2,.more-section h3,
-  .more-section [class*="title"],.more-section .section-kicker){
-  font-family:var(--font-display)!important;
-}
 
-
-/* Build 92 – verbindliche Typografie der Förderverein-CI
-   Headlines: Höfingen Bubble · Unterzeilen: Höfingen Hand · Fließtext: Inter */
+/* CI-Typografie – zentrale, einzige Zuordnung
+   Headlines: Höfingen Bubble (Versalien)
+   Unterzeilen / kurze Informationen: Höfingen Hand
+   Fließtext / UI / Links / Disclaimer: Inter */
 :root{
   --font-display:"Hoefingen Bubble",sans-serif;
   --font-subline:"Hoefingen Hand",sans-serif;
   --font-body:"Inter",Arial,sans-serif;
 }
-html,body,body *{
-  font-family:var(--font-body)!important;
+body{
+  font-family:var(--font-body);
 }
-h1,h2,h3,h4,h5,h6,
-.welcome-headline,
-.news-detail-title,
-.info-detail-title,
-.tile-title,
-.agenda-heading,
-.settings-card h3,
-.info-card h3,
-.care-feature h3,
-.care-contact h3,
-.care-hours h3,
-.care-holiday h3,
-.fv-about h3,
-.fv-content h3{
-  font-family:var(--font-display)!important;
+body :where(p,li,dd,dt,label,input,textarea,select,button,a,small,time,
+  .news-content,.news-detail-content,.info-copy,.disclaimer,.translation-note,
+  .info-note,.source-sync-status,.fv-sync-status){
+  font-family:var(--font-body);
 }
-.welcome-subline,
-.dashboard-subtitle,
-.section-kicker,
-.fv-eyebrow,
-.care-lead,
-.schedule-intro,
-.favorites-intro,
-.translation-note,
-.info-note,
-.source-sync-status,
-.fv-sync-status,
-.day-card-note,
-.period-block small,
-.care-time,
-.care-time-list,
-.care-time-list b,
-.care-time-list small,
-.settings-card .setting-group> b{
-  font-family:var(--font-subline)!important;
+:where(h1,h2,h3,h4,h5,h6,
+  .welcome-headline,.news-detail-title,.info-detail-title,.tile-title,
+  .agenda-heading,.settings-card h3,.info-card h3,.care-feature h3,
+  .care-contact h3,.care-hours h3,.care-holiday h3,.fv-about h3,.fv-content h3,
+  .news-feed article h3,.news-detail-content h2,.news-detail-content h3,
+  .news-detail-content h4,.schedule-source-content>h2,
+  .schedule-source-content>h3,.schedule-source-content>h4,
+  .schedule-source-content>h5){
+  font-family:var(--font-display);
+  text-transform:uppercase;
+}
+:where(.welcome-subline,.dashboard-subtitle,.section-kicker,.fv-eyebrow,
+  .care-lead,.schedule-intro,.favorites-intro,.day-card-note,
+  .period-block small,.care-time,.care-time-list,.care-time-list b,
+  .care-time-list small,.document-item summary,
+  .settings-card .setting-group>b){
+  font-family:var(--font-subline);
 }
