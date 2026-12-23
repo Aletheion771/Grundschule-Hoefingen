@@ -1226,3 +1226,16 @@ body :is(a,a:link,a:visited,a:hover,a:active){
 @media(prefers-reduced-motion:reduce){.memory-card-inner{transition:none}.memory-confetti i{animation-duration:.01ms}}
 
 .memory-card[data-key="wortmarke-hell-auf-dunkel"] .memory-card-front{background:#141414}
+
+
+/* Build 100 – Schulalltag übersichtlich in Themenbereiche gliedern */
+.info-groups{display:grid;gap:22px;margin-top:8px}
+.info-group{min-width:0}
+.info-group-title,.more-group-title{margin:0 0 10px;padding-bottom:7px;border-bottom:2px solid #141414;color:#141414;font-family:"Hoefingen Bubble",sans-serif;font-size:clamp(20px,4vw,27px);font-weight:400;text-transform:uppercase}
+.info-group .info-tile-grid{margin-top:0}
+.more-labs{margin:8px 0 24px;padding:16px;background:#B79CF2;color:#141414}
+.more-labs .more-group-title{border-bottom-color:#141414}
+.more-group-intro{margin:0 0 12px;font:15px/1.45 Inter,Arial,sans-serif}
+.more-labs .more-links{margin:0}
+.more-labs .more-link{background:#F6F0E3}
+@media(min-width:700px){.info-groups{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.info-group:last-child{grid-column:1/-1}.info-group:last-child .info-tile-grid{grid-template-columns:minmax(0,1fr)}}
