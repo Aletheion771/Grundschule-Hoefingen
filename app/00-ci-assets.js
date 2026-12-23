@@ -36,3 +36,15 @@ window.FV_CI_ASSETS = Object.freeze({
 window.fvCiAsset = function ciAsset(name) {
   return window.FV_CI_ASSETS[name] || '';
 };
+
+/* Resolve declarative CI references after the DOM exists. */
+(function applyCiAssets(){
+  function apply(){
+    document.querySelectorAll('[data-ci-asset]').forEach(function(node){
+      const path=window.fvCiAsset(node.getAttribute('data-ci-asset'));
+      if(path) node.setAttribute('src',path);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply,{once:true});
+  else apply();
+})();
