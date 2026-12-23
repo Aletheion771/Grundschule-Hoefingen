@@ -1900,3 +1900,72 @@ main .welcome .welcome-mascot {
     max-width:78%!important;
   }
 }
+
+
+/* Build 123 – Favoritenansicht konsequent nur nach explizitem Öffnen anzeigen */
+#favorites[hidden] {
+  display:none!important;
+  visibility:hidden!important;
+}
+#favorites:not([hidden]) {
+  display:block!important;
+  visibility:visible!important;
+}
+body:not(.favorites-open) #favorites {
+  display:none!important;
+}
+
+/* Build 123 – drei Header-Aktionen mit identischem Abstand */
+header.top>.top-actions {
+  display:grid!important;
+  grid-template-columns:repeat(3,42px)!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:0!important;
+  width:150px!important;
+  min-width:150px!important;
+  max-width:150px!important;
+  flex:0 0 150px!important;
+  position:relative!important;
+}
+header.top>.top-actions>button {
+  position:static!important;
+  inset:auto!important;
+  right:auto!important;
+  left:auto!important;
+  top:auto!important;
+  width:42px!important;
+  min-width:42px!important;
+  max-width:42px!important;
+  height:42px!important;
+  min-height:42px!important;
+  margin:0!important;
+}
+header.top>.top-actions>.secure-menu,
+header.top>.top-actions>.secure-menu>summary {
+  position:relative!important;
+  width:42px!important;
+  min-width:42px!important;
+  max-width:42px!important;
+  height:42px!important;
+  min-height:42px!important;
+  margin:0!important;
+}
+@media(max-width:600px) {
+  header.top>.top-actions {
+    width:144px!important;
+    min-width:144px!important;
+    max-width:144px!important;
+    flex-basis:144px!important;
+    grid-template-columns:repeat(3,40px)!important;
+  }
+  header.top>.top-actions>button,
+  header.top>.top-actions>.secure-menu,
+  header.top>.top-actions>.secure-menu>summary {
+    width:40px!important;
+    min-width:40px!important;
+    max-width:40px!important;
+    height:40px!important;
+    min-height:40px!important;
+  }
+}
