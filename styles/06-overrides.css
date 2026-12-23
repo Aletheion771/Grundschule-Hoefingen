@@ -1465,7 +1465,7 @@ body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search
   margin-left:calc(50% - 50vw)!important;
   margin-right:calc(50% - 50vw)!important;
   background-color:#B79CF2!important;
-  background-image:url("./assets/ci/Ornamente/buchstabenmuster.webp")!important;
+  background-image:url("../assets/ci/Ornamente/buchstabenmuster.webp")!important;
   background-repeat:repeat!important;
   background-position:center center!important;
   background-size:352px 352px!important;
@@ -1497,4 +1497,17 @@ body :is(.schedule-content p,.push-setting #push-status,.home-all-events,.search
     width:min(210px,52vw)!important;
     max-width:52vw!important;
   }
+}
+
+
+/* Build 111 – final hero proportions and subline removal */
+.welcome{background-image:url("../assets/ci/Ornamente/buchstabenmuster.webp")!important;background-size:352px 353px!important}
+.welcome .welcome-frame{
+  width:calc(100% - 48px)!important;
+  max-width:1080px!important;
+  margin:18px auto!important;
+}
+.welcome .welcome-subline{display:none!important}
+@media(max-width:600px){
+  .welcome .welcome-frame{width:calc(100% - 24px)!important;max-width:none!important;margin:12px auto!important}
 }
