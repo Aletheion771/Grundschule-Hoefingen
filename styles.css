@@ -5,7 +5,7 @@
 @import url('./styles/03-components.css');
 @import url('./styles/04-calendar.css');
 @import url('./styles/05-information.css');
-@import url('./styles/06-overrides.css?v=155');
+@import url('./styles/06-overrides.css?v=156');
 
 /* Originale CI-Schriften – bewusst relativ zur Root-Datei styles.css */
 @font-face {
