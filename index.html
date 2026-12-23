@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F6F0E3"><meta name="description" content="Die Schul-App der Grundschule Höfingen: Termine, Neuigkeiten und wichtige Informationen.">
-<link rel="manifest" href="./manifest.webmanifest?v=15"><link rel="icon" type="image/svg+xml" href="./favicon.svg?v=1"><link rel="preload" href="./fonts/HoefingenBubble.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="./fonts/HoefingenHand.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./styles.css?v=148">
+<link rel="manifest" href="./manifest.webmanifest?v=15"><link rel="icon" type="image/svg+xml" href="./favicon.svg?v=1"><link rel="preload" href="./fonts/HoefingenBubble.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="./fonts/HoefingenHand.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./styles.css?v=149">
 <title>Grundschule Höfingen</title>
 </head>
 <body>
@@ -105,18 +105,22 @@
 <section class="fv-hero fv-ci-hero" aria-label="Förderverein – Freu dich drauf">
  <img class="fv-ci-oe" src="./assets/ci/oe-jubel.svg" alt="Jubelndes Ö-Maskottchen">
  <h2>FREU DICH DRAUF.</h2>
- <p>Gemeinsam machen wir Schule bunter.</p>
- <span class="fv-ci-sun" aria-hidden="true">☀</span>
- <span class="fv-ci-heart" aria-hidden="true">♥</span>
+ <p>Wir machen mehr möglich – gemeinsam für unsere Kinder.</p>
 </section>
-<section class="fv-join">
+<nav class="fv-section-nav" aria-label="Förderverein-Inhalt">
+ <button class="fv-menu-toggle" type="button" aria-expanded="false" aria-controls="fv-menu-links"><span class="fv-burger-lines" aria-hidden="true"><i></i><i></i><i></i></span><span>Inhalt</span></button>
+ <div class="fv-menu-links" id="fv-menu-links" hidden>
+  <a href="#fv-mitmachen">Mitmachen</a><a href="#fv-projekte">Projekte</a><a href="#fv-team">Team</a><a href="#fv-mehr">Mehr über uns</a><a href="#fv-kontakt">Kontakt</a>
+ </div>
+</nav>
+<section class="fv-join" id="fv-mitmachen">
  <div><span class="fv-eyebrow">KLEINE UNTERSTÜTZUNG, GROSSE WIRKUNG</span><h3>Mach mit!</h3><p>Du musst kein Amt übernehmen. Ob bei einer Veranstaltung, beim Kuchenverkauf oder mit einer eigenen Idee – jede helfende Hand ist willkommen.</p></div>
  <div class="fv-stat"><strong>12 €</strong><b>Mitgliedsbeitrag pro Jahr</b><p>Als gemeinnütziger Verein setzen wir unsere Einnahmen ausschließlich für unsere satzungsgemäßen Zwecke ein.</p><a class="fv-button" href="https://grundschule-hoefingen.de/foerderverein-mitgliedsantrag/" target="_blank" rel="noopener">Jetzt Mitglied werden ↗</a></div>
- <div class="fv-stat fv-stat-purple"><strong>100 %</strong><b>Für unsere Kinder</b><p>Du kannst den Verein unterstützen, Mitglied werden oder zunächst einmal hineinschnuppern. Wir freuen uns auf dich!</p><a class="fv-text-link" href="mailto:kontakt@foerderverein-hoefingen.de">Kontakt aufnehmen ↗</a></div>
+ 
 </section>
-<section class="fv-impact">
+<section class="fv-impact" id="fv-projekte">
  <span class="fv-eyebrow">WOFÜR EUER BEITRAG IST</span><h3>Jeder Euro bleibt hier.</h3>
- <p>Der Förderverein ist gemeinnützig. Alles fließt in Projekte für die Kinder der Grundschule Höfingen.</p>
+ <p>Als gemeinnütziger Verein setzen wir alle Einnahmen für Projekte der Kinder ein.</p>
  <div class="fv-impact-grid">
   <article><b>Ausstattung</b><span>Spiele, Bücher und Pausenhof</span></article>
   <article><b>Schuldisco</b><span>Licht, Musik und Getränke</span></article>
@@ -132,9 +136,9 @@
   <article><b>Ideen einbringen</b><p>Du hast eine Idee für die Schule? Schreib uns oder komm zu einer Sitzung – wir freuen uns darauf.</p></article>
  </div>
 </section>
-<section class="fv-people">
+<details class="fv-accordion" id="fv-team"><summary><span class="fv-eyebrow">DIE MENSCHEN DAHINTER</span><strong>Unser Team</strong><span class="fv-accordion-plus" aria-hidden="true">+</span></summary><div class="fv-accordion-content"><section class="fv-people">
  <span class="fv-eyebrow">DIE MENSCHEN DAHINTER</span><h3>Lern uns kennen!</h3>
- <p>Hinter unserem Förderverein stehen viele engagierte Eltern. Hier stellen sich Vorstand und Beisitzer vor, die sich gemeinsam für unsere Grundschule einsetzen.</p>
+ 
  <h4>Der Vorstand</h4>
  <div class="fv-people-grid">
  <article class="fv-person"><img referrerpolicy="no-referrer" loading="lazy" src="https://grundschule-hoefingen.de/wp-content/uploads/portrait-armin-eisenhardt.webp?v=66" alt="Armin Eisenhardt"><b>Armin Eisenhardt</b><span>1. Vorsitzender</span></article>
@@ -151,12 +155,13 @@
  <article class="fv-person"><img referrerpolicy="no-referrer" loading="lazy" src="https://grundschule-hoefingen.de/wp-content/uploads/portrait-robert-lehmann.webp?v=66" alt="Robert Lehmann"><b>Robert Lehmann</b><span>Beisitzer</span></article>
  <article class="fv-person"><img referrerpolicy="no-referrer" loading="lazy" src="https://grundschule-hoefingen.de/wp-content/uploads/portrait-martin-gehrke.webp?v=66" alt="Martin Gehrke"><b>Martin Gehrke</b><span>Beisitzer</span></article>
  </div>
-</section>
+</section></div></details>
 
-<section class="fv-about"><span class="fv-eyebrow">TRANSPARENT & ERREICHBAR</span><h3>Mehr über uns.</h3><p>Der Förderverein wurde 1989 gegründet und ist als gemeinnütziger Verein im Vereinsregister Leonberg eingetragen (VR 605).</p>
- <div class="fv-about-links"><a href="https://grundschule-hoefingen.de/wp-content/uploads/Satzung-Foerderverein.pdf" target="_blank" rel="noopener"><span class="fv-link-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 3h13l6 6v20H7Z" fill="#F6F0E3" stroke="#141414" stroke-width="2"/><path d="M20 3v7h6M11 16h11M11 21h11" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/></svg></span> Unsere Satzung <small>Als PDF lesen <span aria-hidden="true">↗</span></small></a><a href="https://grundschule-hoefingen.de/foerderverein-mitgliedsantrag/" target="_blank" rel="noopener"><span class="fv-link-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 23 22 6q3-3 6 0t0 6L11 29l-7 1Z" fill="#B79CF2" stroke="#141414" stroke-width="2" stroke-linejoin="round"/><path d="m19 9 6 6M5 23l6 6" stroke="#141414" stroke-width="2"/></svg></span> Mitgliedsantrag <small>Online ausfüllen <span aria-hidden="true">↗</span></small></a><a href="mailto:kontakt@foerderverein-hoefingen.de"><span class="fv-link-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" fill="#FFE35C" stroke="#141414" stroke-width="2"/><path d="m4 8 12 10L28 8" fill="none" stroke="#141414" stroke-width="2" stroke-linejoin="round"/></svg></span> Schreib uns <small>kontakt@foerderverein-hoefingen.de</small></a></div>
+<details class="fv-accordion" id="fv-mehr"><summary><span class="fv-eyebrow">TRANSPARENT & ERREICHBAR</span><strong>Mehr über uns</strong><span class="fv-accordion-plus" aria-hidden="true">+</span></summary><div class="fv-accordion-content"><section class="fv-about"><span class="fv-eyebrow">TRANSPARENT & ERREICHBAR</span><h3>Mehr über uns.</h3><p>Gegründet 1989 · Gemeinnützig · Vereinsregister Leonberg VR 605.</p>
+ <div class="fv-about-links"><a href="https://grundschule-hoefingen.de/wp-content/uploads/Satzung-Foerderverein.pdf" target="_blank" rel="noopener"><span class="fv-link-icon"><img src="./assets/ci/stift.svg" alt="" aria-hidden="true"></span> Unsere Satzung <small>Als PDF lesen <span aria-hidden="true">↗</span></small></a><a href="https://grundschule-hoefingen.de/foerderverein-mitgliedsantrag/" target="_blank" rel="noopener"><span class="fv-link-icon"><img src="./assets/ci/herz.svg" alt="" aria-hidden="true"></span> Mitgliedsantrag <small>Online ausfüllen <span aria-hidden="true">↗</span></small></a><a href="mailto:kontakt@foerderverein-hoefingen.de"><span class="fv-link-icon"><img src="./assets/ci/sprechblase.svg" alt="" aria-hidden="true"></span> Schreib uns <small>kontakt@foerderverein-hoefingen.de</small></a></div>
 </section>
-<section class="fv-contact">
+</section></div></details>
+<section class="fv-contact" id="fv-kontakt">
  <span class="fv-eyebrow">FRAGEN? MELDE DICH!</span>
  <h3>Wir freuen uns auf deine Nachricht.</h3>
  <p><a href="mailto:kontakt@foerderverein-hoefingen.de">kontakt@foerderverein-hoefingen.de</a></p>
@@ -204,7 +209,7 @@
 </main>
 <section id="favorites" class="calendar-section favorites-section" hidden><div class="section-head"><div><span class="section-kicker">DEINE MERKLISTE</span><h2>MEINE FAVORITEN</h2></div><button type="button" class="section-link" data-favorites-back>Zurück</button></div><p class="favorites-intro">Hier findest du deine gespeicherten Termine, Nachrichten und Informationen.</p><div class="favorites-filters" role="group" aria-label="Favoriten filtern"><button type="button" class="active" data-fav-filter="all">Alle</button><button type="button" data-fav-filter="event">Termine</button><button type="button" data-fav-filter="news">News</button><button type="button" data-fav-filter="info">Infos</button></div><div id="favorites-list" class="favorites-list"></div></section>
 <nav aria-label="Hauptnavigation"><a class="active" href="#" aria-label="Startseite"><span class="nav-doodle nav-house"><img data-ci-asset="house" alt="" aria-hidden="true"></span><small>Start</small></a><a href="#infos" aria-label="Schulalltag"><span class="nav-doodle nav-bubble"><img data-ci-asset="speechBubble" alt="" aria-hidden="true"></span><small data-i18n="schoolLife">Schulalltag</small></a><a href="#calendar"><span class="nav-doodle nav-calendar"><img data-ci-asset="calendar" alt="" aria-hidden="true"></span><small>Kalender</small></a><a href="#more" aria-label="Mehr"><span class="nav-doodle nav-menu"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 18 Q30 16 52 18 M12 32 Q31 31 52 32 M12 46 Q31 48 52 46" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><path d="m7 11-3-3m51 3 4-3M7 53l-3 3" fill="none" stroke="#F0705A" stroke-width="3" stroke-linecap="round"/></svg></span><small data-i18n="more">Mehr</small></a></nav>
-<footer>Eine mobile Übersicht zur offiziellen <a href="https://grundschule-hoefingen.de/" target="_blank" rel="noopener">Schulhomepage</a>.<br><strong>powered by Förderverein der Grundschule Höfingen e.V.</strong><small class="footer-build">Beta-Version · Build 148</small></footer>
+<footer>Eine mobile Übersicht zur offiziellen <a href="https://grundschule-hoefingen.de/" target="_blank" rel="noopener">Schulhomepage</a>.<br><strong>powered by Förderverein der Grundschule Höfingen e.V.</strong><small class="footer-build">Beta-Version · Build 149</small></footer>
 <div id="google_translate_element" hidden></div>
-<script src="./app.js?v=147"></script><script>if(window.Capacitor?.isNativePlatform?.()){const pushScript=document.createElement("script");pushScript.src="./push.js?v=1";document.body.append(pushScript)}else{const pushButton=document.querySelector("#push-enable");const pushStatus=document.querySelector("#push-status");if(pushButton){pushButton.disabled=true;pushButton.textContent="Nur in der Store-App verfügbar"}if(pushStatus)pushStatus.textContent="Push-Benachrichtigungen sind für die installierte iOS- oder Android-App vorgesehen."}</script>
+<script src="./app.js?v=148"></script><script>if(window.Capacitor?.isNativePlatform?.()){const pushScript=document.createElement("script");pushScript.src="./push.js?v=1";document.body.append(pushScript)}else{const pushButton=document.querySelector("#push-enable");const pushStatus=document.querySelector("#push-status");if(pushButton){pushButton.disabled=true;pushButton.textContent="Nur in der Store-App verfügbar"}if(pushStatus)pushStatus.textContent="Push-Benachrichtigungen sind für die installierte iOS- oder Android-App vorgesehen."}</script>
 </body></html>
