@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "description": "Originale Corporate-Identity-Assets des Fördervereins der Grundschule Höfingen.",
+  "logos": [
+    "assets/ci/logo-signet-standard.svg",
+    "assets/ci/logo-signet-auf-lila.svg",
+    "assets/ci/logo-signet-auf-tanne.svg",
+    "assets/ci/logo-signet-auf-tinte.svg",
+    "assets/ci/signet.svg",
+    "assets/ci/wortmarke-standard.svg",
+    "assets/ci/wortmarke-hell-auf-dunkel.svg"
+  ],
+  "oeFigures": [
+    "assets/ci/oe-aufgeregt.svg",
+    "assets/ci/oe-engel.svg",
+    "assets/ci/oe-freude.svg",
+    "assets/ci/oe-jubel.svg",
+    "assets/ci/oe-rentier.svg",
+    "assets/ci/oe-staunen.svg",
+    "assets/ci/oe-verlegen.svg",
+    "assets/ci/oe-weihnachtsmann.svg",
+    "assets/ci/oe-wichtel.svg"
+  ],
+  "ornaments": [
+    "assets/ci/blume.svg",
+    "assets/ci/funkel.svg",
+    "assets/ci/haus.svg",
+    "assets/ci/herz.svg",
+    "assets/ci/herz-kontur.svg",
+    "assets/ci/kalender.svg",
+    "assets/ci/plus-blase.svg",
+    "assets/ci/schirm.svg",
+    "assets/ci/smiley.svg",
+    "assets/ci/sonne.svg",
+    "assets/ci/sprechblase.svg",
+    "assets/ci/stift.svg",
+    "assets/ci/wolke.svg"
+  ],
+  "favicons": [
+    "favicon.svg",
+    "favicon.ico",
+    "favicon-32.webp",
+    "apple-touch-icon.webp"
+  ],
+  "fonts": [
+    "fonts/HoefingenBubble.woff2",
+    "fonts/HoefingenHand.woff2"
+  ]
+}
