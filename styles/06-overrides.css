@@ -2453,3 +2453,11 @@ header.top>.top-actions>.secure-menu>summary {
 @media(min-width:601px) and (max-width:900px){
   #memory-game .memory-board{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
+
+
+/* Build 129 – Favoriten-Teaser wirklich nur auf der Startseite anzeigen.
+   Die ältere display:block!important-Regel darf das hidden-Attribut
+   bei den anderen Hauptbereichen nicht mehr überschreiben. */
+.home-favorites-strip[hidden] {
+  display:none!important;
+}
