@@ -1,0 +1,1141 @@
+#app-search .search-editable::placeholder {
+  color:#B79CF2!important;
+  opacity:1!important
+}
+#app-search .search-editable::-webkit-search-cancel-button {
+  -webkit-appearance:none!important
+}
+/* microphone control in search field */
+#app-search .search-input-wrap {
+  gap:8px!important
+}
+#app-search .search-mic {
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  flex:0 0 42px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:42px!important;
+  height:42px!important;
+  min-width:42px!important;
+  margin:0!important;
+  padding:8px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#FFE35C!important;
+  color:#141414!important;
+  cursor:pointer!important;
+  touch-action:manipulation!important;
+}
+#app-search .search-mic svg {
+  display:block!important;
+  width:24px!important;
+  height:24px!important
+}
+#app-search .search-mic.is-listening {
+  background:#B79CF2!important;
+  animation:search-mic-pulse 1.2s ease-in-out infinite alternate
+}
+@keyframes search-mic-pulse {
+  from {
+    transform:scale(1)
+  }
+  to {
+    transform:scale(1.08)
+  }
+}
+/* WordPress-native Förderverein content */
+.foerderverein-card>h2,.foerderverein-card>h3 {
+  margin:1.35rem 0 .55rem
+}
+.foerderverein-card>p {
+  line-height:1.55
+}
+.foerderverein-card img {
+  object-fit:contain
+}
+.foerderverein-card a {
+  overflow-wrap:anywhere
+}
+.foerderverein-card .fv-sync-status {
+  font-size:.75rem;
+  opacity:.65;
+  margin-top:1.25rem
+}
+/* WordPress redesign: preserve responsive content blocks and embedded media */
+.foerderverein-card .wpb-content-wrapper,.foerderverein-card .vc_row,.foerderverein-card .vc_column_container,.foerderverein-card .vc_column-inner {
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box
+}
+.foerderverein-card .vc_row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin:0 0 1.2rem
+}
+.foerderverein-card .vc_column_container {
+  flex:1 1 220px;
+  min-width:0
+}
+.foerderverein-card .vc_column-inner {
+  padding:0
+}
+.foerderverein-card figure {
+  margin:0 0 1rem
+}
+.foerderverein-card figcaption {
+  font-size:.85rem;
+  opacity:.8
+}
+.foerderverein-card img {
+  display:block;
+  width:auto;
+  max-width:100%;
+  height:auto;
+  object-fit:contain
+}
+.foerderverein-card iframe {
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  height:auto;
+  border:0;
+  margin:1rem 0
+}
+.foerderverein-card video {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto
+}
+.foerderverein-card .wpb_wrapper>* {
+  max-width:100%
+}
+.foerderverein-card .vc_empty_space {
+  display:none
+}
+.foerderverein-card h1,.foerderverein-card h2,.foerderverein-card h3 {
+  line-height:1.15
+}
+@media(max-width:600px) {
+  .foerderverein-card .vc_row {
+    display:block
+  }
+  .foerderverein-card .vc_column_container {
+    width:100%;
+    margin-bottom:1rem
+  }
+}
+/* Build 53 — dedicated app layout for the redesigned Förderverein page */
+.foerderverein-card.fv-redesign {
+  padding:0!important;
+  background:var(--paper)!important;
+  color:var(--ink);
+  overflow:hidden
+}
+.fv-redesign section {
+  padding:clamp(18px,4vw,30px);
+  margin:0
+}
+.fv-redesign h2,.fv-redesign h3,.fv-redesign h4,.fv-redesign p {
+  margin-top:0
+}
+.fv-redesign h2 {
+  font-size:clamp(1.7rem,5vw,2.6rem);
+  line-height:1.04;
+  max-width:620px
+}
+.fv-redesign h3 {
+  font-size:clamp(1.45rem,4vw,2rem);
+  line-height:1.08;
+  margin:.35rem 0 .65rem
+}
+.fv-redesign h4 {
+  font-size:1.05rem;
+  margin:1.5rem 0 .8rem
+}
+.fv-eyebrow {
+  display:block;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.11em;
+  margin-bottom:.75rem
+}
+.fv-hero {
+  background:#FFE35C;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:20px;
+  align-items:center
+}
+.fv-hero-copy p,.fv-film p,.fv-people>p,.fv-join p,.fv-dates>p,.fv-about>p {
+  line-height:1.55
+}
+.fv-hero-art {
+  width:100%;
+  max-height:180px;
+  object-fit:contain
+}
+.fv-button {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  background:#141414;
+  color:#FFE35C!important;
+  text-decoration:none!important;
+  padding:13px 16px;
+  font-weight:800;
+  font-size:.8rem;
+  margin-top:8px
+}
+.fv-film {
+  display:grid;
+  grid-template-columns:110px 1fr;
+  gap:20px;
+  align-items:center;
+  background:#F0705A
+}
+.fv-film-mascot img {
+  width:100%;
+  max-height:140px;
+  object-fit:contain
+}
+.fv-text-link {
+  color:#141414!important;
+  font-weight:800;
+  text-decoration:underline!important;
+  text-underline-offset:3px
+}
+.fv-people {
+  background:#F6F0E3
+}
+.fv-people-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px
+}
+.fv-person {
+  min-width:0;
+  background:#FBF8F1;
+  padding:0 0 12px;
+  display:flex;
+  flex-direction:column
+}
+.fv-person img {
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+  background:#F6F0E3
+}
+.fv-person b {
+  font-size:.83rem;
+  line-height:1.2;
+  padding:9px 9px 3px
+}
+.fv-person span {
+  font-size:.72rem;
+  line-height:1.25;
+  padding:0 9px;
+  opacity:.78
+}
+.fv-assistants {
+  grid-template-columns:repeat(3,minmax(0,1fr))
+}
+.fv-join {
+  background:#B79CF2;
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr;
+  gap:12px;
+  align-items:stretch
+}
+.fv-stat {
+  background:#FFE35C;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start
+}
+.fv-stat strong {
+  font-size:2.5rem;
+  line-height:1;
+  margin-bottom:8px
+}
+.fv-stat b {
+  font-size:.9rem
+}
+.fv-stat p {
+  font-size:.8rem;
+  line-height:1.45
+}
+.fv-stat-purple {
+  background:#F6F0E3
+}
+.fv-dates {
+  background:#F0705A
+}
+.fv-date-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px
+}
+.fv-date-grid article {
+  background:#F6F0E3;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:5px
+}
+.fv-date-grid time {
+  font-weight:900;
+  font-size:.78rem
+}
+.fv-date-grid b {
+  font-size:.9rem;
+  line-height:1.2
+}
+.fv-date-grid span {
+  font-size:.76rem
+}
+.fv-about {
+  background:#141414;
+  color:#F6F0E3
+}
+.fv-about-links {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px
+}
+.fv-about-links a {
+  background:#FFE35C;
+  color:#141414!important;
+  text-decoration:none!important;
+  padding:12px;
+  font-weight:800;
+  font-size:.82rem;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  overflow-wrap:anywhere
+}
+.fv-about-links small {
+  font-weight:500;
+  font-size:.7rem
+}
+.fv-redesign .fv-sync-status {
+  padding:10px 18px;
+  margin:0;
+  font-size:.7rem;
+  opacity:.65
+}
+@media(max-width:520px) {
+  .fv-hero {
+    grid-template-columns:1fr;
+    gap:8px
+  }
+  .fv-hero-art {
+    max-height:110px;
+    object-position:left center
+  }
+  .fv-film {
+    grid-template-columns:75px 1fr;
+    gap:12px
+  }
+  .fv-people-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .fv-assistants {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .fv-join {
+    grid-template-columns:1fr
+  }
+  .fv-date-grid {
+    grid-template-columns:1fr 1fr
+  }
+  .fv-about-links {
+    grid-template-columns:1fr
+  }
+}
+/* klare Dokument-Icons im Bereich Mehr über uns */
+.fv-about-links a {
+  display:grid;
+  grid-template-columns:30px 1fr;
+  align-items:center;
+  column-gap:12px
+}
+.fv-link-icon {
+  width:30px;
+  height:30px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  grid-row:span 2
+}
+.fv-link-icon svg {
+  width:30px;
+  height:30px;
+  display:block
+}
+.fv-about-links a small {
+  grid-column:2;
+  display:block
+}
+/* Kontrast, Farbakzente und saubere Förderverein-Kacheln */
+.fv-redesign,.fv-redesign.info-card {
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important
+}
+.fv-redesign .fv-join {
+  border:0!important;
+  border-left:0!important;
+  outline:0!important;
+  box-shadow:none!important
+}
+.fv-redesign .fv-stat .fv-button,
+.fv-redesign .fv-stat .fv-button:link,
+.fv-redesign .fv-stat .fv-button:visited {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  background:#141414!important;
+  color:#FFE35C!important;
+  -webkit-text-fill-color:#FFE35C!important;
+  text-decoration:none!important;
+  font-weight:900!important;
+  line-height:1.35!important;
+  min-height:48px;
+  padding:13px 16px!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere
+}
+.fv-redesign .fv-stat .fv-button::after {
+  content:none!important;
+  display:none!important
+}
+.fv-redesign .fv-person {
+  background:#FFE35C
+}
+.fv-redesign .fv-person:nth-child(4n+2) {
+  background:#B79CF2
+}
+.fv-redesign .fv-person:nth-child(4n+3) {
+  background:#F0705A
+}
+.fv-redesign .fv-person:nth-child(4n+4) {
+  background:#FFE35C
+}
+.fv-redesign .fv-person b,.fv-redesign .fv-person span {
+  color:#141414!important
+}
+.fv-redesign .fv-person b {
+  padding:10px 10px 4px;
+  font-size:.88rem
+}
+.fv-redesign .fv-person span {
+  padding:0 10px 12px;
+  font-weight:600;
+  opacity:1
+}
+.fv-redesign .fv-about {
+  background:#141414!important;
+  color:#F6F0E3!important
+}
+.fv-redesign .fv-about h3 {
+  color:#FFE35C!important;
+  -webkit-text-fill-color:#FFE35C!important
+}
+.fv-redesign .fv-about .fv-eyebrow,.fv-redesign .fv-about>p {
+  color:#F6F0E3!important
+}
+.fv-redesign .fv-about-links {
+  grid-template-columns:1fr;
+  gap:10px
+}
+.fv-redesign .fv-about-links a {
+  display:grid!important;
+  grid-template-columns:42px minmax(0,1fr)!important;
+  grid-template-rows:auto auto;
+  align-items:center;
+  column-gap:12px;
+  row-gap:4px;
+  padding:14px!important;
+  min-height:76px;
+  font-size:.95rem;
+  line-height:1.25;
+  overflow-wrap:anywhere
+}
+.fv-redesign .fv-about-links a::after {
+  content:none!important;
+  display:none!important
+}
+.fv-redesign .fv-link-icon {
+  grid-column:1;
+  grid-row:1 / span 2;
+  width:38px;
+  height:38px
+}
+.fv-redesign .fv-link-icon svg {
+  width:38px;
+  height:38px
+}
+.fv-redesign .fv-about-links a small {
+  grid-column:2;
+  grid-row:2;
+  font-size:.8rem;
+  line-height:1.3
+}
+@media(max-width:520px) {
+  .fv-redesign .fv-about-links {
+    grid-template-columns:1fr
+  }
+}
+/* Kalenderimport-Aktionen je Termin */
+.event-calendar-actions {
+  grid-column:2;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+  align-items:flex-start
+}
+.add-calendar-button {
+  cursor:pointer
+}
+.event-calendar-options {
+  padding:7px 0 2px
+}
+.event-calendar-options[hidden] {
+  display:none!important
+}
+.event-calendar-options button,.event-calendar-options a {
+  cursor:pointer
+}
+.agenda-item>div:nth-child(2) {
+  min-width:0
+}
+/* dezente Kalenderaktion ohne Rahmen */
+.event-calendar-actions {
+  grid-column:2;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:7px;
+  align-items:center
+}
+.add-calendar-button {
+  appearance:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  color:#141414!important;
+  padding:3px 0!important;
+  font:600 12px/1.3 Inter,Arial,sans-serif!important;
+  text-align:left;
+  cursor:pointer;
+  text-decoration:underline;
+  text-decoration-color:#B79CF2;
+  text-decoration-thickness:2px;
+  text-underline-offset:3px
+}
+.event-calendar-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  width:100%;
+  padding:2px 0 0
+}
+.event-calendar-options[hidden] {
+  display:none!important
+}
+.event-calendar-options button,.event-calendar-options a {
+  appearance:none!important;
+  display:inline-flex;
+  align-items:center;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:rgba(246, 240, 227, .72)!important;
+  color:#141414!important;
+  text-decoration:none;
+  padding:5px 8px!important;
+  font:500 11px/1.25 Inter,Arial,sans-serif!important;
+  cursor:pointer
+}
+.event-calendar-options button:focus-visible,.event-calendar-options a:focus-visible,.add-calendar-button:focus-visible {
+  outline:2px solid #141414!important;
+  outline-offset:2px
+}
+/* persönliche Favoriten */
+.favorite-toggle {
+  border:0;
+  background:transparent;
+  color:#141414;
+  font-size:23px;
+  line-height:1;
+  padding:2px 5px;
+  cursor:pointer;
+  flex:none
+}
+.favorite-toggle.is-favorite {
+  color:#F0705A
+}
+.favorite-toggle:focus-visible {
+  outline-offset:2px
+}
+.favorites-filters {
+  margin:14px 0
+}
+.favorites-filters button {
+  color:#141414;
+  font:600 12px Inter,Arial,sans-serif
+}
+.favorites-filters button.active {
+  background:#FFE35C
+}
+.favorites-list {
+  gap:9px
+}
+.favorite-card {
+  position:relative;
+  border-left:5px solid #B79CF2;
+  color:#141414
+}
+.favorite-card:nth-child(3n+2) {
+  border-left-color:#FFE35C
+}
+.favorite-card:nth-child(3n) {
+  border-left-color:#F0705A
+}
+.favorite-kind {
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.08em;
+  grid-column:1
+}
+.favorite-card>b,.favorite-card>small {
+  grid-column:1
+}
+.favorite-card>small {
+  font-size:12px
+}
+.favorite-card>.favorite-toggle {
+  align-self:center
+}
+.favorites-empty,.favorites-intro {
+  font-size:14px;
+  line-height:1.5
+}
+/* Favoriten-Sterne und Merkliste */
+.favorite-toggle {
+  border:0;
+  background:transparent;
+  color:#141414;
+  font-size:23px;
+  line-height:1;
+  padding:3px 6px;
+  cursor:pointer
+}
+.favorite-toggle.is-favorite {
+  color:#B79CF2
+}
+.news-feed article {
+  position:relative
+}
+.news-feed article>.favorite-toggle {
+  position:absolute;
+  right:10px;
+  top:10px;
+  z-index:2;
+  background:#F6F0E3
+}
+.info-tile {
+  position:relative
+}
+.info-tile>.favorite-toggle {
+  position:absolute;
+  right:8px;
+  top:8px;
+  z-index:2;
+  background:#F6F0E3
+}
+.agenda-item {
+  position:relative
+}
+.agenda-item>.favorite-toggle {
+  align-self:start
+}
+.favorites-filters {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:14px 0
+}
+.favorites-filters button {
+  border:1px solid var(--ink);
+  background:transparent;
+  padding:7px 12px;
+  font:600 12px Inter
+}
+.favorites-filters button.active {
+  background:var(--yellow)
+}
+.favorites-list {
+  display:grid;
+  gap:9px
+}
+.favorite-card {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:5px 10px;
+  align-items:center;
+  padding:13px;
+  background:var(--paper);
+  border-bottom:2px solid var(--ink)
+}
+.favorite-card .favorite-kind {
+  grid-column:1/-1;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.08em
+}
+.favorite-card b {
+  font-size:15px
+}
+.favorite-card small {
+  grid-column:1;
+  font-size:12px;
+  color:#11705F
+}
+.favorite-card .favorite-toggle {
+  grid-column:2;
+  grid-row:2
+}
+.favorite-open {
+  grid-column:1/-1;
+  justify-self:start;
+  border:0;
+  background:var(--yellow);
+  padding:7px 12px;
+  font:600 12px Inter
+}
+.favorites-empty {
+  padding:18px 0;
+  font-size:14px
+}
+/* dezente, zeilenstabile Favoritensteuerung */
+.favorite-toggle {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:30px!important;
+  height:30px!important;
+  min-width:30px!important;
+  flex:0 0 30px!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#11705F!important;
+  font-size:17px!important;
+  line-height:1!important;
+  vertical-align:middle;
+  white-space:nowrap;
+  box-shadow:none!important;
+}
+.favorite-toggle.is-favorite {
+  color:#B79CF2!important
+}
+.favorite-toggle:focus-visible {
+  outline:2px solid var(--ink)!important;
+  outline-offset:2px
+}
+.news-feed article>.favorite-toggle,.info-tile>.favorite-toggle {
+  position:absolute!important;
+  z-index:3;
+}
+.agenda-item>.favorite-toggle {
+  margin-left:auto!important;
+  align-self:center!important
+}
+.favorite-card>.favorite-toggle {
+  grid-column:2;
+  grid-row:1 / span 3;
+  align-self:center
+}
+.schedule-grade-title {
+  min-width:0
+}
+.schedule-grade-title .favorite-toggle {
+  margin-left:auto!important
+}
+.schedule-grade-title .favorite-toggle::after {
+  content:none
+}
+.schedule-grade-title {
+  padding-right:2px
+}
+/* Favoriten kompakt halten und Kalender-Duplikat vermeiden */
+.favorite-toggle {
+  width:20px!important;
+  height:22px!important;
+  min-width:20px!important;
+  flex:0 0 20px!important;
+  font-size:13px!important;
+  padding:0!important;
+  line-height:1!important;
+}
+.news-feed article>.favorite-toggle,.info-tile>.favorite-toggle {
+  width:20px!important;
+  height:22px!important;
+  min-width:20px!important;
+  right:6px!important;
+  top:6px!important;
+  background:transparent!important;
+}
+.agenda-item>.favorite-toggle {
+  position:absolute!important;
+  right:4px!important;
+  top:5px!important;
+  width:18px!important;
+  height:20px!important;
+  min-width:18px!important;
+  margin:0!important;
+  align-self:auto!important;
+}
+.agenda-item {
+  padding-right:24px
+}
+.schedule-grade-title {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0
+}
+.schedule-grade-title .schedule-grade-favorite {
+  margin-left:auto!important;
+  width:20px!important;
+  height:22px!important;
+  min-width:20px!important;
+  flex:0 0 20px!important;
+}
+.favorite-card .favorite-toggle {
+  width:24px!important;
+  height:24px!important;
+  min-width:24px!important;
+  font-size:15px!important
+}
+/* Push-Einstellungen */
+.push-setting #push-enable {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:10px 14px;
+  border:0;
+  border-radius:0;
+  background:#FFE35C;
+  color:#141414;
+  font:600 14px Inter, sans-serif;
+  cursor:pointer
+}
+.push-setting #push-enable:disabled {
+  opacity:.55;
+  cursor:default
+}
+.push-setting #push-status {
+  display:block;
+  margin-top:8px;
+  line-height:1.45;
+  color:#11705F
+}
+.push-setting #push-status[data-state="success"] {
+  color:#11705F
+}
+.push-setting #push-status[data-state="warning"],.push-setting #push-status[data-state="error"] {
+  color:#F0705A
+}
+/* Build 70 — evenly distribute the three header action icons */
+header.top>.top-actions {
+  display:grid!important;
+  grid-template-columns:repeat(3,42px)!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:0!important;
+  width:150px!important;
+  min-width:150px!important;
+  max-width:150px!important;
+  flex:0 0 150px!important;
+  margin:0!important;
+  padding:0!important;
+}
+header.top>.top-actions>.secure-menu,
+header.top>.top-actions>button {
+  width:42px!important;
+  min-width:42px!important;
+  max-width:42px!important;
+  height:42px!important;
+  min-height:42px!important;
+  flex:0 0 42px!important;
+}
+header.top>.top-actions>.secure-menu>summary {
+  width:42px!important;
+  min-width:42px!important;
+  height:42px!important;
+}
+@media(max-width:600px) {
+  header.top>.top-actions {
+    width:144px!important;
+    min-width:144px!important;
+    max-width:144px!important;
+    flex-basis:144px!important;
+    grid-template-columns:repeat(3,40px)!important
+  }
+  header.top>.top-actions>.secure-menu,header.top>.top-actions>button {
+    width:40px!important;
+    min-width:40px!important;
+    max-width:40px!important;
+    height:40px!important;
+    min-height:40px!important;
+    flex-basis:40px!important
+  }
+  header.top>.top-actions>.secure-menu>summary {
+    width:40px!important;
+    min-width:40px!important;
+    height:40px!important
+  }
+}
+
+
+/* CI-Hero: Papierkarte auf Fliedergrund */
+.welcome{
+  display:block!important;
+  position:relative;
+  margin:18px 16px 28px!important;
+  padding:0!important;
+  min-height:clamp(280px,38vw,440px);
+  background:#B79CF2!important;
+  border:0!important;
+  border-radius:0!important;
+  overflow:hidden;
+}
+.welcome-frame{
+  position:relative;
+  min-height:inherit;
+  margin:18px 18px 24px;
+  padding:clamp(34px,6vw,72px) 24px 42px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(14px,2.4vw,25px);
+  background:#F6F0E3;
+  border:5px solid #141414;
+  border-radius:26px 26px 26px 26px;
+  box-shadow:8px 10px 0 #141414;
+  text-align:center;
+}
+.welcome-logo{display:block;width:min(66%,430px);max-height:120px;object-fit:contain}
+.welcome-headline{
+  margin:0!important;
+  color:#141414!important;
+  font-family:"Hoefingen Bubble",sans-serif!important;
+  font-size:clamp(34px,6vw,68px)!important;
+  font-weight:400!important;
+  line-height:1.05!important;
+  letter-spacing:.01em;
+  text-transform:uppercase;
+  text-shadow:3px 4px 0 #FFE35C;
+}
+.welcome-subline{
+  margin:0!important;
+  color:#141414!important;
+  font-family:"Hoefingen Hand",sans-serif!important;
+  font-size:clamp(20px,3vw,30px)!important;
+  line-height:1.15!important;
+}
+.welcome-sun,.welcome-heart{position:absolute;width:72px;height:72px;display:grid;place-items:center;pointer-events:none;font-family:"Hoefingen Hand",sans-serif;font-size:66px;line-height:1;color:#141414;text-shadow:3px 3px 0 #FFE35C}
+.welcome-sun{right:12px;top:-18px}
+.welcome-heart{left:-12px;bottom:-14px}
+@media(max-width:600px){
+ .welcome{margin:12px 10px 22px!important;min-height:260px}
+ .welcome-frame{margin:12px 12px 18px;padding:38px 16px 30px;border-width:4px;border-radius:20px;box-shadow:6px 7px 0 #141414}
+ .welcome-logo{width:min(82%,340px);max-height:88px}
+ .welcome-sun,.welcome-heart{width:54px;height:54px}
+}
+
+
+/* Tatsächlich sichtbarer Startseiten-Hero nach Förderverein-CI */
+.fv-redesign .fv-ci-hero{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(12px,2.4vw,22px);
+  min-height:260px;
+  padding:clamp(28px,6vw,54px) 24px;
+  margin:0;
+  overflow:hidden;
+  background:#B79CF2;
+  border:0;
+  text-align:center;
+}
+.fv-ci-logo{display:block;width:min(68%,390px);max-height:105px;object-fit:contain}
+.fv-ci-hero h2{
+  margin:0!important;
+  color:#141414!important;
+  font-family:"Hoefingen Bubble",sans-serif!important;
+  font-size:clamp(34px,6vw,62px)!important;
+  font-weight:400!important;
+  line-height:1.04!important;
+  text-transform:uppercase;
+  text-shadow:3px 4px 0 #FFE35C;
+}
+.fv-redesign .fv-ci-hero p{
+  margin:0;
+  color:#141414;
+  font-family:"Hoefingen Hand",sans-serif;
+  font-size:clamp(20px,3vw,28px);
+  line-height:1.2;
+}
+.fv-ci-sun,.fv-ci-heart{position:absolute;color:#141414;font-family:"Hoefingen Hand",sans-serif;font-size:58px;line-height:1;pointer-events:none}
+.fv-ci-sun{right:18px;top:8px;text-shadow:3px 3px 0 #FFE35C}
+.fv-ci-heart{left:16px;bottom:2px;color:#F0705A;text-shadow:2px 2px 0 #141414}
+@media(max-width:600px){
+ .fv-redesign .fv-ci-hero{min-height:220px;padding:32px 16px}
+ .fv-ci-logo{width:min(82%,320px);max-height:82px}
+ .fv-ci-sun,.fv-ci-heart{font-size:42px}
+}
+
+
+/* Build 80: alte, per !important erzwungene Pflicht/Spaß-Pseudografik abschalten */
+main .welcome{
+  aspect-ratio:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  display:block!important;
+  overflow:visible!important;
+  background:#B79CF2!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+main .welcome:before,
+main .welcome:after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+main .welcome .welcome-frame{
+  display:flex!important;
+  min-height:260px!important;
+  height:auto!important;
+}
+
+
+/* Build 81 – CI-Korrektur: keine Emoji-Ersatzgrafiken oder Schatten */
+.welcome-frame{
+  border:5px solid #141414!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+  background:#F6F0E3!important;
+}
+.welcome-sun,.welcome-heart{display:none!important}
+.welcome-headline{
+  font-family:"Hoefingen Bubble",sans-serif!important;
+  color:#141414!important;
+  text-shadow:4px 4px 0 #FFE35C!important;
+  letter-spacing:0!important;
+}
+.welcome-subline{
+  font-family:"Hoefingen Hand",sans-serif!important;
+  color:#141414!important;
+}
+@media(max-width:600px){
+ .welcome-frame{border-radius:10px!important;box-shadow:none!important}
+}
+
+
+/* Build 84: h1-Regel mit höherer Spezifität überschreibt die Bubble-Schrift nicht mehr */
+main .welcome h1.welcome-headline{
+  font-family:"Hoefingen Bubble",sans-serif!important;
+  font-style:normal!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+}
+
+
+/* Build 85 – Nachrichten-Fließtext konsequent in der CI-Schrift Inter */
+.news-feed article,
+.news-feed article .news-content,
+.news-feed article p,
+.news-feed article .meta,
+.news-feed article .meta time,
+.news-feed article .meta span,
+.news-feed article a,
+.news-feed article .news-state{
+  font-family:Inter,Arial,sans-serif!important;
+}
+.news-feed article h3,
+.news-feed article .news-content h3{
+  font-family:'Hoefingen Bubble',sans-serif!important;
+}
+
+
+/* Build 86 – Original-CI-Icons aus den Uploads */
+.nav-doodle img{display:block;width:100%;height:100%;object-fit:contain}
+.nav-house img,.nav-calendar img,.nav-bubble img{width:100%;height:100%}
+
+.care-icon img{display:block;width:100%;height:100%;object-fit:contain}
+
+.tile-icon img,.agenda-doodle img{display:block;width:100%;height:100%;object-fit:contain}
+
+.tile-icon img{display:block;width:100%;height:100%;object-fit:contain}
+
+
+
+/* CI-Typografie – zentrale, einzige Zuordnung
+   Headlines: Höfingen Bubble (Versalien)
+   Unterzeilen / kurze Informationen: Höfingen Hand
+   Fließtext / UI / Links / Disclaimer: Inter */
+:root{
+  --font-display:"Hoefingen Bubble",sans-serif;
+  --font-subline:"Hoefingen Hand",sans-serif;
+  --font-body:"Inter",Arial,sans-serif;
+}
+body{
+  font-family:var(--font-body);
+}
+body :where(p,li,dd,dt,label,input,textarea,select,button,a,small,time,
+  .news-content,.news-detail-content,.info-copy,.disclaimer,.translation-note,
+  .info-note,.source-sync-status,.fv-sync-status){
+  font-family:var(--font-body);
+}
+:where(h1,h2,h3,h4,h5,h6,
+  .welcome-headline,.news-detail-title,.info-detail-title,.tile-title,
+  .agenda-heading,.settings-card h3,.info-card h3,.care-feature h3,
+  .care-contact h3,.care-hours h3,.care-holiday h3,.fv-about h3,.fv-content h3,
+  .news-feed article h3,.news-detail-content h2,.news-detail-content h3,
+  .news-detail-content h4,.schedule-source-content>h2,
+  .schedule-source-content>h3,.schedule-source-content>h4,
+  .schedule-source-content>h5){
+  font-family:var(--font-display);
+  text-transform:uppercase;
+}
+:where(.welcome-subline,.dashboard-subtitle,.section-kicker,.fv-eyebrow,
+  .care-lead,.schedule-intro,.favorites-intro,.day-card-note,
+  .period-block small,.care-time,.care-time-list,.care-time-list b,
+  .care-time-list small,.document-item summary,
+  .settings-card .setting-group>b){
+  font-family:var(--font-subline);
+}
+
