@@ -7075,3 +7075,20 @@ main .welcome h1.welcome-headline{
   font-weight:400!important;
   letter-spacing:0!important;
 }
+
+
+/* Build 85 – Nachrichten-Fließtext konsequent in der CI-Schrift Inter */
+.news-feed article,
+.news-feed article .news-content,
+.news-feed article p,
+.news-feed article .meta,
+.news-feed article .meta time,
+.news-feed article .meta span,
+.news-feed article a,
+.news-feed article .news-state{
+  font-family:Inter,Arial,sans-serif!important;
+}
+.news-feed article h3,
+.news-feed article .news-content h3{
+  font-family:Fredoka,Inter,sans-serif!important;
+}
