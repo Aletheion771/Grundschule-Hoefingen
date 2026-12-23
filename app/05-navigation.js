@@ -21,3 +21,9 @@ document.querySelectorAll('a[href="#calendar"]').forEach(a=>a.addEventListener('
 document.querySelector('nav a[href="#"]').addEventListener('click',e=>{e.preventDefault();closeNewsDetail(false);showHomeContent(true);closeCalendar();closeInfoViews();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'));window.scrollTo({top:0,behavior:'smooth'})});
 
 
+
+/* Schnellzugriffe der Startseite */
+document.querySelectorAll('[data-home-info]').forEach(button=>{
+ button.addEventListener('click',()=>{const id=button.dataset.homeInfo;const titles={krankmeldung:'Krankmeldung & Beurlaubung','betreuung-info':'Schulkindbetreuung','formulare-info':'Formulare'};openInfoDetail(id,titles[id]||'Schulinformation')});
+});
+document.querySelectorAll('[data-home-calendar]').forEach(button=>button.addEventListener('click',openCalendar));
