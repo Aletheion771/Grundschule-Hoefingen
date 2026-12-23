@@ -2758,3 +2758,32 @@ body.pacman-open #pacman-game #pacman-speed{
  border-radius:8px!important;background:#FFF9EC!important;color:#292536!important;
  font-size:12px!important;font-weight:700!important;
 }
+
+/* Build 149 · Förderverein: kompakte Navigation und originale CI-Bildzeichen */
+.fv-redesign .fv-ci-hero{gap:12px;min-height:320px}
+.fv-ci-hero h2{text-shadow:none!important}
+.fv-ci-hero p{max-width:34em}
+.fv-ci-sun,.fv-ci-heart{display:none!important}
+.fv-section-nav{position:relative;z-index:5;margin:0 0 24px;padding:12px 0;border-bottom:2px solid #141414}
+.fv-menu-toggle{display:flex;align-items:center;gap:12px;padding:9px 12px;background:#FFE35C;color:#141414;border:0;border-radius:0;font:800 14px/1 Inter,sans-serif;text-transform:uppercase;cursor:pointer}
+.fv-burger-lines{display:flex;width:23px;flex-direction:column;gap:5px}
+.fv-burger-lines i{display:block;width:23px;height:3px;background:#141414}
+.fv-menu-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:8px;border-top:1px solid #141414}
+.fv-menu-links[hidden]{display:none!important}
+.fv-menu-links a{padding:12px 8px;color:#141414;text-decoration:none;font-weight:700;border-bottom:1px solid #141414}
+.fv-menu-links a:focus-visible,.fv-menu-toggle:focus-visible{outline:3px solid #F0705A;outline-offset:3px}
+.fv-redesign .fv-join{margin-top:0}
+.fv-accordion{margin:28px 0;border-top:2px solid #141414;border-bottom:1px solid #141414}
+.fv-accordion>summary{display:flex;align-items:center;gap:12px;padding:16px 2px;list-style:none;cursor:pointer}
+.fv-accordion>summary::-webkit-details-marker{display:none}
+.fv-accordion>summary strong{font:400 clamp(22px,4vw,30px)/1.1 "Hoefingen Bubble",sans-serif;text-transform:uppercase}
+.fv-accordion>summary .fv-eyebrow{margin-right:auto}
+.fv-accordion-plus{font:400 28px/1 "Hoefingen Hand",sans-serif}
+.fv-accordion[open] .fv-accordion-plus{transform:rotate(45deg)}
+.fv-accordion-content{padding:0 0 18px}
+.fv-redesign .fv-about-links a{border-radius:0!important}
+.fv-redesign .fv-link-icon{border-radius:0!important;background:transparent!important}
+.fv-redesign .fv-link-icon img{display:block;width:34px;height:34px;object-fit:contain}
+.fv-impact-grid article,.fv-participate-grid article{border-color:#141414}
+.fv-homepage-link{border-radius:0!important}
+@media(max-width:600px){.fv-redesign .fv-ci-hero{min-height:270px}.fv-section-nav{margin-bottom:18px}.fv-menu-links{grid-template-columns:1fr}.fv-accordion>summary{flex-wrap:wrap}.fv-accordion>summary .fv-eyebrow{flex-basis:100%}}
