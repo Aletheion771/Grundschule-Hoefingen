@@ -2630,3 +2630,11 @@ body #memory-game.memory-section[hidden]{
   .all-news-view .news-feed article.featured{grid-column:auto;display:flex}
   .all-news-view .news-feed article.featured .news-image{height:170px;min-height:0}
 }
+
+
+/* Build 136 – Favoriten-Überschrift wie „Die nächsten Termine“ */
+.home-favorites-copy strong {
+  font:400 clamp(23px,4vw,31px)/1.08 "Hoefingen Bubble",sans-serif!important;
+  text-transform:uppercase!important;
+  letter-spacing:0!important;
+}
