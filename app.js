@@ -202,19 +202,23 @@ async function openNewsDetail(post,fromAllNews=false){
   const alreadyInBody=imageUrl&&[...body.querySelectorAll('img')].some(img=>img.src===imageUrl||img.getAttribute('src')===imageUrl);
   if(imageUrl&&!alreadyInBody){const img=document.createElement('img');img.className='article-featured-image';img.src=imageUrl;img.alt=plain(media?.alt_text)||title;img.loading='eager';img.decoding='async';newsDetailContent.append(img)}
   newsDetailContent.append(body);
- }catch(error){newsDetailContent.innerHTML='<p class="article-loading">Der vollständige Beitrag konnte gerade nicht geladen werden. Bitte versuchen Sie es später erneut.</p>'}
+ }catch(error){
+  newsDetailContent.innerHTML='<p class="article-loading">Der vollständige Beitrag konnte gerade nicht geladen werden. Bitte versuchen Sie es später erneut.</p>';
+ }
 }
 function closeNewsDetail(restoreHome=true){
  if(newsDetailView)newsDetailView.hidden=true;
  if(restoreHome&&newsReturnView==='all'&&allNewsView){showHomeContent(false);allNewsView.hidden=false}
  else if(restoreHome){closeAllNews();showHomeContent(true)}
- newsReturnView='home';window.scrollTo({top:0,behavior:'smooth'});
+ newsReturnView='home';
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 function closeAllNews(){if(allNewsView)allNewsView.hidden=true}
 function openAllNews(){
  if(!allNewsView)return;
  closeNewsDetail(false);showHomeContent(false);closeCalendar();closeMore();closeInfoViews();
- allNewsView.hidden=false;document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+ allNewsView.hidden=false;
+ document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelector('#news-back')?.addEventListener('click',()=>closeNewsDetail(true));
@@ -224,7 +228,8 @@ function createNewsCard(p,index,fromAllNews){
  const title=plain(p.title?.rendered),excerpt=plain(p.excerpt?.rendered),event=eventDate(title),past=Boolean(event&&event<new Date());
  const published=new Date(p.date),ageDays=(Date.now()-published.getTime())/86400000,isNew=ageDays>=0&&ageDays<=14;
  const card=document.createElement('article'),meta=document.createElement('div'),content=document.createElement('div'),h=document.createElement('h3'),x=document.createElement('p'),link=document.createElement('button');
- card.dataset.postId=String(p.id);const media=p._appMedia||null,sizes=media?.media_details?.sizes||{},imageUrl=sizes.medium_large?.source_url||sizes.large?.source_url||sizes.full?.source_url||media?.source_url;
+ card.dataset.postId=String(p.id);
+ const media=p._appMedia||null,sizes=media?.media_details?.sizes||{},imageUrl=sizes.medium_large?.source_url||sizes.large?.source_url||sizes.full?.source_url||media?.source_url;
  card.append(favoriteButton({type:'news',id:p.id,title,subtitle:date(p.date)}));
  if(index===0)card.classList.add('featured');if(past)card.classList.add('past');
  meta.className='meta';meta.textContent=date(p.date);
@@ -233,22 +238,28 @@ function createNewsCard(p,index,fromAllNews){
  if(imageUrl){const image=document.createElement('img');image.className='news-image';image.src=imageUrl;image.alt=plain(media?.alt_text)||title;image.loading=index<2?'eager':'lazy';image.decoding='async';image.addEventListener('error',()=>image.remove(),{once:true});card.append(image)}
  content.className='news-content';h.textContent=title;x.textContent=excerpt;
  link.type='button';link.className='news-open';link.setAttribute('aria-label','Beitrag vollständig lesen');link.innerHTML='<span>Beitrag vollständig lesen</span><svg class="news-open-arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 24 Q10 18 17 12 L23 7 M13 7 L24 6 L24 17" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10l-2-3 M8 6L7 2" fill="none" stroke="#F1705A" stroke-width="2.2" stroke-linecap="round"/></svg>';
- link.addEventListener('click',()=>openNewsDetail(p,fromAllNews));content.append(meta,h,x,link);card.append(content);return card;
+ link.addEventListener('click',()=>openNewsDetail(p,fromAllNews));
+ content.append(meta,h,x,link);card.append(content);return card;
 }
 async function loadNews(force=false){
  status.hidden=false;status.textContent='Neuigkeiten werden geladen …';
  if(allNewsStatus){allNewsStatus.hidden=false;allNewsStatus.textContent='Meldungen werden geladen …'}
  try{
-  const feed=await getSchoolJson(appFeedUrl,'app-feed',force),posts=feed?.posts;
+  const feed=await getSchoolJson(appFeedUrl,'app-feed',force);const posts=feed?.posts;
   if(!Array.isArray(posts)||!posts.length)throw Error('Keine Beiträge im App-Feed');
   posts.sort((a,b)=>new Date(b.date)-new Date(a.date));
-  const mediaResults=posts.map(p=>p._embedded?.['wp:featuredmedia']?.[0]||null);posts.forEach((p,i)=>{p._appMedia=mediaResults[i]});
-  list.replaceChildren();allNewsList?.replaceChildren();list.append(createNewsCard(posts[0],0,false));
-  posts.forEach((p,i)=>allNewsList?.append(createNewsCard(p,i,true)));
+  // Homepage: exactly the newest post. The separate archive receives the full feed.
+  const mediaResults=posts.map(p=>p._embedded?.['wp:featuredmedia']?.[0]||null);
+  posts.forEach((p,index)=>{p._appMedia=mediaResults[index]});
+  list.replaceChildren();allNewsList?.replaceChildren();
+  list.append(createNewsCard(posts[0],0,false));
+  posts.forEach((p,index)=>allNewsList?.append(createNewsCard(p,index,true)));
   status.hidden=true;if(allNewsStatus)allNewsStatus.hidden=true;
  }catch(e){
   const message=navigator.onLine?'Nachrichten konnten gerade nicht automatisch geladen werden.':'Keine Internetverbindung – die Neuigkeiten können gerade nicht geladen werden.';
-  status.textContent=message;list.replaceChildren();if(allNewsStatus){allNewsStatus.textContent=message;allNewsStatus.hidden=false}allNewsList?.replaceChildren();
+  status.textContent=message;list.replaceChildren();
+  if(allNewsStatus){allNewsStatus.textContent=message;allNewsStatus.hidden=false}
+  allNewsList?.replaceChildren();
  }
 }
 document.querySelector('#refresh').addEventListener('click',()=>{loadNews(true);loadSchoolCalendar(true)});loadNews();
@@ -429,7 +440,7 @@ loadSchoolCalendar();
  * 5. Ansichten und Hauptnavigation
  * ========================================================== */
 const welcomeSection=document.querySelector('.welcome'),newsSection=document.querySelector('#news'),homeDashboard=document.querySelector('#home-dashboard');
-function showHomeContent(show){if(welcomeSection)welcomeSection.hidden=!show;if(newsSection)newsSection.hidden=!show;if(homeDashboard)homeDashboard.hidden=!show;const homeFavoritesStrip=document.querySelector('.home-favorites-strip');if(homeFavoritesStrip)homeFavoritesStrip.hidden=!show;if(show)closeAllNews()}
+function showHomeContent(show){if(welcomeSection)welcomeSection.hidden=!show;if(newsSection)newsSection.hidden=!show;if(homeDashboard)homeDashboard.hidden=!show;if(show)closeAllNews()}
 const infoDashboard=document.querySelector('#info-dashboard'),infoDetailView=document.querySelector('#info-detail-view'),infoDetailContent=document.querySelector('#info-detail-content');
 function closeInfoViews(){const current=infoDetailContent?.querySelector('.info-section-item');if(current){current.open=false;document.querySelector('#info-details-source').append(current)}if(infoDashboard)infoDashboard.hidden=true;if(infoDetailView)infoDetailView.hidden=true}
 function openInfoDashboard(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeMore();closeInfoViews();infoDashboard.hidden=false;ensureSchoolInfoLoaded();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#infos'));requestAnimationFrame(()=>infoDashboard.scrollIntoView({behavior:'smooth',block:'start'}))}
@@ -454,6 +465,8 @@ document.querySelectorAll('[data-home-info]').forEach(button=>{
  button.addEventListener('click',()=>{const id=button.dataset.homeInfo;const titles={krankmeldung:'Krankmeldung & Beurlaubung','betreuung-info':'Schulkindbetreuung','formulare-info':'Formulare'};openInfoDetail(id,titles[id]||'Schulinformation')});
 });
 document.querySelectorAll('[data-home-calendar]').forEach(button=>button.addEventListener('click',openCalendar));
+
+// Die Meldungsübersicht ist eine eigenständige Ansicht und wird beim Wechsel der Hauptnavigation geschlossen.
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',closeAllNews));
 /* ==========================================================
  * 6. Mehr-Bereich, Übersetzungen und Erscheinungsbild
@@ -863,6 +876,13 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
     ['sprechblase','Sprechblase','sprechblase.svg','ornament'],
     ['stift','Stift','stift.svg','ornament'],
     ['wolke','Wolke','wolke.svg','ornament'],
+    ['logo-signet-standard','Logo-Signet','logo-signet-standard.svg','logo'],
+    ['logo-signet-auf-lila','Logo auf Lila','logo-signet-auf-lila.svg','logo'],
+    ['logo-signet-auf-tanne','Logo auf Tanne','logo-signet-auf-tanne.svg','logo'],
+    ['logo-signet-auf-tinte','Logo auf Tinte','logo-signet-auf-tinte.svg','logo'],
+    ['wortmarke-standard','Wortmarke','wortmarke-standard.svg','logo'],
+    ['wortmarke-hell-auf-dunkel','Wortmarke hell','wortmarke-hell-auf-dunkel.svg','logo'],
+    ['signet','Signet','signet.svg','logo']
   ];
   const delays={easy:1400,medium:950,hard:550};
   const difficultyNames={easy:'Leicht',medium:'Mittel',hard:'Knifflig'};
@@ -880,12 +900,10 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   function flip(card){if(locked||finished||card.classList.contains('is-open')||card.classList.contains('is-matched'))return;startClock();card.classList.add('is-open');card.setAttribute('aria-label',card.querySelector('.memory-card-front img').alt);opened.push(card);if(opened.length!==2)return;moves++;movesNode.textContent=String(moves);const [first,second]=opened;if(first.dataset.key===second.dataset.key){first.classList.add('is-matched');second.classList.add('is-matched');first.disabled=true;second.disabled=true;matched++;opened=[];statusNode.textContent='Paar gefunden! Weiter so!';if(matched===Number(pairSelect.value))win()}else{locked=true;statusNode.textContent='Fast! Versuch es noch einmal.';window.setTimeout(()=>{opened.forEach(item=>{item.classList.remove('is-open');item.setAttribute('aria-label','Verdeckte Memory-Karte')});opened=[];locked=false},delays[difficultySelect.value])}}
   function celebrate(){const layer=section.querySelector('#memory-confetti');layer.replaceChildren();const colors=['#F0705A','#FFE35C','#B79CF2','#11705F','#F6F0E3'];for(let i=0;i<64;i++){const piece=document.createElement('i');piece.style.left=Math.random()*100+'%';piece.style.background=colors[i%colors.length];piece.style.setProperty('--fall',(.9+Math.random()*1.7)+'s');piece.style.setProperty('--drift',(Math.random()*180-90)+'px');piece.style.animationDelay=(Math.random()*.55)+'s';layer.append(piece)}layer.hidden=false;window.setTimeout(()=>{layer.hidden=true;layer.replaceChildren()},3600)}
   function win(){finished=true;stopTimer();timeNode.textContent=formatTime(seconds);const key=highscoreKey(),best=readBest();const record=!best||moves<best.moves||(moves===best.moves&&seconds<best.seconds);if(record){try{localStorage.setItem(key,JSON.stringify({moves,seconds}))}catch{}statusNode.textContent='Geschafft! Das ist dein neuer persönlicher Rekord!'}else statusNode.textContent='Geschafft! Alle Paare gefunden – prima gespielt!';renderBest();celebrate()}
-  startButton.addEventListener('click',startGame);restartButton.addEventListener('click',startGame);backButton.addEventListener('click',()=>{stopTimer();section.hidden=true;document.body.classList.remove('memory-open');openMore()});
+  startButton.addEventListener('click',startGame);restartButton.addEventListener('click',startGame);backButton.addEventListener('click',()=>{stopTimer();section.hidden=true;openMore()});
   pairSelect.addEventListener('change',renderBest);difficultySelect.addEventListener('change',renderBest);
   renderBest();
-  window.closeMemoryGame=function(){stopTimer();section.hidden=true;document.body.classList.remove('memory-open')};
-  document.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>window.closeMemoryGame()));
-  window.openMemoryGame=function(){document.body.classList.add('memory-open');showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();closeMore();section.hidden=false;config.hidden=false;playPanel.hidden=true;restartButton.hidden=true;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));renderBest();requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}))};
+  window.openMemoryGame=function(){showHomeContent(false);closeNewsDetail(false);closeCalendar();closeInfoViews();closeMore();section.hidden=false;config.hidden=false;playPanel.hidden=true;restartButton.hidden=true;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#more'));renderBest();requestAnimationFrame(()=>section.scrollIntoView({behavior:'smooth',block:'start'}))};
   document.querySelector('[data-open-memory]')?.addEventListener('click',event=>{event.preventDefault();window.openMemoryGame()});
 })();
 /* Ö-Pacman – eigenständiges Spiel, Soft-CI, Original-Assets */
@@ -897,7 +915,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
  const rows=['###############','#.............#','#.###.###.###.#','#o#...#...#...#','#.#.#.#.#.#.#.#','#...#...#...#.#','###.###.###.###','#...#...#...#.#','#.#.#.#.#.#.#.#','#...#...#...#o#','#.###.###.###.#','#.............#','###############'];
  const cols=15,rowCount=13,tile=30,stepMs=145,dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},BEST_KEY='fv-oepacman-best-v1';
  const load=src=>{const img=new Image();img.src=src;return img};
- const playerImg=load('./assets/ci/oe-jubel.svg'),enemyImgs=['oe-aufgeregt','oe-staunen','oe-verlegen','oe-rentier'].map(x=>load('./assets/ci/'+x+'.svg')),sparkle=load('./assets/ci/funkel.svg');
+ const enemyImgs=['oe-aufgeregt','oe-staunen','oe-verlegen','oe-rentier'].map(x=>load('./assets/ci/'+x+'.svg')),sparkle=load('./assets/ci/funkel.svg');
  let maze=[],dots=0,score=0,lives=3,timer=null,tick=0,playing=false,paused=false;
  let player={x:1,y:1,dir:'right',next:'right'},enemies=[];
  function best(){try{return Number(localStorage.getItem(BEST_KEY)||0)}catch(_){return 0}}
@@ -950,6 +968,14 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   else{paused=true;stop();pauseButton.textContent='Weiter';statusNode.textContent='Spiel pausiert.'}
   draw();
  }
+ function drawPacman(){
+  const cx=player.x*tile+tile/2,cy=player.y*tile+tile/2,r=11.5;
+  const angle={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2}[player.dir]||0;
+  const mouth=.16+Math.abs(Math.sin(tick*.55))*.34;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,angle+mouth,angle+Math.PI*2-mouth);ctx.closePath();
+  ctx.fillStyle='#FFE35C';ctx.fill();ctx.lineWidth=2.2;ctx.strokeStyle='#141414';ctx.stroke();
+  ctx.beginPath();ctx.arc(cx+Math.cos(angle-.85)*5,cy+Math.sin(angle-.85)*5,1.35,0,Math.PI*2);ctx.fillStyle='#141414';ctx.fill();
+ }
  function draw(){
   const w=cols*tile,h=rowCount*tile;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   ctx.clearRect(0,0,w,h);ctx.fillStyle='#F6F0E3';ctx.fillRect(0,0,w,h);
@@ -960,23 +986,28 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
    else if(c==='o'){if(sparkle.complete&&sparkle.naturalWidth)ctx.drawImage(sparkle,px+5,py+5,20,20);else{ctx.beginPath();ctx.fillStyle='#FFE35C';ctx.arc(px+15,py+15,7,0,Math.PI*2);ctx.fill()}}
   }
   function sprite(img,x,y,color){const px=x*tile+3,py=y*tile+3;if(img.complete&&img.naturalWidth)ctx.drawImage(img,px,py,24,24);else{ctx.beginPath();ctx.fillStyle=color;ctx.arc(px+12,py+12,10,0,Math.PI*2);ctx.fill()}}
-  sprite(playerImg,player.x,player.y,'#F0705A');enemies.forEach((e,i)=>sprite(enemyImgs[e.image],e.x,e.y,['#B79CF2','#11705F','#F0705A','#E8B94F'][i]));
+  drawPacman();enemies.forEach((e,i)=>sprite(enemyImgs[e.image],e.x,e.y,['#B79CF2','#11705F','#F0705A','#E8B94F'][i]));
   if(paused){ctx.fillStyle='rgba(246,240,227,.78)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#51466A';ctx.font='bold 25px Inter,Arial';ctx.textAlign='center';ctx.fillText('PAUSE',w/2,h/2)}
  }
  function direction(d){if(dirs[d])player.next=d}
- section.querySelectorAll('[data-pacman-dir]').forEach(b=>b.addEventListener('click',()=>direction(b.dataset.pacmanDir)));
  let touch=null;
- canvas.addEventListener('pointerdown',e=>{touch={x:e.clientX,y:e.clientY}});
+ canvas.addEventListener('pointerdown',e=>{
+  touch={x:e.clientX,y:e.clientY};
+  try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+  e.preventDefault();
+ },{passive:false});
  canvas.addEventListener('pointerup',e=>{
   if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;
-  if(Math.max(Math.abs(dx),Math.abs(dy))>12)direction(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));touch=null;
- });
+  if(Math.max(Math.abs(dx),Math.abs(dy))>12)direction(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+  touch=null;e.preventDefault();
+ },{passive:false});
+ canvas.addEventListener('pointercancel',()=>{touch=null});
  window.addEventListener('keydown',e=>{
   if(section.hidden)return;const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
   if(map[e.key]){e.preventDefault();direction(map[e.key])}if(e.key===' '&&playing){e.preventDefault();pause()}
  });
  startButton.addEventListener('click',start);restartButton.addEventListener('click',start);pauseButton.addEventListener('click',pause);
- function closeGame(){stop();playing=false;section.hidden=true;openMore()}
+ function closeGame(){stop();playing=false;section.hidden=true;document.body.classList.remove('pacman-open');openMore()}
  backButton.addEventListener('click',closeGame);
  window.openPacmanGame=function(){
   try{if(typeof showHomeContent==='function')showHomeContent(false)}catch(e){console.warn(e)}
@@ -986,6 +1017,7 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   try{if(typeof closeMore==='function')closeMore()}catch(e){}
   ['.welcome','#news','#home-dashboard','.home-favorites-strip','#all-news-view','#news-detail-view','#calendar','#info-dashboard','#info-detail-view','#more','#memory-game','#favorites'].forEach(selector=>{const el=document.querySelector(selector);if(el)el.hidden=true});
   stop();playing=false;paused=false;
+  document.body.classList.add('pacman-open');
   section.hidden=false;section.removeAttribute('hidden');section.style.setProperty('display','block','important');section.style.visibility='visible';
   reset();startButton.disabled=false;startButton.textContent='Spiel starten';pauseButton.disabled=true;pauseButton.textContent='Pause';
   statusNode.textContent='Tippe auf Start und sammle alle Sterne!';
@@ -997,6 +1029,6 @@ function ensureSchoolInfoLoaded(){if(!schoolInfoLoadPromise)schoolInfoLoadPromis
   const trigger=event.target.closest('[data-open-pacman]');if(!trigger)return;
   event.preventDefault();event.stopPropagation();window.openPacmanGame();
  },true);
- document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(!section.hidden){stop();playing=false;section.hidden=true}}));
+ document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(!section.hidden){stop();playing=false;section.hidden=true;document.body.classList.remove('pacman-open')}}));
  reset();
 })();
