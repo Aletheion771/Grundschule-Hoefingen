@@ -10,12 +10,18 @@
   --yellow:#FFE35C;
   --lila:#B79CF2;
   --tanne:#11705F;
-  --paper:#F6F0E3;
+  --paper:#FBF8F1;
   --white:#FBF8F1;
   --ink:#141414;
-  --line:rgba(20,20,20,.22);
+  --line:#F6F0E3;
   --font-display:'Fredoka',sans-serif;
   --font-body:'Inter',Arial,sans-serif;
+  color-scheme:light;
+  --muted:#11705F;
+  --blue:#11705F;
+  --navy:#141414;
+  --lime:#FFE35C;
+  --shadow:0 12px 34px rgba(20, 20, 20, .06);
 }
 html,body {
   font-family:var(--font-body)
@@ -25,18 +31,7 @@ h1,h2,h3,h4,h5,h6,[class*="title"],.section-head h2,.welcome h1,.calendar-toolba
   font-weight:500!important;
   letter-spacing:0!important
 }
-:root {
-  color-scheme:light;
-  --ink:#141414;
-  --muted:#11705F;
-  --blue:#11705F;
-  --navy:#141414;
-  --line:#F6F0E3;
-  --paper:#FBF8F1;
-  --white:#FBF8F1;
-  --lime:#FFE35C;
-  --shadow:0 12px 34px rgba(20, 20, 20, .06)
-}
+
 * {
   box-sizing:border-box
 }
