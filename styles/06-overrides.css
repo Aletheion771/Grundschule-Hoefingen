@@ -3008,3 +3008,56 @@ body :is(.welcome-subline,.fv-redesign .fv-ci-hero p){
  object-fit:contain!important;object-position:center!important;
  margin:auto!important;transform:none!important;
 }
+
+
+/* Build 160 – Förderverein-Unterseite kompakt und leichter erfassbar */
+#foerderverein .fv-hero{margin-bottom:16px!important}
+#foerderverein .fv-section-nav{margin:0 0 18px!important}
+#foerderverein .fv-compact-join,
+#foerderverein .fv-compact-impact,
+#foerderverein .fv-compact-participate,
+#foerderverein .fv-compact-about{margin:0 0 18px!important;padding:22px!important}
+#foerderverein .fv-compact-join{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(150px,.7fr)!important;gap:18px!important;align-items:center!important}
+#foerderverein .fv-compact-join h3,
+#foerderverein .fv-compact-impact h3,
+#foerderverein .fv-compact-participate h3,
+#foerderverein .fv-compact-about h3{margin:5px 0 10px!important}
+#foerderverein .fv-compact-join p,
+#foerderverein .fv-compact-impact p,
+#foerderverein .fv-compact-participate p,
+#foerderverein .fv-compact-about p{font-size:17px!important;line-height:1.45!important;margin:6px 0!important}
+#foerderverein .fv-compact-join .fv-stat{padding:16px!important;min-width:0!important}
+#foerderverein .fv-compact-join .fv-stat strong{font-size:clamp(38px,6vw,54px)!important}
+#foerderverein .fv-compact-join .fv-stat p{display:none!important}
+#foerderverein .fv-compact-impact .fv-impact-grid{margin-top:16px!important;gap:10px!important}
+#foerderverein .fv-compact-impact .fv-impact-grid article{padding:14px!important;min-height:84px!important}
+#foerderverein .fv-impact-note{font-size:15px!important;margin-top:12px!important}
+#foerderverein .fv-compact-participate .fv-participate-grid{gap:10px!important;margin-top:14px!important}
+#foerderverein .fv-compact-participate .fv-participate-grid article{padding:14px!important}
+#foerderverein .fv-compact-participate .fv-participate-grid p{font-size:15px!important}
+#foerderverein .fv-compact-people{padding:18px!important}
+#foerderverein .fv-compact-people>h3{margin:0 0 14px!important}
+#foerderverein .fv-assistants-toggle{margin-top:18px!important}
+#foerderverein .fv-assistants-toggle>summary{cursor:pointer;font-weight:700;padding:12px 0;border-top:1px solid currentColor}
+#foerderverein .fv-assistants-toggle[open]>summary span{display:inline-block;transform:rotate(45deg)}
+#foerderverein .fv-compact-about{background:#B79CF2!important;color:#141414!important}
+#foerderverein .fv-compact-about .fv-about-links{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin-top:18px!important}
+#foerderverein .fv-compact-about .fv-about-links>a{grid-template-columns:38px minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:3px 10px!important;min-height:88px!important;padding:12px!important}
+#foerderverein .fv-compact-about .fv-about-links>a .fv-link-icon{grid-row:1 / span 2;width:36px!important;height:36px!important}
+#foerderverein .fv-compact-contact{margin-top:18px!important;padding-top:14px!important;border-top:1px solid rgba(20,20,20,.35)!important}
+#foerderverein .fv-compact-contact p{margin:4px 0!important;font-size:15px!important}
+#foerderverein .fv-compact-contact a{overflow-wrap:anywhere}
+@media(max-width:600px){
+ #foerderverein .fv-compact-join,
+ #foerderverein .fv-compact-impact,
+ #foerderverein .fv-compact-participate,
+ #foerderverein .fv-compact-about{padding:17px!important;margin-bottom:14px!important}
+ #foerderverein .fv-compact-join{grid-template-columns:1fr!important}
+ #foerderverein .fv-compact-join .fv-stat{display:grid!important;grid-template-columns:auto 1fr!important;align-items:center!important;gap:4px 12px!important}
+ #foerderverein .fv-compact-join .fv-stat strong{grid-row:1 / span 2}
+ #foerderverein .fv-compact-join .fv-stat .fv-button{grid-column:1 / -1!important;margin-top:8px!important}
+ #foerderverein .fv-compact-impact .fv-impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #foerderverein .fv-compact-participate .fv-participate-grid{grid-template-columns:1fr!important}
+ #foerderverein .fv-compact-about .fv-about-links{grid-template-columns:1fr!important}
+ #foerderverein .fv-compact-about .fv-about-links>a{min-height:70px!important}
+}
